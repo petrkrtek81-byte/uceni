@@ -3,6 +3,7 @@ export type SubjectFilter = Subject | "oboje";
 export type AnswerType = "input" | "abcd" | "ano_ne";
 export type ProgressStatus = "correct" | "partial" | "wrong" | "skipped";
 export type AdaptiveBucket = "weak" | "new" | "review" | "retry" | "similar";
+export type SessionMode = "adaptive" | "mission" | "mistakes";
 
 export interface Stroke {
   points: Array<{ x: number; y: number }>;
@@ -42,7 +43,21 @@ export interface ProgressEntry {
   question_id: string;
   status: ProgressStatus;
   user_answer: string | null;
+  canvas_image_url?: string | null;
+  ai_feedback?: string | null;
+  created_at?: string;
   updated_at: string;
+}
+
+export interface UserAttempt {
+  id: string;
+  question_id: string;
+  session_id: string | null;
+  user_answer: string | null;
+  status: "correct" | "partial" | "wrong";
+  canvas_image_url: string | null;
+  ai_feedback: string | null;
+  created_at: string;
 }
 
 export interface TopicStat {
@@ -58,4 +73,25 @@ export interface TopicStat {
 export interface AdaptiveItem {
   question: Question;
   bucket: AdaptiveBucket;
+}
+
+export interface SessionQueueRef {
+  id: string;
+  bucket: AdaptiveBucket;
+}
+
+export interface StudySession {
+  id: string;
+  mode: SessionMode;
+  mission_id: string | null;
+  subject: SubjectFilter;
+  title: string;
+  question_ids: SessionQueueRef[];
+  results: Record<number, "correct" | "partial" | "wrong">;
+  draft_canvases: Record<string, Stroke[]>;
+  current_index: number;
+  status: "in_progress" | "completed";
+  score: number;
+  started_at: string;
+  updated_at: string;
 }

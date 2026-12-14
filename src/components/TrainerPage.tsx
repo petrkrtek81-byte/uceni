@@ -28,7 +28,9 @@ import type {
   ProgressEntry,
   ProgressStatus,
   Question,
+  SessionMode,
   Stroke,
+  StudySession,
   Subject,
   SubjectFilter,
   TopicStat,
@@ -37,16 +39,29 @@ import { MathText } from "./MathText";
 import { ScratchpadCanvas } from "./ScratchpadCanvas";
 
 interface TrainerPageProps {
-  mode: "adaptive" | "mission" | "mistakes";
+  mode: SessionMode | "resume";
   missions: Mission[];
   questions: Question[];
+  sessions: StudySession[];
   progressMap: Record<string, ProgressEntry>;
   topicStatsMap: Record<string, TopicStat>;
   onSaveProgress: (
     question: Question,
     status: ProgressStatus,
     userAnswer: string | null,
+    extra?: {
+      sessionId?: string | null;
+      strokes?: Stroke[];
+      aiFeedback?: string | null;
+    },
+  ) => Promise<string | null>;
+  onAttachAiFeedback: (
+    attemptId: string | null,
+    questionId: string,
+    aiFeedback: string,
+    strokes?: Stroke[],
   ) => Promise<void>;
+  onUpsertSession: (session: StudySession, options?: { debounceRemoteMs?: number }) => void;
 }
 
 const MATH_SYMBOLS = ["-", "×", ":", ",", "/", "^"];
@@ -63,29 +78,45 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   mode,
   missions,
   questions,
+  sessions,
   progressMap,
   topicStatsMap,
   onSaveProgress,
+  onAttachAiFeedback,
+  onUpsertSession,
 }) => {
-  const { missionId, subject, subjectFilter } = useParams<{
+  const { missionId, subject, subjectFilter, sessionId } = useParams<{
     missionId?: string;
     subject?: Subject;
     subjectFilter?: SubjectFilter;
+    sessionId?: string;
   }>();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const activeSubjectFilter: SubjectFilter =
-    subjectFilter === "matematika" || subjectFilter === "cestina" || subjectFilter === "oboje"
-      ? subjectFilter
-      : "oboje";
-
-  const mission = useMemo(
-    () => (mode === "mission" ? missions.find((m) => m.id === missionId) ?? null : null),
-    [mode, missions, missionId],
+  const resumedSession = useMemo(
+    () => (mode === "resume" ? sessions.find((s) => s.id === sessionId) ?? null : null),
+    [mode, sessions, sessionId],
   );
 
-  // Freeze mistake question IDs when entering mistake repair mode
+  const effectiveMode: SessionMode =
+    mode === "resume" ? resumedSession?.mode ?? "adaptive" : mode;
+
+  const activeSubjectFilter: SubjectFilter = useMemo(() => {
+    if (mode === "resume" && resumedSession) return resumedSession.subject;
+    if (mode === "mistakes" && subject) return subject;
+    if (subjectFilter === "matematika" || subjectFilter === "cestina" || subjectFilter === "oboje") {
+      return subjectFilter;
+    }
+    return "oboje";
+  }, [mode, resumedSession, subject, subjectFilter]);
+
+  const effectiveMissionId = mode === "resume" ? resumedSession?.mission_id ?? undefined : missionId;
+  const mission = useMemo(
+    () => (effectiveMode === "mission" ? missions.find((m) => m.id === effectiveMissionId) ?? null : null),
+    [effectiveMode, missions, effectiveMissionId],
+  );
+
   const [mistakeIdsSnapshot] = useState<string[]>(() => {
     if (mode !== "mistakes") return [];
     return questions
@@ -93,43 +124,97 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       .map((q) => q.id);
   });
 
-  // Session queue used across all modes so immediate similar-question follow-up works everywhere
   const [sessionQueue, setSessionQueue] = useState<AdaptiveItem[]>([]);
-  const [sessionResults, setSessionResults] = useState<Record<number, "correct" | "partial" | "wrong">>({});
+  const [sessionResults, setSessionResults] = useState<
+    Record<number, "correct" | "partial" | "wrong">
+  >({});
   const [adaptiveSolvedTotal, setAdaptiveSolvedTotal] = useState(0);
-  const recentIdsRef = useRef<Set<string>>(new Set());
-
-  // Track whether user saw explanation / AI canvas check / failed first attempt per queue index
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [canvasByQuestion, setCanvasByQuestion] = useState<Record<string, Stroke[]>>({});
   const [assistedSlots, setAssistedSlots] = useState<Record<number, boolean>>({});
 
+  const recentIdsRef = useRef<Set<string>>(new Set());
+  const activeSessionRef = useRef<StudySession | null>(null);
+  const canvasSaveTimerRef = useRef<number | null>(null);
+  const lastAttemptIdRef = useRef<string | null>(null);
+  const pendingAiFeedbackRef = useRef<{ questionId: string; reply: string } | null>(null);
+
+  const persistSession = useCallback(
+    (
+      patch: Partial<StudySession>,
+      options?: { debounceRemoteMs?: number },
+    ) => {
+      const current = activeSessionRef.current;
+      if (!current) return;
+      const updated: StudySession = {
+        ...current,
+        ...patch,
+        updated_at: new Date().toISOString(),
+      };
+      activeSessionRef.current = updated;
+      onUpsertSession(updated, options);
+    },
+    [onUpsertSession],
+  );
+
+  // Initialize queue & activeSessionRef once catalog is loaded
   useEffect(() => {
     if (questions.length === 0 || sessionQueue.length > 0) return;
 
+    if (mode === "resume") {
+      if (!resumedSession) return;
+      const byId = new Map<string, Question>();
+      for (const q of questions) byId.set(q.id, q);
+
+      const rehydrated: AdaptiveItem[] = [];
+      for (const ref of resumedSession.question_ids) {
+        const q = byId.get(ref.id);
+        if (q) {
+          rehydrated.push({ question: q, bucket: ref.bucket });
+          recentIdsRef.current.add(q.id);
+        }
+      }
+      if (rehydrated.length === 0) return;
+
+      const restoredIdx = Math.min(
+        Math.max(0, resumedSession.current_index || 0),
+        rehydrated.length - 1,
+      );
+      activeSessionRef.current = resumedSession;
+      setSessionQueue(rehydrated);
+      setSessionResults(resumedSession.results || {});
+      setCanvasByQuestion(resumedSession.draft_canvases || {});
+      setCurrentIndex(restoredIdx);
+      setAdaptiveSolvedTotal(Object.keys(resumedSession.results || {}).length);
+      return;
+    }
+
+    let initialQueue: AdaptiveItem[] = [];
+    let sessionTitle = "";
+    let sessionSubject: SubjectFilter = activeSubjectFilter;
+
     if (mode === "adaptive") {
-      const batch = buildAdaptiveBatch({
+      initialQueue = buildAdaptiveBatch({
         questions,
         progressMap,
         topicStatsMap,
         subjectFilter: activeSubjectFilter,
         batchSize: 15,
       });
-      for (const item of batch) {
-        recentIdsRef.current.add(item.question.id);
-      }
-      setSessionQueue(batch);
-      return;
-    }
-
-    if (mode === "mistakes") {
+      sessionTitle =
+        activeSubjectFilter === "oboje"
+          ? "Adaptivní učení • Matematika & ČJ"
+          : activeSubjectFilter === "cestina"
+            ? "Adaptivní učení • Český jazyk"
+            : "Adaptivní učení • Matematika";
+    } else if (mode === "mistakes") {
       const idSet = new Set(mistakeIdsSnapshot);
-      const list = questions
+      initialQueue = questions
         .filter((q) => idSet.has(q.id))
         .map((q) => ({ question: q, bucket: "retry" as AdaptiveBucket }));
-      setSessionQueue(list);
-      return;
-    }
-
-    if (mission) {
+      sessionTitle = `Oprava chyb (${subject === "cestina" ? "Český jazyk" : "Matematika"})`;
+      sessionSubject = subject || "matematika";
+    } else if (mission) {
       const list =
         mission.mission_type === "topic"
           ? questions.filter((q) => q.subject === mission.subject && q.topic_tag === mission.title)
@@ -143,26 +228,73 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         if (yearCmp !== 0) return yearCmp;
         return (a.question_number ?? 999) - (b.question_number ?? 999);
       });
-      setSessionQueue(sorted.map((q) => ({ question: q, bucket: "new" as AdaptiveBucket })));
+      initialQueue = sorted.map((q) => ({ question: q, bucket: "new" as AdaptiveBucket }));
+      sessionTitle = mission.title;
+      sessionSubject = mission.subject;
     }
+
+    if (initialQueue.length === 0) return;
+
+    for (const item of initialQueue) {
+      recentIdsRef.current.add(item.question.id);
+    }
+
+    const now = new Date().toISOString();
+    const newSession: StudySession = {
+      id: crypto.randomUUID(),
+      mode: mode as SessionMode,
+      mission_id: mission?.id ?? null,
+      subject: sessionSubject,
+      title: sessionTitle,
+      question_ids: initialQueue.map((i) => ({ id: i.question.id, bucket: i.bucket })),
+      results: {},
+      draft_canvases: {},
+      current_index: 0,
+      status: "in_progress",
+      score: 0,
+      started_at: now,
+      updated_at: now,
+    };
+
+    activeSessionRef.current = newSession;
+    setSessionQueue(initialQueue);
+    onUpsertSession(newSession);
   }, [
     mode,
     questions,
     sessionQueue.length,
+    resumedSession,
     progressMap,
     topicStatsMap,
     activeSubjectFilter,
     mistakeIdsSnapshot,
+    subject,
     mission,
+    onUpsertSession,
   ]);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  // Flush session snapshot on unmount or tab close
+  useEffect(() => {
+    const flush = () => {
+      if (activeSessionRef.current) {
+        onUpsertSession(activeSessionRef.current);
+      }
+    };
+    window.addEventListener("beforeunload", flush);
+    return () => {
+      window.removeEventListener("beforeunload", flush);
+      if (canvasSaveTimerRef.current) {
+        window.clearTimeout(canvasSaveTimerRef.current);
+      }
+      flush();
+    };
+  }, [onUpsertSession]);
+
   const [answerValue, setAnswerValue] = useState("");
   const [evaluation, setEvaluation] = useState<"idle" | "correct" | "partial" | "wrong">("idle");
   const [showCorrectAnswer, setShowCorrectAnswer] = useState(false);
   const [showFormatHelp, setShowFormatHelp] = useState(false);
   const [showCanvas, setShowCanvas] = useState(false);
-  const [canvasByQuestion, setCanvasByQuestion] = useState<Record<string, Stroke[]>>({});
 
   const [aiExplainLoading, setAiExplainLoading] = useState(false);
   const [aiExplanation, setAiExplanation] = useState<string | null>(null);
@@ -180,6 +312,8 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     setAiExplanation(null);
     setAiEmptyCanvasNotice(null);
     setAiExplainError(null);
+    lastAttemptIdRef.current = null;
+    pendingAiFeedbackRef.current = null;
     if (currentQuestion?.answer_type === "input") {
       requestAnimationFrame(() => inputRef.current?.focus());
     }
@@ -188,6 +322,22 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   const markSlotAssisted = useCallback((idx: number) => {
     setAssistedSlots((prev) => ({ ...prev, [idx]: true }));
   }, []);
+
+  const handleCanvasStrokesChange = useCallback(
+    (questionId: string, nextStrokes: Stroke[]) => {
+      setCanvasByQuestion((prev) => {
+        const updatedCanvases = { ...prev, [questionId]: nextStrokes };
+        if (canvasSaveTimerRef.current) {
+          window.clearTimeout(canvasSaveTimerRef.current);
+        }
+        canvasSaveTimerRef.current = window.setTimeout(() => {
+          persistSession({ draft_canvases: updatedCanvases }, { debounceRemoteMs: 1200 });
+        }, 350);
+        return updatedCanvases;
+      });
+    },
+    [persistSession],
+  );
 
   const insertSymbol = (sym: string) => {
     const el = inputRef.current;
@@ -214,6 +364,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
       const isRight = isAnswerCorrect(currentQuestion, raw);
       let status: ProgressStatus;
+      let nextQueue = sessionQueue;
 
       if (isRight) {
         const hadHelpOrFollowup =
@@ -225,7 +376,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         setEvaluation("wrong");
         markSlotAssisted(currentIndex);
 
-        // Immediately queue a similar question from the exact same topic_tag right next (currentIndex + 1)
         const nextItem = sessionQueue[currentIndex + 1];
         const alreadyHasSimilarNext =
           nextItem &&
@@ -241,36 +391,64 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           });
           if (similar) {
             recentIdsRef.current.add(similar.id);
-            setSessionQueue((prev) => {
-              const next = [...prev];
-              next.splice(currentIndex + 1, 0, {
-                question: similar,
-                bucket: "similar",
-              });
-              return next;
+            nextQueue = [...sessionQueue];
+            nextQueue.splice(currentIndex + 1, 0, {
+              question: similar,
+              bucket: "similar",
             });
+            setSessionQueue(nextQueue);
           }
         }
       }
 
-      if (mode === "adaptive") {
+      if (effectiveMode === "adaptive") {
         setAdaptiveSolvedTotal((n) => n + 1);
       }
-      setSessionResults((prev) => ({ ...prev, [currentIndex]: status as "correct" | "partial" | "wrong" }));
-      await onSaveProgress(currentQuestion, status, raw.trim());
+
+      const nextResults: Record<number, "correct" | "partial" | "wrong"> = {
+        ...sessionResults,
+        [currentIndex]: status as "correct" | "partial" | "wrong",
+      };
+      setSessionResults(nextResults);
+
+      const newScore = Object.values(nextResults).filter(
+        (r) => r === "correct" || r === "partial",
+      ).length;
+
+      persistSession({
+        question_ids: nextQueue.map((i) => ({ id: i.question.id, bucket: i.bucket })),
+        results: nextResults,
+        score: newScore,
+        current_index: currentIndex,
+      });
+
+      const pendingFeedback =
+        pendingAiFeedbackRef.current?.questionId === currentQuestion.id
+          ? pendingAiFeedbackRef.current.reply
+          : null;
+
+      const attemptId = await onSaveProgress(currentQuestion, status, raw.trim(), {
+        sessionId: activeSessionRef.current?.id ?? null,
+        strokes: canvasByQuestion[currentQuestion.id],
+        aiFeedback: pendingFeedback,
+      });
+      lastAttemptIdRef.current = attemptId;
     },
     [
       currentQuestion,
       evaluation,
       answerValue,
+      sessionQueue,
       assistedSlots,
       currentIndex,
       currentItem?.bucket,
-      sessionQueue,
       questions,
       progressMap,
-      mode,
+      effectiveMode,
+      sessionResults,
+      persistSession,
       onSaveProgress,
+      canvasByQuestion,
       markSlotAssisted,
     ],
   );
@@ -287,11 +465,13 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
   const handleNext = useCallback(() => {
     if (currentIndex < sessionLength - 1) {
-      setCurrentIndex((i) => i + 1);
+      const nextIdx = currentIndex + 1;
+      setCurrentIndex(nextIdx);
+      persistSession({ current_index: nextIdx });
       return;
     }
 
-    if (mode === "adaptive") {
+    if (effectiveMode === "adaptive") {
       if (recentIdsRef.current.size > Math.max(40, questions.length * 0.6)) {
         recentIdsRef.current.clear();
       }
@@ -311,29 +491,37 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       setSessionResults({});
       setAssistedSlots({});
       setCurrentIndex(0);
+      persistSession({
+        question_ids: nextBatch.map((i) => ({ id: i.question.id, bucket: i.bucket })),
+        results: {},
+        current_index: 0,
+      });
       return;
     }
 
+    persistSession({ status: "completed", current_index: currentIndex });
     navigate("/");
   }, [
     currentIndex,
     sessionLength,
-    mode,
+    effectiveMode,
     questions,
     progressMap,
     topicStatsMap,
     activeSubjectFilter,
     currentQuestion?.id,
+    persistSession,
     navigate,
   ]);
 
   const handlePrev = () => {
     if (currentIndex > 0) {
-      setCurrentIndex((i) => i - 1);
+      const prevIdx = currentIndex - 1;
+      setCurrentIndex(prevIdx);
+      persistSession({ current_index: prevIdx });
     }
   };
 
-  // Global Enter key handler for frictionless keyboard flow
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Enter" || showCanvas) return;
@@ -354,7 +542,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [evaluation, showCanvas, answerValue, handleNext, handleCheck]);
 
-  // "Vysvětlit pomocí AI" -> tied directly to the freehand canvas (check_canvas)
   const handleAskAiExplainCanvas = async () => {
     if (!currentQuestion) return;
     const strokes = canvasByQuestion[currentQuestion.id] ?? [];
@@ -390,6 +577,15 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         image_base64: imageBase64,
       });
       setAiExplanation(res.reply);
+      pendingAiFeedbackRef.current = { questionId: currentQuestion.id, reply: res.reply };
+      if (lastAttemptIdRef.current) {
+        await onAttachAiFeedback(
+          lastAttemptIdRef.current,
+          currentQuestion.id,
+          res.reply,
+          strokes,
+        );
+      }
     } catch (err) {
       setAiExplainError(
         err instanceof Error ? err.message : "AI kontrola zápisu z plochy se nezdařila.",
@@ -405,9 +601,9 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900">Žádné úlohy k zobrazení</h2>
           <p className="mt-2 text-sm text-slate-600">
-            {mode === "mistakes"
+            {effectiveMode === "mistakes"
               ? "Nemáš žádné chyby k opravě."
-              : "Tato relace zatím neobsahuje žádné úlohy."}
+              : "Tato relace zatím neobsahuje žádné úlohy nebo se načítá."}
           </p>
           <button
             type="button"
@@ -423,18 +619,19 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   }
 
   const headerTitle =
-    mode === "adaptive"
+    activeSessionRef.current?.title ||
+    (effectiveMode === "adaptive"
       ? activeSubjectFilter === "oboje"
         ? "Adaptivní učení • Matematika & ČJ"
         : activeSubjectFilter === "cestina"
           ? "Adaptivní učení • Český jazyk"
           : "Adaptivní učení • Matematika"
-      : mode === "mistakes"
-        ? `Oprava chyb (${subject === "cestina" ? "Český jazyk" : "Matematika"})`
-        : mission?.title || "Procvičování";
+      : effectiveMode === "mistakes"
+        ? `Oprava chyb (${activeSubjectFilter === "cestina" ? "Český jazyk" : "Matematika"})`
+        : mission?.title || "Procvičování");
 
   const bucketBadge =
-    mode === "adaptive" || currentItem?.bucket === "similar"
+    effectiveMode === "adaptive" || currentItem?.bucket === "similar"
       ? BUCKET_LABELS[currentItem.bucket]
       : null;
 
@@ -449,7 +646,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => navigate("/")}
+              onClick={() => {
+                if (activeSessionRef.current) onUpsertSession(activeSessionRef.current);
+                navigate("/");
+              }}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -460,9 +660,9 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               <h1 className="truncate text-sm font-bold text-slate-900 sm:text-base">
                 {headerTitle}
               </h1>
-              {mode === "adaptive" && adaptiveSolvedTotal > 0 && (
+              {effectiveMode === "adaptive" && adaptiveSolvedTotal > 0 && (
                 <p className="text-[11px] font-semibold text-indigo-600">
-                  Celkem v této relaci vyřešeno: {adaptiveSolvedTotal}
+                  Celkem v relaci vyřešeno: {adaptiveSolvedTotal} • průběžně uloženo
                 </p>
               )}
             </div>
@@ -482,7 +682,13 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               </span>
               <button
                 type="button"
-                onClick={() => currentIndex < sessionLength - 1 && setCurrentIndex((i) => i + 1)}
+                onClick={() => {
+                  if (currentIndex < sessionLength - 1) {
+                    const nextIdx = currentIndex + 1;
+                    setCurrentIndex(nextIdx);
+                    persistSession({ current_index: nextIdx });
+                  }
+                }}
                 disabled={currentIndex >= sessionLength - 1}
                 className="rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 disabled:opacity-30"
                 aria-label="Další úloha"
@@ -492,10 +698,14 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
             </div>
           </div>
 
-          {/* Segmented Progress Bar (green=correct, amber=partial, red=wrong, blue=current) */}
+          {/* Segmented Progress Bar */}
           <div className="mt-3 flex items-center gap-1">
             {sessionQueue.map((item, idx) => {
-              const saved = sessionResults[idx] ?? (mode !== "adaptive" ? progressMap[item.question.id]?.status : undefined);
+              const saved =
+                sessionResults[idx] ??
+                (effectiveMode !== "adaptive"
+                  ? progressMap[item.question.id]?.status
+                  : undefined);
               let colorClass = "bg-slate-200 hover:bg-slate-300";
               if (idx === currentIndex) {
                 colorClass = "bg-indigo-600 ring-2 ring-indigo-200";
@@ -510,7 +720,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 <button
                   key={`${item.question.id}-${idx}`}
                   type="button"
-                  onClick={() => setCurrentIndex(idx)}
+                  onClick={() => {
+                    setCurrentIndex(idx);
+                    persistSession({ current_index: idx });
+                  }}
                   title={`Úloha ${idx + 1}`}
                   className={`h-2.5 flex-1 rounded-full transition-all ${colorClass}`}
                 />
@@ -523,7 +736,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       {/* Main Question Card */}
       <main className="mx-auto max-w-3xl space-y-5 px-4 pt-6 sm:px-6">
         <article className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-7">
-          {/* Meta Badges */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               {bucketBadge && (
@@ -557,12 +769,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
             </button>
           </div>
 
-          {/* Question Text */}
           <div className="text-base text-slate-900 sm:text-lg">
             <MathText text={currentQuestion.question_text} />
           </div>
 
-          {/* SVG Diagram or Image */}
           {(currentQuestion.diagram_svg || currentQuestion.image_url) && (
             <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
               {currentQuestion.diagram_svg ? (
@@ -731,7 +941,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               </div>
             )}
 
-            {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {evaluation === "idle" && (
                 <button
@@ -761,7 +970,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </div>
         </article>
 
-        {/* Automatic Immediate Explanation on Wrong Answer */}
         {evaluation === "wrong" && (
           <div className="rounded-3xl border border-rose-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -785,7 +993,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </div>
         )}
 
-        {/* Revealed Correct Answer Box (when explicitly clicked on non-wrong or retry) */}
         {showCorrectAnswer && evaluation !== "wrong" && (
           <div className="rounded-3xl border border-indigo-200 bg-indigo-50/80 p-5 text-sm text-indigo-950">
             <div className="font-bold">
@@ -799,7 +1006,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </div>
         )}
 
-        {/* Empty Canvas Notice */}
         {aiEmptyCanvasNotice && (
           <div className="flex flex-col gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
@@ -817,7 +1023,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </div>
         )}
 
-        {/* AI Canvas Analysis Drawer */}
         {(aiExplanation || aiExplainError) && (
           <div className="rounded-3xl border border-violet-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="mb-2 flex items-center gap-2 text-sm font-bold text-violet-700">
@@ -835,7 +1040,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         )}
       </main>
 
-      {/* Bottom Evaluation Status Bar */}
       {evaluation !== "idle" && (
         <div
           className={`fixed inset-x-0 bottom-0 z-40 border-t px-4 py-4 shadow-lg backdrop-blur-md sm:px-6 ${
@@ -928,7 +1132,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 }`}
               >
                 <span>
-                  {mode !== "adaptive" && currentIndex >= sessionLength - 1
+                  {effectiveMode !== "adaptive" && currentIndex >= sessionLength - 1
                     ? "Dokončit"
                     : hasSimilarNext
                       ? "Další (podobná) >"
@@ -940,20 +1144,21 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         </div>
       )}
 
-      {/* Fullscreen Scratchpad Canvas */}
       {showCanvas && (
         <ScratchpadCanvas
           question={currentQuestion}
           userAnswer={answerValue}
           strokes={canvasByQuestion[currentQuestion.id] ?? []}
           onStrokesChange={(nextStrokes) =>
-            setCanvasByQuestion((prev) => ({
-              ...prev,
-              [currentQuestion.id]: nextStrokes,
-            }))
+            handleCanvasStrokesChange(currentQuestion.id, nextStrokes)
           }
           onAiChecked={() => markSlotAssisted(currentIndex)}
-          onClose={() => setShowCanvas(false)}
+          onClose={() => {
+            if (activeSessionRef.current) {
+              persistSession({ draft_canvases: canvasByQuestion });
+            }
+            setShowCanvas(false);
+          }}
         />
       )}
     </div>

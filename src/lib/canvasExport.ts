@@ -35,7 +35,7 @@ export function drawStrokeOnCtx(ctx: CanvasRenderingContext2D, stroke: Stroke): 
   ctx.restore();
 }
 
-export function renderStrokesToPngBase64(strokes: Stroke[]): string | null {
+function renderStrokesToWhiteCanvas(strokes: Stroke[], maxDim = 1800): HTMLCanvasElement | null {
   if (strokes.length === 0) return null;
 
   let maxX = 480;
@@ -47,28 +47,50 @@ export function renderStrokesToPngBase64(strokes: Stroke[]): string | null {
     }
   }
 
-  const width = Math.min(1800, maxX);
-  const height = Math.min(1400, maxY);
+  const rawW = Math.min(1800, maxX);
+  const rawH = Math.min(1400, maxY);
+  const scale = Math.min(1, maxDim / Math.max(rawW, rawH));
 
-  // Draw strokes onto transparent layer first so eraser (destination-out) only erases ink, not white bg
   const inkCanvas = document.createElement("canvas");
-  inkCanvas.width = width;
-  inkCanvas.height = height;
+  inkCanvas.width = Math.max(1, Math.round(rawW * scale));
+  inkCanvas.height = Math.max(1, Math.round(rawH * scale));
   const inkCtx = inkCanvas.getContext("2d");
   if (!inkCtx) return null;
 
+  inkCtx.scale(scale, scale);
   for (const s of strokes) {
     drawStrokeOnCtx(inkCtx, s);
   }
 
   const outCanvas = document.createElement("canvas");
-  outCanvas.width = width;
-  outCanvas.height = height;
+  outCanvas.width = inkCanvas.width;
+  outCanvas.height = inkCanvas.height;
   const outCtx = outCanvas.getContext("2d");
   if (!outCtx) return null;
 
   outCtx.fillStyle = "#ffffff";
-  outCtx.fillRect(0, 0, width, height);
+  outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
   outCtx.drawImage(inkCanvas, 0, 0);
-  return outCanvas.toDataURL("image/png");
+  return outCanvas;
+}
+
+export function renderStrokesToPngBase64(strokes: Stroke[]): string | null {
+  const canvas = renderStrokesToWhiteCanvas(strokes, 1600);
+  return canvas ? canvas.toDataURL("image/png") : null;
+}
+
+export function renderStrokesToCompressedDataUrl(strokes: Stroke[]): string | null {
+  const canvas = renderStrokesToWhiteCanvas(strokes, 840);
+  if (!canvas) return null;
+  const webp = canvas.toDataURL("image/webp", 0.78);
+  if (webp.startsWith("data:image/webp")) return webp;
+  return canvas.toDataURL("image/png");
+}
+
+export async function renderStrokesToPngBlob(strokes: Stroke[]): Promise<Blob | null> {
+  const canvas = renderStrokesToWhiteCanvas(strokes, 1000);
+  if (!canvas) return null;
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(blob), "image/png");
+  });
 }

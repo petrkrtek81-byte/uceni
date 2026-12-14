@@ -8,6 +8,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  Clock,
   Compass,
   FileText,
   GraduationCap,
@@ -18,11 +19,13 @@ import {
   RotateCcw,
   Sparkles,
   User as UserIcon,
+  X,
 } from "lucide-react";
 import type {
   Mission,
   ProgressEntry,
   Question,
+  StudySession,
   Subject,
   SubjectFilter,
   TopicStat,
@@ -35,6 +38,8 @@ interface MissionListPageProps {
   questions: Question[];
   progressMap: Record<string, ProgressEntry>;
   topicStatsMap: Record<string, TopicStat>;
+  latestInProgressSession: StudySession | null;
+  onDismissSession: (sessionId: string) => Promise<void>;
   loadingData: boolean;
   dataError: string | null;
   user: User | null;
@@ -50,6 +55,8 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
   questions,
   progressMap,
   topicStatsMap,
+  latestInProgressSession,
+  onDismissSession,
   loadingData,
   dataError,
   user,
@@ -178,10 +185,19 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate("/profile")}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700"
+              title="Otevřít profil a historii postupů"
+            >
+              <UserIcon className="h-3.5 w-3.5" />
+              <span>Profil</span>
+            </button>
+
             {user ? (
               <div className="flex items-center gap-2">
                 <span className="hidden items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 sm:inline-flex">
-                  <UserIcon className="h-3.5 w-3.5" />
                   {user.email}
                 </span>
                 <button
@@ -190,7 +206,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   <LogOut className="h-3.5 w-3.5" />
-                  <span>Odhlásit</span>
+                  <span className="hidden sm:inline">Odhlásit</span>
                 </button>
               </div>
             ) : (
@@ -223,6 +239,45 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 pt-6 sm:px-6">
+        {/* Resume Unfinished Session Banner */}
+        {latestInProgressSession && (
+          <section className="flex flex-col gap-3 rounded-3xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-indigo-50 p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                <Clock className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
+                  Nedokončené procvičování ({latestInProgressSession.current_index + 1}/
+                  {latestInProgressSession.question_ids.length})
+                </h2>
+                <p className="text-xs font-medium text-slate-600">
+                  {latestInProgressSession.title || "Rozdělaná relace"} • včetně rozkreslených náčrtků
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onDismissSession(latestInProgressSession.id)}
+                title="Zahodit rozdělanou relaci"
+                className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-400 transition hover:border-rose-200 hover:text-rose-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate(`/train/session/${latestInProgressSession.id}`)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-xs transition hover:bg-amber-700 sm:flex-none"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span>Pokračovat</span>
+              </button>
+            </div>
+          </section>
+        )}
+
         {/* Adaptive Hero CTA */}
         <section className="relative overflow-hidden rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-white via-indigo-50/50 to-violet-50/80 p-6 shadow-sm sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">

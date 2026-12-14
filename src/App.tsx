@@ -3,8 +3,10 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import type { User } from "@supabase/supabase-js";
 import { AuthModal } from "./components/AuthModal";
 import { MissionListPage } from "./components/MissionListPage";
+import { ProfilePage } from "./components/ProfilePage";
 import { TrainerPage } from "./components/TrainerPage";
 import { useProgress } from "./hooks/useProgress";
+import { useStudySessions } from "./hooks/useStudySessions";
 import { supabase } from "./lib/supabase";
 import type { Mission, Question, SubjectFilter } from "./types";
 
@@ -43,7 +45,6 @@ export const App: React.FC = () => {
           .order("order_index", { ascending: true });
         if (mErr) throw mErr;
 
-        // PostgREST limits each request to 1000 rows by default; paginate to fetch all questions
         const allQuestions: Question[] = [];
         const PAGE_SIZE = 1000;
         let offset = 0;
@@ -81,10 +82,22 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const { progressMap, topicStatsMap, saveProgress, resetAllGuestProgress } = useProgress(
-    user,
-    questions,
-  );
+  const {
+    progressMap,
+    topicStatsMap,
+    attempts,
+    saveProgress,
+    attachAiFeedbackToAttempt,
+    resetAllGuestProgress,
+  } = useProgress(user, questions);
+
+  const {
+    sessions,
+    inProgressSessions,
+    latestInProgressSession,
+    upsertSession,
+    deleteSession,
+  } = useStudySessions(user);
 
   return (
     <HashRouter>
@@ -99,6 +112,8 @@ export const App: React.FC = () => {
               questions={questions}
               progressMap={progressMap}
               topicStatsMap={topicStatsMap}
+              latestInProgressSession={latestInProgressSession}
+              onDismissSession={deleteSession}
               loadingData={loadingData}
               dataError={dataError}
               user={user}
@@ -109,15 +124,48 @@ export const App: React.FC = () => {
           }
         />
         <Route
+          path="/profile"
+          element={
+            <ProfilePage
+              user={user}
+              questions={questions}
+              attempts={attempts}
+              topicStatsMap={topicStatsMap}
+              inProgressSessions={inProgressSessions}
+              onDeleteSession={deleteSession}
+              onOpenAuth={() => setAuthOpen(true)}
+            />
+          }
+        />
+        <Route
+          path="/train/session/:sessionId"
+          element={
+            <TrainerPage
+              mode="resume"
+              missions={missions}
+              questions={questions}
+              sessions={sessions}
+              progressMap={progressMap}
+              topicStatsMap={topicStatsMap}
+              onSaveProgress={saveProgress}
+              onAttachAiFeedback={attachAiFeedbackToAttempt}
+              onUpsertSession={upsertSession}
+            />
+          }
+        />
+        <Route
           path="/train/adaptive/:subjectFilter"
           element={
             <TrainerPage
               mode="adaptive"
               missions={missions}
               questions={questions}
+              sessions={sessions}
               progressMap={progressMap}
               topicStatsMap={topicStatsMap}
               onSaveProgress={saveProgress}
+              onAttachAiFeedback={attachAiFeedbackToAttempt}
+              onUpsertSession={upsertSession}
             />
           }
         />
@@ -128,9 +176,12 @@ export const App: React.FC = () => {
               mode="mission"
               missions={missions}
               questions={questions}
+              sessions={sessions}
               progressMap={progressMap}
               topicStatsMap={topicStatsMap}
               onSaveProgress={saveProgress}
+              onAttachAiFeedback={attachAiFeedbackToAttempt}
+              onUpsertSession={upsertSession}
             />
           }
         />
@@ -141,9 +192,12 @@ export const App: React.FC = () => {
               mode="mistakes"
               missions={missions}
               questions={questions}
+              sessions={sessions}
               progressMap={progressMap}
               topicStatsMap={topicStatsMap}
               onSaveProgress={saveProgress}
+              onAttachAiFeedback={attachAiFeedbackToAttempt}
+              onUpsertSession={upsertSession}
             />
           }
         />
