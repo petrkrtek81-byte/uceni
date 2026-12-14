@@ -292,10 +292,13 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
   const [answerValue, setAnswerValue] = useState("");
   const [evaluation, setEvaluation] = useState<"idle" | "correct" | "partial" | "wrong">("idle");
+  const [gaveUp, setGaveUp] = useState(false);
   const [showCorrectAnswer, setShowCorrectAnswer] = useState(false);
   const [showFormatHelp, setShowFormatHelp] = useState(false);
   const [showCanvas, setShowCanvas] = useState(false);
 
+  const [fallbackExplanation, setFallbackExplanation] = useState<string | null>(null);
+  const [fallbackExplainLoading, setFallbackExplainLoading] = useState(false);
   const [aiExplainLoading, setAiExplainLoading] = useState(false);
   const [aiExplanation, setAiExplanation] = useState<string | null>(null);
   const [aiEmptyCanvasNotice, setAiEmptyCanvasNotice] = useState<string | null>(null);
@@ -308,7 +311,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   useEffect(() => {
     setAnswerValue("");
     setEvaluation("idle");
+    setGaveUp(false);
     setShowCorrectAnswer(false);
+    setFallbackExplanation(null);
+    setFallbackExplainLoading(false);
     setAiExplanation(null);
     setAiEmptyCanvasNotice(null);
     setAiExplainError(null);
@@ -456,12 +462,120 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   const handleRetry = () => {
     markSlotAssisted(currentIndex);
     setEvaluation("idle");
+    setGaveUp(false);
     setShowCorrectAnswer(false);
     setAnswerValue("");
     if (currentQuestion?.answer_type === "input") {
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   };
+
+  const handleIDontKnow = useCallback(async () => {
+    if (!currentQuestion || evaluation !== "idle") return;
+
+    setGaveUp(true);
+    setEvaluation("wrong");
+    setShowCorrectAnswer(true);
+    markSlotAssisted(currentIndex);
+
+    let nextQueue = sessionQueue;
+    const nextItem = sessionQueue[currentIndex + 1];
+    const alreadyHasSimilarNext =
+      nextItem &&
+      nextItem.bucket === "similar" &&
+      nextItem.question.topic_tag === currentQuestion.topic_tag;
+
+    if (!alreadyHasSimilarNext) {
+      const similar = pickSimilarQuestion({
+        questions,
+        currentQuestion,
+        excludeIds: recentIdsRef.current,
+        progressMap,
+      });
+      if (similar) {
+        recentIdsRef.current.add(similar.id);
+        nextQueue = [...sessionQueue];
+        nextQueue.splice(currentIndex + 1, 0, {
+          question: similar,
+          bucket: "similar",
+        });
+        setSessionQueue(nextQueue);
+      }
+    }
+
+    if (effectiveMode === "adaptive") {
+      setAdaptiveSolvedTotal((n) => n + 1);
+    }
+
+    const nextResults: Record<number, "correct" | "partial" | "wrong"> = {
+      ...sessionResults,
+      [currentIndex]: "wrong",
+    };
+    setSessionResults(nextResults);
+
+    const newScore = Object.values(nextResults).filter(
+      (r) => r === "correct" || r === "partial",
+    ).length;
+
+    persistSession({
+      question_ids: nextQueue.map((i) => ({ id: i.question.id, bucket: i.bucket })),
+      results: nextResults,
+      score: newScore,
+      current_index: currentIndex,
+    });
+
+    const attemptId = await onSaveProgress(
+      currentQuestion,
+      "wrong",
+      answerValue.trim() || "(Nevím jak na to)",
+      {
+        sessionId: activeSessionRef.current?.id ?? null,
+        strokes: canvasByQuestion[currentQuestion.id],
+      },
+    );
+    lastAttemptIdRef.current = attemptId;
+
+    if (!currentQuestion.explanation?.trim()) {
+      setFallbackExplainLoading(true);
+      try {
+        const res = await callGeminiTutor({
+          action: "explain",
+          subject: currentQuestion.subject,
+          question_text: currentQuestion.question_text,
+          options: currentQuestion.options,
+          correct_answer: currentQuestion.correct_answer,
+        });
+        setFallbackExplanation(res.reply);
+        if (attemptId) {
+          await onAttachAiFeedback(
+            attemptId,
+            currentQuestion.id,
+            res.reply,
+            canvasByQuestion[currentQuestion.id],
+          );
+        }
+      } catch {
+        // Ignore; base answer box still shows correct_answer
+      } finally {
+        setFallbackExplainLoading(false);
+      }
+    }
+  }, [
+    currentQuestion,
+    evaluation,
+    markSlotAssisted,
+    currentIndex,
+    sessionQueue,
+    questions,
+    progressMap,
+    effectiveMode,
+    sessionResults,
+    persistSession,
+    onSaveProgress,
+    answerValue,
+    canvasByQuestion,
+    onAttachAiFeedback,
+  ]);
 
   const handleNext = useCallback(() => {
     if (currentIndex < sessionLength - 1) {
@@ -943,14 +1057,24 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {evaluation === "idle" && (
-                <button
-                  type="button"
-                  disabled={!answerValue.trim()}
-                  onClick={() => handleCheck()}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 sm:flex-none"
-                >
-                  Zkontrolovat odpověď
-                </button>
+                <>
+                  <button
+                    type="button"
+                    disabled={!answerValue.trim()}
+                    onClick={() => handleCheck()}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:from-indigo-700 hover:to-violet-700 disabled:opacity-45 sm:flex-none"
+                  >
+                    Zkontrolovat odpověď
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleIDontKnow}
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50/70 px-4 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+                  >
+                    <HelpCircle className="h-4 w-4" />
+                    <span>Nevím jak na to</span>
+                  </button>
+                </>
               )}
 
               <button
@@ -975,15 +1099,22 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-bold text-rose-700">
                 <BookOpenCheck className="h-4 w-4" />
-                <span>Vysvětlení chyby a správný postup</span>
+                <span>{gaveUp ? "Správná odpověď a postup" : "Vysvětlení chyby a správný postup"}</span>
               </div>
               <span className="rounded-xl bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
                 Správná odpověď: {currentQuestion.correct_answer}
               </span>
             </div>
             <div className="text-sm text-slate-800 sm:text-base">
-              {currentQuestion.explanation ? (
+              {fallbackExplainLoading ? (
+                <div className="inline-flex items-center gap-2 text-slate-500">
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Generuji krátký postup...</span>
+                </div>
+              ) : currentQuestion.explanation ? (
                 <MathText text={currentQuestion.explanation} />
+              ) : fallbackExplanation ? (
+                <MathText text={fallbackExplanation} />
               ) : (
                 <p>
                   Správný výsledek je <strong>{currentQuestion.correct_answer}</strong>. Zkus si postup zapsat do Plochy na počítání a klikni na „Vysvětlit pomocí AI“.
@@ -1073,7 +1204,9 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                     ? "Správně napoprvé! Skvělá práce."
                     : evaluation === "partial"
                       ? "Částečně hotovo!"
-                      : "Tohle ne, nevadí!"}
+                      : gaveUp
+                        ? "Nevadí, tady je postup!"
+                        : "Tohle ne, nevadí!"}
                 </p>
                 <p
                   className={`text-xs font-medium ${
