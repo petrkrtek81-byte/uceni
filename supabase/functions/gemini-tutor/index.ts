@@ -157,16 +157,15 @@ Deno.serve(async (req: Request) => {
       const cleanBase64 = image_base64.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, "");
       const prompt = [
         `Jsi laskavý a přesný AI učitel pro přijímací zkoušky CERMAT (předmět: ${subjectLabel}).`,
-        `Na přiloženém obrázku je ručně psaný výpočet nebo poznámky žáka z kreslicí plochy.`,
-        `1. Pečlivě přečti, co žák na plátno napsal.`,
-        `2. Ověř jeho postup vůči zadání úlohy.`,
-        `3. Pokud je plátno prázdné nebo nečitelné, požádej ho mile o napsání prvního kroku a naznač mu, čím začít.`,
-        `4. Pokud udělal chybu, pochval ho za to, co má správně, a ukaž mu přesně řádek/krok, kde nastala chyba, a jak pokračovat.`,
-        `5. Pokud má postup i výsledek správně, potvrď mu to a pochval ho.`,
-        `Matematiku zapisuj v LaTeXu ($...$ / $$...$$). Odpovídej stručně a přehledně česky.`,
+        `Na přiloženém obrázku je ručně psaný výpočet nebo poznámky žáka z Plochy na počítání.`,
+        `Odpověz česky, stručně a přehledně ve dvou jasných bodech:`,
+        `1. **Kde nastala chyba (nebo co už je správně):** Pečlivě přečti ručně psaný postup na obrázku a označ konkrétní krok či místo, kde žák udělal chybu (pokud postup vypadá prázdně nebo nečitelně, napiš mu, aby do Plochy na počítání zapsal první krok výpočtu).`,
+        `2. **Jak ten krok správně opravit:** Ukaž přesnou opravu tohoto kroku a jak z něj dojít dál.`,
+        `Matematiku zapisuj v LaTeXu ($...$ / $$...$$), aby se správně vykreslila v KaTeXu.`,
         "",
         `Zadání úlohy:\n${question_text}`,
-        correct_answer ? `(Kontrolní správný výsledek podle klíče – neprozrazuj ho hned bez vysvětlení, pokud žák teprve počítá: ${correct_answer})` : "",
+        user_answer ? `Odpověď, kterou žák zadal do pole: ${user_answer}` : "",
+        correct_answer ? `Správná odpověď podle klíče: ${correct_answer}` : "",
       ]
         .filter(Boolean)
         .join("\n");

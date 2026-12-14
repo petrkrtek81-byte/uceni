@@ -87,12 +87,12 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
   const sortedTopicStats = useMemo(() => {
     return Object.values(topicStatsMap)
       .filter((s) => subjectFilter === "oboje" || s.subject === subjectFilter)
-      .filter((s) => s.correct_count + s.wrong_count > 0)
+      .filter((s) => s.correct_count + (s.partial_count ?? 0) + s.wrong_count > 0)
       .sort((a, b) => {
         if (a.mastery_score !== b.mastery_score) {
           return a.mastery_score - b.mastery_score;
         }
-        return b.wrong_count - a.wrong_count;
+        return b.wrong_count + (b.partial_count ?? 0) - (a.wrong_count + (a.partial_count ?? 0));
       });
   }, [topicStatsMap, subjectFilter]);
 
@@ -396,7 +396,8 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
             ) : (
               <div className="space-y-2.5">
                 {sortedTopicStats.map((stat) => {
-                  const total = stat.correct_count + stat.wrong_count;
+                  const partialCount = stat.partial_count ?? 0;
+                  const total = stat.correct_count + partialCount + stat.wrong_count;
                   const pct = Math.round(stat.mastery_score);
                   const style = getScoreStyle(pct);
                   return (
@@ -420,9 +421,10 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="text-xs font-medium text-slate-500">
-                            {stat.correct_count}/{total} správně
+                            {stat.correct_count}/{total} napoprvé
+                            {partialCount > 0 ? ` • ${partialCount} částečně` : ""}
                           </span>
                           <span
                             className={`rounded-xl border px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${style.badge}`}

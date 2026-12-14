@@ -11,6 +11,18 @@ export function topicKey(subject: Subject, topicTag: string): string {
   return `${subject}::${topicTag}`;
 }
 
+export function computeMasteryScore(
+  correctCount: number,
+  partialCount: number,
+  wrongCount: number,
+): number {
+  const total = correctCount + partialCount + wrongCount;
+  if (total <= 0) return 0;
+  // Partial solutions earn 1/3 credit so a topic never hits 100% until solved cleanly on first try
+  const weighted = correctCount + partialCount / 3;
+  return Math.round((weighted / total) * 1000) / 10;
+}
+
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -31,7 +43,9 @@ export function deriveTopicStatsFromProgress(
 
   const stats: Record<string, TopicStat> = {};
   for (const entry of Object.values(progressMap)) {
-    if (entry.status !== "correct" && entry.status !== "wrong") continue;
+    if (entry.status !== "correct" && entry.status !== "partial" && entry.status !== "wrong") {
+      continue;
+    }
     const q = byId.get(entry.question_id);
     if (!q) continue;
 
@@ -40,16 +54,21 @@ export function deriveTopicStatsFromProgress(
       subject: q.subject,
       topic_tag: q.topic_tag,
       correct_count: 0,
+      partial_count: 0,
       wrong_count: 0,
       mastery_score: 0,
       last_practiced_at: entry.updated_at,
     };
 
     if (entry.status === "correct") cur.correct_count += 1;
+    else if (entry.status === "partial") cur.partial_count += 1;
     else cur.wrong_count += 1;
 
-    const total = cur.correct_count + cur.wrong_count;
-    cur.mastery_score = total > 0 ? Math.round((cur.correct_count / total) * 1000) / 10 : 0;
+    cur.mastery_score = computeMasteryScore(
+      cur.correct_count,
+      cur.partial_count,
+      cur.wrong_count,
+    );
     if (entry.updated_at > cur.last_practiced_at) {
       cur.last_practiced_at = entry.updated_at;
     }
@@ -57,6 +76,43 @@ export function deriveTopicStatsFromProgress(
   }
 
   return stats;
+}
+
+export function pickSimilarQuestion(params: {
+  questions: Question[];
+  currentQuestion: Question;
+  excludeIds?: Set<string>;
+  progressMap: Record<string, ProgressEntry>;
+}): Question | null {
+  const { questions, currentQuestion, excludeIds = new Set<string>(), progressMap } = params;
+
+  const sameTopic = questions.filter(
+    (q) =>
+      q.id !== currentQuestion.id &&
+      q.subject === currentQuestion.subject &&
+      q.topic_tag === currentQuestion.topic_tag,
+  );
+  if (sameTopic.length === 0) return null;
+
+  const targetLen = currentQuestion.question_text.length;
+
+  const scored = sameTopic.map((q) => {
+    let priority = 0;
+    if (!excludeIds.has(q.id)) priority += 100;
+    const status = progressMap[q.id]?.status;
+    if (!status) priority += 40;
+    else if (status === "wrong") priority += 30;
+    else if (status === "partial") priority += 20;
+
+    if (q.answer_type === currentQuestion.answer_type) priority += 15;
+    const lenDiff = Math.abs(q.question_text.length - targetLen);
+    priority -= Math.min(10, Math.floor(lenDiff / 40));
+
+    return { q, score: priority + Math.random() * 5 };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored[0]?.q ?? null;
 }
 
 export function buildAdaptiveBatch(params: {
@@ -88,7 +144,6 @@ export function buildAdaptiveBatch(params: {
   const newTarget = Math.round(targetCount * 0.25);
   const reviewTarget = Math.max(0, targetCount - weakTarget - newTarget);
 
-  // Group pool by topic
   const questionsByTopic = new Map<string, Question[]>();
   for (const q of pool) {
     const key = topicKey(q.subject, q.topic_tag);
@@ -102,23 +157,23 @@ export function buildAdaptiveBatch(params: {
 
   for (const key of questionsByTopic.keys()) {
     const stat = topicStatsMap[key];
-    if (!stat || stat.correct_count + stat.wrong_count === 0) {
+    if (!stat || stat.correct_count + stat.partial_count + stat.wrong_count === 0) {
       unseenTopics.push(key);
     } else {
       practicedTopics.push({ key, stat });
     }
   }
 
-  // Sort practiced topics weakest -> strongest (tie-break by more wrong answers)
   practicedTopics.sort((a, b) => {
     if (a.stat.mastery_score !== b.stat.mastery_score) {
       return a.stat.mastery_score - b.stat.mastery_score;
     }
-    return b.stat.wrong_count - a.stat.wrong_count;
+    return b.stat.wrong_count + b.stat.partial_count - (a.stat.wrong_count + a.stat.partial_count);
   });
 
+  // Any topic under 85% mastery stays in weak/reinforcement priority
   const weakTopics = practicedTopics
-    .filter((t) => t.stat.mastery_score < 80)
+    .filter((t) => t.stat.mastery_score < 85 || t.stat.partial_count > 0 || t.stat.wrong_count > 0)
     .map((t) => t.key);
   if (weakTopics.length === 0 && practicedTopics.length > 0) {
     const half = Math.max(1, Math.ceil(practicedTopics.length / 2));
@@ -126,7 +181,7 @@ export function buildAdaptiveBatch(params: {
   }
 
   const strongTopics = practicedTopics
-    .filter((t) => t.stat.mastery_score >= 80)
+    .filter((t) => t.stat.mastery_score >= 85)
     .map((t) => t.key);
   if (strongTopics.length === 0 && practicedTopics.length > 1) {
     const half = Math.floor(practicedTopics.length / 2);
@@ -134,24 +189,26 @@ export function buildAdaptiveBatch(params: {
   }
 
   const pickedIds = new Set<string>();
-  const isAvailable = (q: Question) =>
-    !pickedIds.has(q.id) && !recentIds.has(q.id);
+  const isAvailable = (q: Question) => !pickedIds.has(q.id) && !recentIds.has(q.id);
 
-  // 1. Weak bucket (60%): wrong questions first, then unattempted in weak topics, then any in weak topics
+  // 1. Weak bucket (60%): wrong first, then partial, then unattempted in weak topics
   const weakItems: AdaptiveItem[] = [];
-  const wrongPool = shuffle(
+  const retryablePool = shuffle(
     pool.filter(
       (q) =>
         isAvailable(q) &&
-        progressMap[q.id]?.status === "wrong",
+        (progressMap[q.id]?.status === "wrong" || progressMap[q.id]?.status === "partial"),
     ),
   ).sort((a, b) => {
+    const sa = progressMap[a.id]?.status === "wrong" ? 0 : 1;
+    const sb = progressMap[b.id]?.status === "wrong" ? 0 : 1;
+    if (sa !== sb) return sa - sb;
     const ma = topicStatsMap[topicKey(a.subject, a.topic_tag)]?.mastery_score ?? 50;
     const mb = topicStatsMap[topicKey(b.subject, b.topic_tag)]?.mastery_score ?? 50;
     return ma - mb;
   });
 
-  for (const q of wrongPool) {
+  for (const q of retryablePool) {
     if (weakItems.length >= weakTarget) break;
     pickedIds.add(q.id);
     weakItems.push({ question: q, bucket: "weak" });
@@ -182,10 +239,7 @@ export function buildAdaptiveBatch(params: {
   if (weakItems.length < weakTarget && weakTopics.length > 0) {
     const weakTopicSet = new Set(weakTopics);
     const anyWeak = shuffle(
-      pool.filter(
-        (q) =>
-          isAvailable(q) && weakTopicSet.has(topicKey(q.subject, q.topic_tag)),
-      ),
+      pool.filter((q) => isAvailable(q) && weakTopicSet.has(topicKey(q.subject, q.topic_tag))),
     );
     for (const q of anyWeak) {
       if (weakItems.length >= weakTarget) break;
@@ -194,14 +248,12 @@ export function buildAdaptiveBatch(params: {
     }
   }
 
-  // 2. New bucket (25%): sample across unseen topics first, else unattempted questions
+  // 2. New bucket (25%)
   const newItems: AdaptiveItem[] = [];
   const shuffledUnseenTopics = shuffle(unseenTopics);
   for (const tKey of shuffledUnseenTopics) {
     if (newItems.length >= newTarget) break;
-    const candidates = shuffle(
-      (questionsByTopic.get(tKey) ?? []).filter((q) => isAvailable(q)),
-    );
+    const candidates = shuffle((questionsByTopic.get(tKey) ?? []).filter((q) => isAvailable(q)));
     if (candidates.length > 0) {
       pickedIds.add(candidates[0].id);
       newItems.push({ question: candidates[0], bucket: "new" });
@@ -209,9 +261,7 @@ export function buildAdaptiveBatch(params: {
   }
 
   if (newItems.length < newTarget) {
-    const unattempted = shuffle(
-      pool.filter((q) => isAvailable(q) && !progressMap[q.id]),
-    );
+    const unattempted = shuffle(pool.filter((q) => isAvailable(q) && !progressMap[q.id]));
     for (const q of unattempted) {
       if (newItems.length >= newTarget) break;
       pickedIds.add(q.id);
@@ -219,7 +269,7 @@ export function buildAdaptiveBatch(params: {
     }
   }
 
-  // 3. Review bucket (15%): strong topics or previously correct questions
+  // 3. Review bucket (15%)
   const reviewItems: AdaptiveItem[] = [];
   const strongTopicSet = new Set(strongTopics);
   const strongPool = shuffle(
@@ -236,10 +286,9 @@ export function buildAdaptiveBatch(params: {
     reviewItems.push({ question: q, bucket: "review" });
   }
 
-  // Fill remaining slots if any bucket came up short (e.g. brand-new user)
+  // Fill remaining slots
   const combined: AdaptiveItem[] = [...weakItems, ...newItems, ...reviewItems];
   if (combined.length < targetCount) {
-    // Round-robin across unseen topics first for maximum diversity
     let progressMade = true;
     while (combined.length < targetCount && progressMade) {
       progressMade = false;
@@ -264,11 +313,8 @@ export function buildAdaptiveBatch(params: {
     }
   }
 
-  // If recentIds excluded everything, allow from full pool except excludeLastId
   if (combined.length < targetCount) {
-    const fallback = shuffle(
-      pool.filter((q) => !pickedIds.has(q.id) && q.id !== excludeLastId),
-    );
+    const fallback = shuffle(pool.filter((q) => !pickedIds.has(q.id) && q.id !== excludeLastId));
     for (const q of fallback) {
       if (combined.length >= targetCount) break;
       pickedIds.add(q.id);
@@ -276,7 +322,6 @@ export function buildAdaptiveBatch(params: {
     }
   }
 
-  // Interleave weak / new / review nicely and guarantee no consecutive duplicates
   const wQ = shuffle(combined.filter((i) => i.bucket === "weak"));
   const nQ = shuffle(combined.filter((i) => i.bucket === "new"));
   const rQ = shuffle(combined.filter((i) => i.bucket === "review"));
@@ -297,28 +342,4 @@ export function buildAdaptiveBatch(params: {
   }
 
   return ordered;
-}
-
-export function insertRetryInQueue(
-  queue: AdaptiveItem[],
-  currentIndex: number,
-  question: Question,
-): AdaptiveItem[] {
-  // Do not duplicate if already queued soon ahead
-  const ahead = queue.slice(currentIndex + 1, currentIndex + 6);
-  if (ahead.some((item) => item.question.id === question.id)) {
-    return queue;
-  }
-
-  const offset = 3 + Math.floor(Math.random() * 3); // 3..5 items later
-  const insertAt = Math.min(queue.length, currentIndex + 1 + offset);
-  // Ensure we don't place immediately after itself if queue is tiny
-  const safeIndex =
-    insertAt <= currentIndex + 1 && queue.length > currentIndex + 1
-      ? currentIndex + 2
-      : insertAt;
-
-  const next = [...queue];
-  next.splice(safeIndex, 0, { question, bucket: "retry" });
-  return next;
 }

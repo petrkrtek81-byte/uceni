@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { deriveTopicStatsFromProgress, topicKey } from "../lib/adaptive";
+import {
+  computeMasteryScore,
+  deriveTopicStatsFromProgress,
+  topicKey,
+} from "../lib/adaptive";
 import { supabase } from "../lib/supabase";
 import type { ProgressEntry, ProgressStatus, Question, TopicStat } from "../types";
 
@@ -25,7 +29,6 @@ export function useProgress(user: User | null, questions: Question[]) {
   );
   const [loadingProgress, setLoadingProgress] = useState(false);
 
-  // Load user progress & topic_stats when auth changes
   useEffect(() => {
     if (!user) {
       setProgressMap(loadJsonStorage<Record<string, ProgressEntry>>(GUEST_PROGRESS_KEY, {}));
@@ -42,7 +45,9 @@ export function useProgress(user: User | null, questions: Question[]) {
         .eq("user_id", user.id),
       supabase
         .from("topic_stats")
-        .select("subject, topic_tag, correct_count, wrong_count, mastery_score, last_practiced_at")
+        .select(
+          "subject, topic_tag, correct_count, partial_count, wrong_count, mastery_score, last_practiced_at",
+        )
         .eq("user_id", user.id),
     ]).then(([progRes, statsRes]) => {
       if (cancelled) return;
@@ -68,9 +73,10 @@ export function useProgress(user: User | null, questions: Question[]) {
           nextStats[topicKey(subj, row.topic_tag)] = {
             subject: subj,
             topic_tag: row.topic_tag,
-            correct_count: row.correct_count,
-            wrong_count: row.wrong_count,
-            mastery_score: Number(row.mastery_score),
+            correct_count: row.correct_count ?? 0,
+            partial_count: row.partial_count ?? 0,
+            wrong_count: row.wrong_count ?? 0,
+            mastery_score: Number(row.mastery_score ?? 0),
             last_practiced_at: row.last_practiced_at,
           };
         }
@@ -83,7 +89,6 @@ export function useProgress(user: User | null, questions: Question[]) {
     };
   }, [user]);
 
-  // Backfill topicStatsMap from existing progressMap if topic_stats was empty (e.g. upgrading from v1)
   useEffect(() => {
     if (
       questions.length === 0 ||
@@ -138,27 +143,28 @@ export function useProgress(user: User | null, questions: Question[]) {
       });
 
       let updatedStat: TopicStat | null = null;
-      if (status === "correct" || status === "wrong") {
+      if (status === "correct" || status === "partial" || status === "wrong") {
         const key = topicKey(question.subject, question.topic_tag);
         setTopicStatsMap((prev) => {
           const cur = prev[key] ?? {
             subject: question.subject,
             topic_tag: question.topic_tag,
             correct_count: 0,
+            partial_count: 0,
             wrong_count: 0,
             mastery_score: 0,
             last_practiced_at: now,
           };
-          const correct_count = cur.correct_count + (status === "correct" ? 1 : 0);
-          const wrong_count = cur.wrong_count + (status === "wrong" ? 1 : 0);
-          const total = correct_count + wrong_count;
-          const mastery_score =
-            total > 0 ? Math.round((correct_count / total) * 1000) / 10 : 0;
+          const correct_count = (cur.correct_count ?? 0) + (status === "correct" ? 1 : 0);
+          const partial_count = (cur.partial_count ?? 0) + (status === "partial" ? 1 : 0);
+          const wrong_count = (cur.wrong_count ?? 0) + (status === "wrong" ? 1 : 0);
+          const mastery_score = computeMasteryScore(correct_count, partial_count, wrong_count);
 
           updatedStat = {
             subject: question.subject,
             topic_tag: question.topic_tag,
             correct_count,
+            partial_count,
             wrong_count,
             mastery_score,
             last_practiced_at: now,
@@ -196,6 +202,7 @@ export function useProgress(user: User | null, questions: Question[]) {
               subject: statRow.subject,
               topic_tag: statRow.topic_tag,
               correct_count: statRow.correct_count,
+              partial_count: statRow.partial_count,
               wrong_count: statRow.wrong_count,
               mastery_score: statRow.mastery_score,
               last_practiced_at: statRow.last_practiced_at,

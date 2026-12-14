@@ -11,21 +11,17 @@ import {
   Undo2,
   X,
 } from "lucide-react";
+import { drawStrokeOnCtx } from "../lib/canvasExport";
 import { callGeminiTutor } from "../lib/supabase";
-import type { Question } from "../types";
+import type { Question, Stroke } from "../types";
 import { MathText } from "./MathText";
-
-export interface Stroke {
-  points: Array<{ x: number; y: number }>;
-  color: string;
-  size: number;
-  isEraser: boolean;
-}
 
 interface ScratchpadCanvasProps {
   question: Question;
+  userAnswer?: string;
   strokes: Stroke[];
   onStrokesChange: (strokes: Stroke[]) => void;
+  onAiChecked?: () => void;
   onClose: () => void;
 }
 
@@ -37,8 +33,10 @@ const PEN_COLORS = [
 
 export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
   question,
+  userAnswer,
   strokes,
   onStrokesChange,
+  onAiChecked,
   onClose,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -54,64 +52,26 @@ export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
   const [aiFeedback, setAiFeedback] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
 
-  const drawStrokeOnCtx = useCallback((ctx: CanvasRenderingContext2D, stroke: Stroke) => {
-    if (stroke.points.length === 0) return;
+  const redrawAll = useCallback((list: Stroke[], active?: Stroke | null) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
     ctx.save();
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = stroke.size;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(dpr, dpr);
 
-    if (stroke.isEraser) {
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.strokeStyle = "rgba(0,0,0,1)";
-    } else {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.strokeStyle = stroke.color;
+    for (const s of list) {
+      drawStrokeOnCtx(ctx, s);
     }
-
-    ctx.beginPath();
-    if (stroke.points.length === 1) {
-      const p = stroke.points[0];
-      ctx.arc(p.x, p.y, stroke.size / 2, 0, Math.PI * 2);
-      ctx.fillStyle = stroke.isEraser ? "rgba(0,0,0,1)" : stroke.color;
-      ctx.fill();
-    } else {
-      ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
-      for (let i = 1; i < stroke.points.length - 1; i++) {
-        const midX = (stroke.points[i].x + stroke.points[i + 1].x) / 2;
-        const midY = (stroke.points[i].y + stroke.points[i + 1].y) / 2;
-        ctx.quadraticCurveTo(stroke.points[i].x, stroke.points[i].y, midX, midY);
-      }
-      const last = stroke.points[stroke.points.length - 1];
-      ctx.lineTo(last.x, last.y);
-      ctx.stroke();
+    if (active) {
+      drawStrokeOnCtx(ctx, active);
     }
     ctx.restore();
   }, []);
-
-  const redrawAll = useCallback(
-    (list: Stroke[], active?: Stroke | null) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const dpr = window.devicePixelRatio || 1;
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.scale(dpr, dpr);
-
-      for (const s of list) {
-        drawStrokeOnCtx(ctx, s);
-      }
-      if (active) {
-        drawStrokeOnCtx(ctx, active);
-      }
-      ctx.restore();
-    },
-    [drawStrokeOnCtx],
-  );
 
   useEffect(() => {
     const resize = () => {
@@ -211,6 +171,12 @@ export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
   };
 
   const handleCheckCanvas = async () => {
+    if (strokes.length === 0) {
+      setAiFeedback(null);
+      setAiError("Napiš svůj postup do Plochy na počítání, ať ti AI může zkontrolovat, kde děláš chybu.");
+      return;
+    }
+
     const imageBase64 = exportWhiteBgPngBase64();
     if (!imageBase64) return;
     setAiLoading(true);
@@ -223,8 +189,10 @@ export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
         subject: question.subject,
         question_text: question.question_text,
         correct_answer: question.correct_answer,
+        user_answer: userAnswer?.trim() || undefined,
         image_base64: imageBase64,
       });
+      onAiChecked?.();
       setAiFeedback(res.reply);
     } catch (err) {
       setAiError(
@@ -315,7 +283,7 @@ export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
             <div className="mb-2 flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-indigo-700">
                 <Sparkles className="h-4 w-4" />
-                <span>AI kontrola postupu</span>
+                <span>AI kontrola postupu z plochy</span>
               </div>
               <button
                 type="button"
@@ -329,7 +297,7 @@ export const ScratchpadCanvas: React.FC<ScratchpadCanvasProps> = ({
               </button>
             </div>
             {aiError ? (
-              <p className="text-sm font-medium text-rose-600">{aiError}</p>
+              <p className="text-sm font-medium text-amber-800">{aiError}</p>
             ) : (
               <div className="max-h-60 overflow-y-auto text-sm text-slate-800">
                 <MathText text={aiFeedback || ""} />

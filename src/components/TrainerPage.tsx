@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
+  AlertTriangle,
   ArrowLeft,
+  BookOpenCheck,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -15,8 +17,9 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { buildAdaptiveBatch, insertRetryInQueue } from "../lib/adaptive";
+import { buildAdaptiveBatch, pickSimilarQuestion } from "../lib/adaptive";
 import { extractOptionKey, isAnswerCorrect } from "../lib/answerCheck";
+import { renderStrokesToPngBase64 } from "../lib/canvasExport";
 import { callGeminiTutor } from "../lib/supabase";
 import type {
   AdaptiveBucket,
@@ -25,12 +28,13 @@ import type {
   ProgressEntry,
   ProgressStatus,
   Question,
+  Stroke,
   Subject,
   SubjectFilter,
   TopicStat,
 } from "../types";
 import { MathText } from "./MathText";
-import { ScratchpadCanvas, type Stroke } from "./ScratchpadCanvas";
+import { ScratchpadCanvas } from "./ScratchpadCanvas";
 
 interface TrainerPageProps {
   mode: "adaptive" | "mission" | "mistakes";
@@ -52,6 +56,7 @@ const BUCKET_LABELS: Record<AdaptiveBucket, { label: string; style: string }> = 
   new: { label: "Nové téma", style: "bg-sky-50 text-sky-700 border-sky-200" },
   review: { label: "Opakování", style: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   retry: { label: "Znovu k opravě", style: "bg-amber-50 text-amber-700 border-amber-200" },
+  similar: { label: "Podobná úloha", style: "bg-amber-50 text-amber-800 border-amber-300" },
 };
 
 export const TrainerPage: React.FC<TrainerPageProps> = ({
@@ -88,55 +93,72 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       .map((q) => q.id);
   });
 
-  // Adaptive session queue state (15-question rounds that extend seamlessly)
-  const [adaptiveQueue, setAdaptiveQueue] = useState<AdaptiveItem[]>([]);
-  const [adaptiveRoundResults, setAdaptiveRoundResults] = useState<Record<number, "correct" | "wrong">>({});
+  // Session queue used across all modes so immediate similar-question follow-up works everywhere
+  const [sessionQueue, setSessionQueue] = useState<AdaptiveItem[]>([]);
+  const [sessionResults, setSessionResults] = useState<Record<number, "correct" | "partial" | "wrong">>({});
   const [adaptiveSolvedTotal, setAdaptiveSolvedTotal] = useState(0);
-  const recentAdaptiveIdsRef = useRef<Set<string>>(new Set());
+  const recentIdsRef = useRef<Set<string>>(new Set());
 
-  // Initialize adaptive queue once questions are loaded
+  // Track whether user saw explanation / AI canvas check / failed first attempt per queue index
+  const [assistedSlots, setAssistedSlots] = useState<Record<number, boolean>>({});
+
   useEffect(() => {
-    if (mode !== "adaptive" || questions.length === 0 || adaptiveQueue.length > 0) return;
-    const batch = buildAdaptiveBatch({
-      questions,
-      progressMap,
-      topicStatsMap,
-      subjectFilter: activeSubjectFilter,
-      batchSize: 15,
-    });
-    for (const item of batch) {
-      recentAdaptiveIdsRef.current.add(item.question.id);
-    }
-    setAdaptiveQueue(batch);
-  }, [mode, questions, adaptiveQueue.length, progressMap, topicStatsMap, activeSubjectFilter]);
+    if (questions.length === 0 || sessionQueue.length > 0) return;
 
-  const staticQuestions = useMemo(() => {
-    if (mode === "adaptive") return [];
+    if (mode === "adaptive") {
+      const batch = buildAdaptiveBatch({
+        questions,
+        progressMap,
+        topicStatsMap,
+        subjectFilter: activeSubjectFilter,
+        batchSize: 15,
+      });
+      for (const item of batch) {
+        recentIdsRef.current.add(item.question.id);
+      }
+      setSessionQueue(batch);
+      return;
+    }
+
     if (mode === "mistakes") {
       const idSet = new Set(mistakeIdsSnapshot);
-      return questions.filter((q) => idSet.has(q.id));
+      const list = questions
+        .filter((q) => idSet.has(q.id))
+        .map((q) => ({ question: q, bucket: "retry" as AdaptiveBucket }));
+      setSessionQueue(list);
+      return;
     }
-    if (!mission) return [];
-    const list =
-      mission.mission_type === "topic"
-        ? questions.filter((q) => q.subject === mission.subject && q.topic_tag === mission.title)
-        : questions.filter(
-            (q) =>
-              q.subject === mission.subject &&
-              (q.mission_id === mission.id || q.source_year === mission.title),
-          );
-    return [...list].sort((a, b) => {
-      const yearCmp = a.source_year.localeCompare(b.source_year, "cs");
-      if (yearCmp !== 0) return yearCmp;
-      return (a.question_number ?? 999) - (b.question_number ?? 999);
-    });
-  }, [mode, mission, questions, mistakeIdsSnapshot]);
 
-  const sessionLength = mode === "adaptive" ? adaptiveQueue.length : staticQuestions.length;
+    if (mission) {
+      const list =
+        mission.mission_type === "topic"
+          ? questions.filter((q) => q.subject === mission.subject && q.topic_tag === mission.title)
+          : questions.filter(
+              (q) =>
+                q.subject === mission.subject &&
+                (q.mission_id === mission.id || q.source_year === mission.title),
+            );
+      const sorted = [...list].sort((a, b) => {
+        const yearCmp = a.source_year.localeCompare(b.source_year, "cs");
+        if (yearCmp !== 0) return yearCmp;
+        return (a.question_number ?? 999) - (b.question_number ?? 999);
+      });
+      setSessionQueue(sorted.map((q) => ({ question: q, bucket: "new" as AdaptiveBucket })));
+    }
+  }, [
+    mode,
+    questions,
+    sessionQueue.length,
+    progressMap,
+    topicStatsMap,
+    activeSubjectFilter,
+    mistakeIdsSnapshot,
+    mission,
+  ]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerValue, setAnswerValue] = useState("");
-  const [evaluation, setEvaluation] = useState<"idle" | "correct" | "wrong">("idle");
+  const [evaluation, setEvaluation] = useState<"idle" | "correct" | "partial" | "wrong">("idle");
   const [showCorrectAnswer, setShowCorrectAnswer] = useState(false);
   const [showFormatHelp, setShowFormatHelp] = useState(false);
   const [showCanvas, setShowCanvas] = useState(false);
@@ -144,24 +166,28 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
   const [aiExplainLoading, setAiExplainLoading] = useState(false);
   const [aiExplanation, setAiExplanation] = useState<string | null>(null);
+  const [aiEmptyCanvasNotice, setAiEmptyCanvasNotice] = useState<string | null>(null);
   const [aiExplainError, setAiExplainError] = useState<string | null>(null);
 
-  const currentAdaptiveItem = mode === "adaptive" ? adaptiveQueue[currentIndex] ?? null : null;
-  const currentQuestion =
-    mode === "adaptive"
-      ? currentAdaptiveItem?.question ?? null
-      : staticQuestions[currentIndex] ?? null;
+  const currentItem = sessionQueue[currentIndex] ?? null;
+  const currentQuestion = currentItem?.question ?? null;
+  const sessionLength = sessionQueue.length;
 
   useEffect(() => {
     setAnswerValue("");
     setEvaluation("idle");
     setShowCorrectAnswer(false);
     setAiExplanation(null);
+    setAiEmptyCanvasNotice(null);
     setAiExplainError(null);
     if (currentQuestion?.answer_type === "input") {
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [currentQuestion?.id, currentIndex]);
+
+  const markSlotAssisted = useCallback((idx: number) => {
+    setAssistedSlots((prev) => ({ ...prev, [idx]: true }));
+  }, []);
 
   const insertSymbol = (sym: string) => {
     const el = inputRef.current;
@@ -186,24 +212,71 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       const raw = overrideAnswer ?? answerValue;
       if (!raw.trim()) return;
 
-      const correct = isAnswerCorrect(currentQuestion, raw);
-      const status: ProgressStatus = correct ? "correct" : "wrong";
-      setEvaluation(status);
+      const isRight = isAnswerCorrect(currentQuestion, raw);
+      let status: ProgressStatus;
 
-      if (mode === "adaptive") {
-        setAdaptiveSolvedTotal((n) => n + 1);
-        setAdaptiveRoundResults((prev) => ({ ...prev, [currentIndex]: status }));
-        if (!correct) {
-          setAdaptiveQueue((prev) => insertRetryInQueue(prev, currentIndex, currentQuestion));
+      if (isRight) {
+        const hadHelpOrFollowup =
+          Boolean(assistedSlots[currentIndex]) || currentItem?.bucket === "similar";
+        status = hadHelpOrFollowup ? "partial" : "correct";
+        setEvaluation(status);
+      } else {
+        status = "wrong";
+        setEvaluation("wrong");
+        markSlotAssisted(currentIndex);
+
+        // Immediately queue a similar question from the exact same topic_tag right next (currentIndex + 1)
+        const nextItem = sessionQueue[currentIndex + 1];
+        const alreadyHasSimilarNext =
+          nextItem &&
+          nextItem.bucket === "similar" &&
+          nextItem.question.topic_tag === currentQuestion.topic_tag;
+
+        if (!alreadyHasSimilarNext) {
+          const similar = pickSimilarQuestion({
+            questions,
+            currentQuestion,
+            excludeIds: recentIdsRef.current,
+            progressMap,
+          });
+          if (similar) {
+            recentIdsRef.current.add(similar.id);
+            setSessionQueue((prev) => {
+              const next = [...prev];
+              next.splice(currentIndex + 1, 0, {
+                question: similar,
+                bucket: "similar",
+              });
+              return next;
+            });
+          }
         }
       }
 
+      if (mode === "adaptive") {
+        setAdaptiveSolvedTotal((n) => n + 1);
+      }
+      setSessionResults((prev) => ({ ...prev, [currentIndex]: status as "correct" | "partial" | "wrong" }));
       await onSaveProgress(currentQuestion, status, raw.trim());
     },
-    [currentQuestion, evaluation, answerValue, mode, currentIndex, onSaveProgress],
+    [
+      currentQuestion,
+      evaluation,
+      answerValue,
+      assistedSlots,
+      currentIndex,
+      currentItem?.bucket,
+      sessionQueue,
+      questions,
+      progressMap,
+      mode,
+      onSaveProgress,
+      markSlotAssisted,
+    ],
   );
 
   const handleRetry = () => {
+    markSlotAssisted(currentIndex);
     setEvaluation("idle");
     setShowCorrectAnswer(false);
     setAnswerValue("");
@@ -219,9 +292,8 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     }
 
     if (mode === "adaptive") {
-      // Seamlessly generate next adaptive 15-question round using updated stats
-      if (recentAdaptiveIdsRef.current.size > Math.max(40, questions.length * 0.6)) {
-        recentAdaptiveIdsRef.current.clear();
+      if (recentIdsRef.current.size > Math.max(40, questions.length * 0.6)) {
+        recentIdsRef.current.clear();
       }
       const nextBatch = buildAdaptiveBatch({
         questions,
@@ -230,13 +302,14 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         subjectFilter: activeSubjectFilter,
         batchSize: 15,
         excludeLastId: currentQuestion?.id ?? null,
-        recentIds: recentAdaptiveIdsRef.current,
+        recentIds: recentIdsRef.current,
       });
       for (const item of nextBatch) {
-        recentAdaptiveIdsRef.current.add(item.question.id);
+        recentIdsRef.current.add(item.question.id);
       }
-      setAdaptiveQueue(nextBatch);
-      setAdaptiveRoundResults({});
+      setSessionQueue(nextBatch);
+      setSessionResults({});
+      setAssistedSlots({});
       setCurrentIndex(0);
       return;
     }
@@ -281,29 +354,46 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [evaluation, showCanvas, answerValue, handleNext, handleCheck]);
 
-  const handleAskAiExplain = async () => {
+  // "Vysvětlit pomocí AI" -> tied directly to the freehand canvas (check_canvas)
+  const handleAskAiExplainCanvas = async () => {
     if (!currentQuestion) return;
-    setAiExplainLoading(true);
+    const strokes = canvasByQuestion[currentQuestion.id] ?? [];
+
     setAiExplainError(null);
+    setAiExplanation(null);
+    setAiEmptyCanvasNotice(null);
+
+    if (strokes.length === 0) {
+      setAiEmptyCanvasNotice(
+        "Napiš svůj postup do Plochy na počítání, ať ti AI může zkontrolovat, kde děláš chybu.",
+      );
+      return;
+    }
+
+    const imageBase64 = renderStrokesToPngBase64(strokes);
+    if (!imageBase64) {
+      setAiEmptyCanvasNotice(
+        "Napiš svůj postup do Plochy na počítání, ať ti AI může zkontrolovat, kde děláš chybu.",
+      );
+      return;
+    }
+
+    markSlotAssisted(currentIndex);
+    setAiExplainLoading(true);
     try {
       const res = await callGeminiTutor({
-        action: "explain",
+        action: "check_canvas",
         subject: currentQuestion.subject,
         question_text: currentQuestion.question_text,
-        options: currentQuestion.options,
         correct_answer: currentQuestion.correct_answer,
         user_answer: answerValue.trim() || undefined,
-        explanation: currentQuestion.explanation,
+        image_base64: imageBase64,
       });
       setAiExplanation(res.reply);
     } catch (err) {
-      if (currentQuestion.explanation) {
-        setAiExplanation(currentQuestion.explanation);
-      } else {
-        setAiExplainError(
-          err instanceof Error ? err.message : "AI vysvětlení se nepodařilo načíst.",
-        );
-      }
+      setAiExplainError(
+        err instanceof Error ? err.message : "AI kontrola zápisu z plochy se nezdařila.",
+      );
     } finally {
       setAiExplainLoading(false);
     }
@@ -343,10 +433,16 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
         ? `Oprava chyb (${subject === "cestina" ? "Český jazyk" : "Matematika"})`
         : mission?.title || "Procvičování";
 
-  const bucketBadge = currentAdaptiveItem ? BUCKET_LABELS[currentAdaptiveItem.bucket] : null;
+  const bucketBadge =
+    mode === "adaptive" || currentItem?.bucket === "similar"
+      ? BUCKET_LABELS[currentItem.bucket]
+      : null;
+
+  const hasSimilarNext =
+    evaluation === "wrong" && sessionQueue[currentIndex + 1]?.bucket === "similar";
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-36">
+    <div className="min-h-screen bg-slate-50 pb-40">
       {/* Top Progress Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto max-w-4xl px-4 py-3 sm:px-6">
@@ -396,31 +492,30 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
             </div>
           </div>
 
-          {/* Segmented Progress Bar */}
+          {/* Segmented Progress Bar (green=correct, amber=partial, red=wrong, blue=current) */}
           <div className="mt-3 flex items-center gap-1">
-            {(mode === "adaptive" ? adaptiveQueue.map((i) => i.question) : staticQuestions).map(
-              (q, idx) => {
-                const saved =
-                  mode === "adaptive" ? adaptiveRoundResults[idx] : progressMap[q.id]?.status;
-                let colorClass = "bg-slate-200 hover:bg-slate-300";
-                if (idx === currentIndex) {
-                  colorClass = "bg-indigo-600 ring-2 ring-indigo-200";
-                } else if (saved === "correct") {
-                  colorClass = "bg-emerald-500 hover:bg-emerald-600";
-                } else if (saved === "wrong") {
-                  colorClass = "bg-rose-500 hover:bg-rose-600";
-                }
-                return (
-                  <button
-                    key={`${q.id}-${idx}`}
-                    type="button"
-                    onClick={() => setCurrentIndex(idx)}
-                    title={`Úloha ${idx + 1}`}
-                    className={`h-2.5 flex-1 rounded-full transition-all ${colorClass}`}
-                  />
-                );
-              },
-            )}
+            {sessionQueue.map((item, idx) => {
+              const saved = sessionResults[idx] ?? (mode !== "adaptive" ? progressMap[item.question.id]?.status : undefined);
+              let colorClass = "bg-slate-200 hover:bg-slate-300";
+              if (idx === currentIndex) {
+                colorClass = "bg-indigo-600 ring-2 ring-indigo-200";
+              } else if (saved === "correct") {
+                colorClass = "bg-emerald-500 hover:bg-emerald-600";
+              } else if (saved === "partial") {
+                colorClass = "bg-amber-400 hover:bg-amber-500";
+              } else if (saved === "wrong") {
+                colorClass = "bg-rose-500 hover:bg-rose-600";
+              }
+              return (
+                <button
+                  key={`${item.question.id}-${idx}`}
+                  type="button"
+                  onClick={() => setCurrentIndex(idx)}
+                  title={`Úloha ${idx + 1}`}
+                  className={`h-2.5 flex-1 rounded-full transition-all ${colorClass}`}
+                />
+              );
+            })}
           </div>
         </div>
       </header>
@@ -455,7 +550,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               className="inline-flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100"
             >
               <PenTool className="h-4 w-4" />
-              <span>Plocha na počítání</span>
+              <span>
+                Plocha na počítání
+                {(canvasByQuestion[currentQuestion.id]?.length ?? 0) > 0 ? " (napsáno)" : ""}
+              </span>
             </button>
           </div>
 
@@ -500,6 +598,8 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                     btnStyle = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-100";
                   } else if (evaluation === "correct" && isSelected) {
                     btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900";
+                  } else if (evaluation === "partial" && isSelected) {
+                    btnStyle = "border-amber-500 bg-amber-50 text-amber-900";
                   } else if (evaluation === "wrong" && isSelected) {
                     btnStyle = "border-rose-500 bg-rose-50 text-rose-900";
                   } else if (showCorrectAnswer && isRightOpt) {
@@ -537,6 +637,8 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                     btnStyle = "border-indigo-600 bg-indigo-50 text-indigo-800 ring-2 ring-indigo-100";
                   } else if (evaluation === "correct" && selected) {
                     btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-800";
+                  } else if (evaluation === "partial" && selected) {
+                    btnStyle = "border-amber-500 bg-amber-50 text-amber-800";
                   } else if (evaluation === "wrong" && selected) {
                     btnStyle = "border-rose-500 bg-rose-50 text-rose-800";
                   } else if (showCorrectAnswer && isRight) {
@@ -577,7 +679,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                   className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100 disabled:bg-slate-50"
                 />
 
-                {/* Quick Math Symbol Bar */}
                 {currentQuestion.subject === "matematika" && evaluation === "idle" && (
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-semibold text-slate-500">Rychlé znaky:</span>
@@ -594,7 +695,6 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                   </div>
                 )}
 
-                {/* Collapsible Format Help */}
                 <div>
                   <button
                     type="button"
@@ -646,7 +746,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
               <button
                 type="button"
-                onClick={handleAskAiExplain}
+                onClick={handleAskAiExplainCanvas}
                 disabled={aiExplainLoading}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-violet-50/70 px-4 py-3.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-100 disabled:opacity-60"
               >
@@ -655,14 +755,38 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 ) : (
                   <Sparkles className="h-4 w-4" />
                 )}
-                <span>Proč je to takhle? Vysvětlí ti to AI</span>
+                <span>Vysvětlit pomocí AI</span>
               </button>
             </div>
           </div>
         </article>
 
-        {/* Revealed Correct Answer Box */}
-        {showCorrectAnswer && (
+        {/* Automatic Immediate Explanation on Wrong Answer */}
+        {evaluation === "wrong" && (
+          <div className="rounded-3xl border border-rose-200 bg-white p-5 shadow-xs sm:p-6">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-rose-700">
+                <BookOpenCheck className="h-4 w-4" />
+                <span>Vysvětlení chyby a správný postup</span>
+              </div>
+              <span className="rounded-xl bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
+                Správná odpověď: {currentQuestion.correct_answer}
+              </span>
+            </div>
+            <div className="text-sm text-slate-800 sm:text-base">
+              {currentQuestion.explanation ? (
+                <MathText text={currentQuestion.explanation} />
+              ) : (
+                <p>
+                  Správný výsledek je <strong>{currentQuestion.correct_answer}</strong>. Zkus si postup zapsat do Plochy na počítání a klikni na „Vysvětlit pomocí AI“.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Revealed Correct Answer Box (when explicitly clicked on non-wrong or retry) */}
+        {showCorrectAnswer && evaluation !== "wrong" && (
           <div className="rounded-3xl border border-indigo-200 bg-indigo-50/80 p-5 text-sm text-indigo-950">
             <div className="font-bold">
               Správná odpověď: <span className="text-indigo-700">{currentQuestion.correct_answer}</span>
@@ -675,12 +799,30 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </div>
         )}
 
-        {/* AI Explanation Drawer */}
+        {/* Empty Canvas Notice */}
+        {aiEmptyCanvasNotice && (
+          <div className="flex flex-col gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <p className="font-medium">{aiEmptyCanvasNotice}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowCanvas(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-amber-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
+            >
+              <PenTool className="h-3.5 w-3.5" />
+              <span>Otevřít Plochu na počítání</span>
+            </button>
+          </div>
+        )}
+
+        {/* AI Canvas Analysis Drawer */}
         {(aiExplanation || aiExplainError) && (
           <div className="rounded-3xl border border-violet-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="mb-2 flex items-center gap-2 text-sm font-bold text-violet-700">
               <Sparkles className="h-4 w-4" />
-              <span>AI vysvětlení krok za krokem</span>
+              <span>AI kontrola tvého zápisu z Plochy na počítání</span>
             </div>
             {aiExplainError ? (
               <p className="text-sm font-medium text-rose-600">{aiExplainError}</p>
@@ -699,34 +841,52 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           className={`fixed inset-x-0 bottom-0 z-40 border-t px-4 py-4 shadow-lg backdrop-blur-md sm:px-6 ${
             evaluation === "correct"
               ? "border-emerald-200 bg-emerald-50/95"
-              : "border-rose-200 bg-rose-50/95"
+              : evaluation === "partial"
+                ? "border-amber-200 bg-amber-50/95"
+                : "border-rose-200 bg-rose-50/95"
           }`}
         >
           <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               {evaluation === "correct" ? (
                 <CheckCircle2 className="h-7 w-7 shrink-0 text-emerald-600" />
+              ) : evaluation === "partial" ? (
+                <AlertTriangle className="h-7 w-7 shrink-0 text-amber-600" />
               ) : (
                 <XCircle className="h-7 w-7 shrink-0 text-rose-600" />
               )}
               <div>
                 <p
                   className={`text-base font-extrabold ${
-                    evaluation === "correct" ? "text-emerald-900" : "text-rose-900"
-                  }`}
-                >
-                  {evaluation === "correct" ? "Správně! Skvělá práce." : "Tohle ne, nevadí!"}
-                </p>
-                <p
-                  className={`text-xs font-medium ${
-                    evaluation === "correct" ? "text-emerald-700" : "text-rose-700"
+                    evaluation === "correct"
+                      ? "text-emerald-900"
+                      : evaluation === "partial"
+                        ? "text-amber-900"
+                        : "text-rose-900"
                   }`}
                 >
                   {evaluation === "correct"
-                    ? "Stiskni Enter nebo klikni na Další pro okamžité pokračování."
-                    : mode === "adaptive"
-                      ? "Zařadili jsme ti úlohu k zopakování později v relaci."
-                      : "Zkus se podívat na postup nebo to zkus znovu."}
+                    ? "Správně napoprvé! Skvělá práce."
+                    : evaluation === "partial"
+                      ? "Částečně hotovo!"
+                      : "Tohle ne, nevadí!"}
+                </p>
+                <p
+                  className={`text-xs font-medium ${
+                    evaluation === "correct"
+                      ? "text-emerald-700"
+                      : evaluation === "partial"
+                        ? "text-amber-800"
+                        : "text-rose-700"
+                  }`}
+                >
+                  {evaluation === "correct"
+                    ? "Plný bod pro toto téma. Stiskni Enter nebo Další."
+                    : evaluation === "partial"
+                      ? "Vyřešeno s pomocí nebo na navazující úloze – téma si ještě procvičíš."
+                      : hasSimilarNext
+                        ? "Pod tlačítkem Další hned dostaneš podobnou úlohu ze stejného tématu."
+                        : "Prostuduj si postup výše nebo to zkus znovu."}
                 </p>
               </div>
             </div>
@@ -736,7 +896,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 <>
                   <button
                     type="button"
-                    onClick={() => setShowCorrectAnswer(true)}
+                    onClick={() => {
+                      markSlotAssisted(currentIndex);
+                      setShowCorrectAnswer(true);
+                    }}
                     className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-200 bg-white px-3.5 py-2.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100/60"
                   >
                     <Eye className="h-4 w-4" />
@@ -759,13 +922,17 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 className={`inline-flex items-center gap-1.5 rounded-2xl px-5 py-2.5 text-sm font-bold text-white shadow-xs transition ${
                   evaluation === "correct"
                     ? "bg-emerald-600 hover:bg-emerald-700"
-                    : "bg-rose-600 hover:bg-rose-700"
+                    : evaluation === "partial"
+                      ? "bg-amber-600 hover:bg-amber-700"
+                      : "bg-rose-600 hover:bg-rose-700"
                 }`}
               >
                 <span>
                   {mode !== "adaptive" && currentIndex >= sessionLength - 1
                     ? "Dokončit"
-                    : "Další >"}
+                    : hasSimilarNext
+                      ? "Další (podobná) >"
+                      : "Další >"}
                 </span>
               </button>
             </div>
@@ -777,6 +944,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       {showCanvas && (
         <ScratchpadCanvas
           question={currentQuestion}
+          userAnswer={answerValue}
           strokes={canvasByQuestion[currentQuestion.id] ?? []}
           onStrokesChange={(nextStrokes) =>
             setCanvasByQuestion((prev) => ({
@@ -784,6 +952,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               [currentQuestion.id]: nextStrokes,
             }))
           }
+          onAiChecked={() => markSlotAssisted(currentIndex)}
           onClose={() => setShowCanvas(false)}
         />
       )}

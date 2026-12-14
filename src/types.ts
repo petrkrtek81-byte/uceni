@@ -1,8 +1,15 @@
 export type Subject = "matematika" | "cestina";
 export type SubjectFilter = Subject | "oboje";
 export type AnswerType = "input" | "abcd" | "ano_ne";
-export type ProgressStatus = "correct" | "wrong" | "skipped";
-export type AdaptiveBucket = "weak" | "new" | "review" | "retry";
+export type ProgressStatus = "correct" | "partial" | "wrong" | "skipped";
+export type AdaptiveBucket = "weak" | "new" | "review" | "retry" | "similar";
+
+export interface Stroke {
+  points: Array<{ x: number; y: number }>;
+  color: string;
+  size: number;
+  isEraser: boolean;
+}
 
 export interface Mission {
   id: string;
@@ -42,6 +49,7 @@ export interface TopicStat {
   subject: Subject;
   topic_tag: string;
   correct_count: number;
+  partial_count: number;
   wrong_count: number;
   mastery_score: number;
   last_practiced_at: string;
