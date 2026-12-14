@@ -1,6 +1,8 @@
 export type Subject = "matematika" | "cestina";
+export type SubjectFilter = Subject | "oboje";
 export type AnswerType = "input" | "abcd" | "ano_ne";
 export type ProgressStatus = "correct" | "wrong" | "skipped";
+export type AdaptiveBucket = "weak" | "new" | "review" | "retry";
 
 export interface Mission {
   id: string;
@@ -34,4 +36,18 @@ export interface ProgressEntry {
   status: ProgressStatus;
   user_answer: string | null;
   updated_at: string;
+}
+
+export interface TopicStat {
+  subject: Subject;
+  topic_tag: string;
+  correct_count: number;
+  wrong_count: number;
+  mastery_score: number;
+  last_practiced_at: string;
+}
+
+export interface AdaptiveItem {
+  question: Question;
+  bucket: AdaptiveBucket;
 }

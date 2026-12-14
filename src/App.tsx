@@ -6,10 +6,10 @@ import { MissionListPage } from "./components/MissionListPage";
 import { TrainerPage } from "./components/TrainerPage";
 import { useProgress } from "./hooks/useProgress";
 import { supabase } from "./lib/supabase";
-import type { Mission, Question, Subject } from "./types";
+import type { Mission, Question, SubjectFilter } from "./types";
 
 export const App: React.FC = () => {
-  const [subject, setSubject] = useState<Subject>("matematika");
+  const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>("oboje");
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
 
@@ -81,7 +81,10 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const { progressMap, saveProgress, resetAllGuestProgress } = useProgress(user);
+  const { progressMap, topicStatsMap, saveProgress, resetAllGuestProgress } = useProgress(
+    user,
+    questions,
+  );
 
   return (
     <HashRouter>
@@ -90,17 +93,31 @@ export const App: React.FC = () => {
           path="/"
           element={
             <MissionListPage
-              subject={subject}
-              onSubjectChange={setSubject}
+              subjectFilter={subjectFilter}
+              onSubjectFilterChange={setSubjectFilter}
               missions={missions}
               questions={questions}
               progressMap={progressMap}
+              topicStatsMap={topicStatsMap}
               loadingData={loadingData}
               dataError={dataError}
               user={user}
               onOpenAuth={() => setAuthOpen(true)}
               onSignOut={() => supabase.auth.signOut()}
               onResetGuest={resetAllGuestProgress}
+            />
+          }
+        />
+        <Route
+          path="/train/adaptive/:subjectFilter"
+          element={
+            <TrainerPage
+              mode="adaptive"
+              missions={missions}
+              questions={questions}
+              progressMap={progressMap}
+              topicStatsMap={topicStatsMap}
+              onSaveProgress={saveProgress}
             />
           }
         />
@@ -112,6 +129,7 @@ export const App: React.FC = () => {
               missions={missions}
               questions={questions}
               progressMap={progressMap}
+              topicStatsMap={topicStatsMap}
               onSaveProgress={saveProgress}
             />
           }
@@ -124,6 +142,7 @@ export const App: React.FC = () => {
               missions={missions}
               questions={questions}
               progressMap={progressMap}
+              topicStatsMap={topicStatsMap}
               onSaveProgress={saveProgress}
             />
           }

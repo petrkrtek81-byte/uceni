@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -15,19 +15,31 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
+import { buildAdaptiveBatch, insertRetryInQueue } from "../lib/adaptive";
 import { extractOptionKey, isAnswerCorrect } from "../lib/answerCheck";
 import { callGeminiTutor } from "../lib/supabase";
-import type { Mission, ProgressEntry, ProgressStatus, Question, Subject } from "../types";
+import type {
+  AdaptiveBucket,
+  AdaptiveItem,
+  Mission,
+  ProgressEntry,
+  ProgressStatus,
+  Question,
+  Subject,
+  SubjectFilter,
+  TopicStat,
+} from "../types";
 import { MathText } from "./MathText";
 import { ScratchpadCanvas, type Stroke } from "./ScratchpadCanvas";
 
 interface TrainerPageProps {
-  mode: "mission" | "mistakes";
+  mode: "adaptive" | "mission" | "mistakes";
   missions: Mission[];
   questions: Question[];
   progressMap: Record<string, ProgressEntry>;
+  topicStatsMap: Record<string, TopicStat>;
   onSaveProgress: (
-    questionId: string,
+    question: Question,
     status: ProgressStatus,
     userAnswer: string | null,
   ) => Promise<void>;
@@ -35,23 +47,40 @@ interface TrainerPageProps {
 
 const MATH_SYMBOLS = ["-", "×", ":", ",", "/", "^"];
 
+const BUCKET_LABELS: Record<AdaptiveBucket, { label: string; style: string }> = {
+  weak: { label: "Slabší téma", style: "bg-rose-50 text-rose-700 border-rose-200" },
+  new: { label: "Nové téma", style: "bg-sky-50 text-sky-700 border-sky-200" },
+  review: { label: "Opakování", style: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  retry: { label: "Znovu k opravě", style: "bg-amber-50 text-amber-700 border-amber-200" },
+};
+
 export const TrainerPage: React.FC<TrainerPageProps> = ({
   mode,
   missions,
   questions,
   progressMap,
+  topicStatsMap,
   onSaveProgress,
 }) => {
-  const { missionId, subject } = useParams<{ missionId?: string; subject?: Subject }>();
+  const { missionId, subject, subjectFilter } = useParams<{
+    missionId?: string;
+    subject?: Subject;
+    subjectFilter?: SubjectFilter;
+  }>();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const activeSubjectFilter: SubjectFilter =
+    subjectFilter === "matematika" || subjectFilter === "cestina" || subjectFilter === "oboje"
+      ? subjectFilter
+      : "oboje";
 
   const mission = useMemo(
     () => (mode === "mission" ? missions.find((m) => m.id === missionId) ?? null : null),
     [mode, missions, missionId],
   );
 
-  // Freeze mistake question IDs when entering mistake repair mode so answering doesn't shift array indices mid-session
+  // Freeze mistake question IDs when entering mistake repair mode
   const [mistakeIdsSnapshot] = useState<string[]>(() => {
     if (mode !== "mistakes") return [];
     return questions
@@ -59,7 +88,30 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
       .map((q) => q.id);
   });
 
-  const sessionQuestions = useMemo(() => {
+  // Adaptive session queue state (15-question rounds that extend seamlessly)
+  const [adaptiveQueue, setAdaptiveQueue] = useState<AdaptiveItem[]>([]);
+  const [adaptiveRoundResults, setAdaptiveRoundResults] = useState<Record<number, "correct" | "wrong">>({});
+  const [adaptiveSolvedTotal, setAdaptiveSolvedTotal] = useState(0);
+  const recentAdaptiveIdsRef = useRef<Set<string>>(new Set());
+
+  // Initialize adaptive queue once questions are loaded
+  useEffect(() => {
+    if (mode !== "adaptive" || questions.length === 0 || adaptiveQueue.length > 0) return;
+    const batch = buildAdaptiveBatch({
+      questions,
+      progressMap,
+      topicStatsMap,
+      subjectFilter: activeSubjectFilter,
+      batchSize: 15,
+    });
+    for (const item of batch) {
+      recentAdaptiveIdsRef.current.add(item.question.id);
+    }
+    setAdaptiveQueue(batch);
+  }, [mode, questions, adaptiveQueue.length, progressMap, topicStatsMap, activeSubjectFilter]);
+
+  const staticQuestions = useMemo(() => {
+    if (mode === "adaptive") return [];
     if (mode === "mistakes") {
       const idSet = new Set(mistakeIdsSnapshot);
       return questions.filter((q) => idSet.has(q.id));
@@ -80,6 +132,8 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     });
   }, [mode, mission, questions, mistakeIdsSnapshot]);
 
+  const sessionLength = mode === "adaptive" ? adaptiveQueue.length : staticQuestions.length;
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerValue, setAnswerValue] = useState("");
   const [evaluation, setEvaluation] = useState<"idle" | "correct" | "wrong">("idle");
@@ -92,7 +146,11 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   const [aiExplanation, setAiExplanation] = useState<string | null>(null);
   const [aiExplainError, setAiExplainError] = useState<string | null>(null);
 
-  const currentQuestion = sessionQuestions[currentIndex] ?? null;
+  const currentAdaptiveItem = mode === "adaptive" ? adaptiveQueue[currentIndex] ?? null : null;
+  const currentQuestion =
+    mode === "adaptive"
+      ? currentAdaptiveItem?.question ?? null
+      : staticQuestions[currentIndex] ?? null;
 
   useEffect(() => {
     setAnswerValue("");
@@ -100,7 +158,10 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     setShowCorrectAnswer(false);
     setAiExplanation(null);
     setAiExplainError(null);
-  }, [currentQuestion?.id]);
+    if (currentQuestion?.answer_type === "input") {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  }, [currentQuestion?.id, currentIndex]);
 
   const insertSymbol = (sym: string) => {
     const el = inputRef.current;
@@ -119,35 +180,106 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     });
   };
 
-  const handleCheck = async (overrideAnswer?: string) => {
-    if (!currentQuestion) return;
-    const raw = overrideAnswer ?? answerValue;
-    if (!raw.trim()) return;
+  const handleCheck = useCallback(
+    async (overrideAnswer?: string) => {
+      if (!currentQuestion || evaluation !== "idle") return;
+      const raw = overrideAnswer ?? answerValue;
+      if (!raw.trim()) return;
 
-    const correct = isAnswerCorrect(currentQuestion, raw);
-    setEvaluation(correct ? "correct" : "wrong");
-    await onSaveProgress(currentQuestion.id, correct ? "correct" : "wrong", raw.trim());
-  };
+      const correct = isAnswerCorrect(currentQuestion, raw);
+      const status: ProgressStatus = correct ? "correct" : "wrong";
+      setEvaluation(status);
+
+      if (mode === "adaptive") {
+        setAdaptiveSolvedTotal((n) => n + 1);
+        setAdaptiveRoundResults((prev) => ({ ...prev, [currentIndex]: status }));
+        if (!correct) {
+          setAdaptiveQueue((prev) => insertRetryInQueue(prev, currentIndex, currentQuestion));
+        }
+      }
+
+      await onSaveProgress(currentQuestion, status, raw.trim());
+    },
+    [currentQuestion, evaluation, answerValue, mode, currentIndex, onSaveProgress],
+  );
 
   const handleRetry = () => {
     setEvaluation("idle");
     setShowCorrectAnswer(false);
     setAnswerValue("");
-  };
-
-  const handleNext = () => {
-    if (currentIndex < sessionQuestions.length - 1) {
-      setCurrentIndex((i) => i + 1);
-    } else {
-      navigate("/");
+    if (currentQuestion?.answer_type === "input") {
+      requestAnimationFrame(() => inputRef.current?.focus());
     }
   };
+
+  const handleNext = useCallback(() => {
+    if (currentIndex < sessionLength - 1) {
+      setCurrentIndex((i) => i + 1);
+      return;
+    }
+
+    if (mode === "adaptive") {
+      // Seamlessly generate next adaptive 15-question round using updated stats
+      if (recentAdaptiveIdsRef.current.size > Math.max(40, questions.length * 0.6)) {
+        recentAdaptiveIdsRef.current.clear();
+      }
+      const nextBatch = buildAdaptiveBatch({
+        questions,
+        progressMap,
+        topicStatsMap,
+        subjectFilter: activeSubjectFilter,
+        batchSize: 15,
+        excludeLastId: currentQuestion?.id ?? null,
+        recentIds: recentAdaptiveIdsRef.current,
+      });
+      for (const item of nextBatch) {
+        recentAdaptiveIdsRef.current.add(item.question.id);
+      }
+      setAdaptiveQueue(nextBatch);
+      setAdaptiveRoundResults({});
+      setCurrentIndex(0);
+      return;
+    }
+
+    navigate("/");
+  }, [
+    currentIndex,
+    sessionLength,
+    mode,
+    questions,
+    progressMap,
+    topicStatsMap,
+    activeSubjectFilter,
+    currentQuestion?.id,
+    navigate,
+  ]);
 
   const handlePrev = () => {
     if (currentIndex > 0) {
       setCurrentIndex((i) => i - 1);
     }
   };
+
+  // Global Enter key handler for frictionless keyboard flow
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || showCanvas) return;
+      if (evaluation !== "idle") {
+        e.preventDefault();
+        handleNext();
+        return;
+      }
+      if (answerValue.trim()) {
+        const activeTag = document.activeElement?.tagName.toLowerCase();
+        if (activeTag !== "input") {
+          e.preventDefault();
+          handleCheck();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [evaluation, showCanvas, answerValue, handleNext, handleCheck]);
 
   const handleAskAiExplain = async () => {
     if (!currentQuestion) return;
@@ -185,7 +317,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           <p className="mt-2 text-sm text-slate-600">
             {mode === "mistakes"
               ? "Nemáš žádné chyby k opravě."
-              : "Tato mise zatím neobsahuje žádné úlohy."}
+              : "Tato relace zatím neobsahuje žádné úlohy."}
           </p>
           <button
             type="button"
@@ -201,9 +333,17 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
   }
 
   const headerTitle =
-    mode === "mistakes"
-      ? `Oprava chyb (${subject === "cestina" ? "Český jazyk" : "Matematika"})`
-      : mission?.title || "Procvičování";
+    mode === "adaptive"
+      ? activeSubjectFilter === "oboje"
+        ? "Adaptivní učení • Matematika & ČJ"
+        : activeSubjectFilter === "cestina"
+          ? "Adaptivní učení • Český jazyk"
+          : "Adaptivní učení • Matematika"
+      : mode === "mistakes"
+        ? `Oprava chyb (${subject === "cestina" ? "Český jazyk" : "Matematika"})`
+        : mission?.title || "Procvičování";
+
+  const bucketBadge = currentAdaptiveItem ? BUCKET_LABELS[currentAdaptiveItem.bucket] : null;
 
   return (
     <div className="min-h-screen bg-slate-50 pb-36">
@@ -217,12 +357,19 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>Mise</span>
+              <span>Přehled</span>
             </button>
 
-            <h1 className="truncate text-center text-sm font-bold text-slate-900 sm:text-base">
-              {headerTitle}
-            </h1>
+            <div className="min-w-0 text-center">
+              <h1 className="truncate text-sm font-bold text-slate-900 sm:text-base">
+                {headerTitle}
+              </h1>
+              {mode === "adaptive" && adaptiveSolvedTotal > 0 && (
+                <p className="text-[11px] font-semibold text-indigo-600">
+                  Celkem v této relaci vyřešeno: {adaptiveSolvedTotal}
+                </p>
+              )}
+            </div>
 
             <div className="flex items-center gap-1">
               <button
@@ -235,14 +382,12 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <span className="min-w-[3.2rem] text-center text-xs font-bold tabular-nums text-slate-700">
-                {currentIndex + 1}/{sessionQuestions.length}
+                {currentIndex + 1}/{sessionLength}
               </span>
               <button
                 type="button"
-                onClick={() =>
-                  currentIndex < sessionQuestions.length - 1 && setCurrentIndex((i) => i + 1)
-                }
-                disabled={currentIndex >= sessionQuestions.length - 1}
+                onClick={() => currentIndex < sessionLength - 1 && setCurrentIndex((i) => i + 1)}
+                disabled={currentIndex >= sessionLength - 1}
                 className="rounded-lg p-1.5 text-slate-600 transition hover:bg-slate-100 disabled:opacity-30"
                 aria-label="Další úloha"
               >
@@ -253,26 +398,29 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
 
           {/* Segmented Progress Bar */}
           <div className="mt-3 flex items-center gap-1">
-            {sessionQuestions.map((q, idx) => {
-              const saved = progressMap[q.id]?.status;
-              let colorClass = "bg-slate-200 hover:bg-slate-300";
-              if (idx === currentIndex) {
-                colorClass = "bg-indigo-600 ring-2 ring-indigo-200";
-              } else if (saved === "correct") {
-                colorClass = "bg-emerald-500 hover:bg-emerald-600";
-              } else if (saved === "wrong") {
-                colorClass = "bg-rose-500 hover:bg-rose-600";
-              }
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => setCurrentIndex(idx)}
-                  title={`Úloha ${idx + 1}`}
-                  className={`h-2.5 flex-1 rounded-full transition-all ${colorClass}`}
-                />
-              );
-            })}
+            {(mode === "adaptive" ? adaptiveQueue.map((i) => i.question) : staticQuestions).map(
+              (q, idx) => {
+                const saved =
+                  mode === "adaptive" ? adaptiveRoundResults[idx] : progressMap[q.id]?.status;
+                let colorClass = "bg-slate-200 hover:bg-slate-300";
+                if (idx === currentIndex) {
+                  colorClass = "bg-indigo-600 ring-2 ring-indigo-200";
+                } else if (saved === "correct") {
+                  colorClass = "bg-emerald-500 hover:bg-emerald-600";
+                } else if (saved === "wrong") {
+                  colorClass = "bg-rose-500 hover:bg-rose-600";
+                }
+                return (
+                  <button
+                    key={`${q.id}-${idx}`}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    title={`Úloha ${idx + 1}`}
+                    className={`h-2.5 flex-1 rounded-full transition-all ${colorClass}`}
+                  />
+                );
+              },
+            )}
           </div>
         </div>
       </header>
@@ -283,6 +431,11 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           {/* Meta Badges */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
+              {bucketBadge && (
+                <span className={`rounded-xl border px-2.5 py-1 text-xs font-bold ${bucketBadge.style}`}>
+                  {bucketBadge.label}
+                </span>
+              )}
               <span className="rounded-xl bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
                 {currentQuestion.topic_tag}
               </span>
@@ -415,10 +568,12 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                   onChange={(e) => setAnswerValue(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && evaluation === "idle") {
+                      e.preventDefault();
+                      e.stopPropagation();
                       handleCheck();
                     }
                   }}
-                  placeholder="Napiš svoji odpověď..."
+                  placeholder="Napiš svoji odpověď a stiskni Enter..."
                   className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100 disabled:bg-slate-50"
                 />
 
@@ -562,11 +717,17 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 >
                   {evaluation === "correct" ? "Správně! Skvělá práce." : "Tohle ne, nevadí!"}
                 </p>
-                {evaluation === "wrong" && (
-                  <p className="text-xs font-medium text-rose-700">
-                    Zkus se podívat na postup nebo to zkus znovu.
-                  </p>
-                )}
+                <p
+                  className={`text-xs font-medium ${
+                    evaluation === "correct" ? "text-emerald-700" : "text-rose-700"
+                  }`}
+                >
+                  {evaluation === "correct"
+                    ? "Stiskni Enter nebo klikni na Další pro okamžité pokračování."
+                    : mode === "adaptive"
+                      ? "Zařadili jsme ti úlohu k zopakování později v relaci."
+                      : "Zkus se podívat na postup nebo to zkus znovu."}
+                </p>
               </div>
             </div>
 
@@ -602,7 +763,9 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
                 }`}
               >
                 <span>
-                  {currentIndex >= sessionQuestions.length - 1 ? "Dokončit" : "Další >"}
+                  {mode !== "adaptive" && currentIndex >= sessionLength - 1
+                    ? "Dokončit"
+                    : "Další >"}
                 </span>
               </button>
             </div>
