@@ -19,15 +19,30 @@ const MODEL_CHAIN = [
   "gemini-pro-latest",
 ];
 
+const SYSTEM_INSTRUCTION = `Jsi stručný spolužák-doučovatel na CERMAT přijímačky.
+Dodržuj přísně tato pravidla:
+- Žádné dlouhé odstavce ani slohovky. Maximálně 2 až 4 krátké odrážky nebo 3 krátké věty.
+- Žádné zbytečné úvody, pochvaly a fráze typu „To je skvělý pokus!“, „Pojďme se na to společně podívat...“ nebo „Nevadí, příště to vyjde.“ Začni rovnou věcně.
+- Mluv jednoduše a polopaticky, jako bys to rychle vysvětloval spolužákovi o přestávce – žádné složité učebnicové definice.
+- Matematické výrazy a zlomky zapisuj v LaTeXu pomocí $...$ nebo $$...$$.`;
+
+interface MistakeSample {
+  topic_tag?: string;
+  question_text?: string;
+  user_answer?: string;
+  correct_answer?: string;
+}
+
 interface TutorRequest {
-  action: "explain" | "check_canvas";
+  action: "explain" | "check_canvas" | "analyze_mistakes";
   subject?: string;
-  question_text: string;
+  question_text?: string;
   options?: string[] | Record<string, string> | null;
   correct_answer?: string;
   user_answer?: string;
   explanation?: string;
   image_base64?: string;
+  mistakes?: MistakeSample[];
 }
 
 function shouldFallbackModel(status: number, bodyText: string): boolean {
@@ -58,10 +73,13 @@ async function callGeminiWithFallback(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: SYSTEM_INSTRUCTION }],
+        },
         contents: [{ role: "user", parts }],
         generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 1500,
+          temperature: 0.25,
+          maxOutputTokens: 600,
         },
       }),
     });
@@ -113,12 +131,21 @@ Deno.serve(async (req: Request) => {
 
   try {
     const payload: TutorRequest = await req.json();
-    const { action, subject, question_text, options, correct_answer, user_answer, explanation, image_base64 } =
-      payload;
+    const {
+      action,
+      subject,
+      question_text,
+      options,
+      correct_answer,
+      user_answer,
+      explanation,
+      image_base64,
+      mistakes,
+    } = payload;
 
-    if (!question_text || !action) {
+    if (!action) {
       return new Response(
-        JSON.stringify({ error: "Missing required fields: action and question_text." }),
+        JSON.stringify({ error: "Missing required field: action." }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
@@ -127,45 +154,46 @@ Deno.serve(async (req: Request) => {
     const parts: Array<Record<string, unknown>> = [];
 
     if (action === "explain") {
+      if (!question_text) {
+        return new Response(
+          JSON.stringify({ error: "Missing required field: question_text." }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+
       const prompt = [
-        `Jsi trpělivý a srozumitelný AI doučovatel pro přijímací zkoušky CERMAT na střední školy (předmět: ${subjectLabel}).`,
-        `Vysvětli žákovi 9. třídy ZŠ česky, přehledně a krok za krokem, proč je správná odpověď taková, jaká je.`,
-        `Matematické výrazy a zlomky zapisuj v LaTeXu pomocí $...$ (řádkově) nebo $$...$$ (samostatný řádek), aby se správně vykreslily v KaTeXu.`,
+        `Předmět: ${subjectLabel}.`,
+        `Napiš rychlý postup v maximálně 3 krátkých bodech/výpočtech až k výsledku.`,
+        `Začni rovnou prvním krokem, bez úvodních vět.`,
         "",
-        `Zadání úlohy:\n${question_text}`,
-        options ? `Možnosti:\n${JSON.stringify(options)}` : "",
-        correct_answer ? `Správná odpověď podle klíče: ${correct_answer}` : "",
-        user_answer ? `Odpověď žáka: ${user_answer}` : "",
-        explanation ? `Stručný oficiální/interní postup: ${explanation}` : "",
-        "",
-        user_answer
-          ? "Pokud žák odpověděl chybně, jemně mu vysvětli, v čem bývá nejčastější chyták, a ukaž správný postup krok za krokem."
-          : "Ukaž jasný postup krok za krokem a na konci shrň výsledek.",
+        `Zadání:\n${question_text}`,
+        options ? `Možnosti: ${JSON.stringify(options)}` : "",
+        correct_answer ? `Správná odpověď: ${correct_answer}` : "",
+        user_answer ? `Chybná odpověď žáka: ${user_answer}` : "",
+        explanation ? `Podklad k postupu: ${explanation}` : "",
       ]
         .filter(Boolean)
         .join("\n");
 
       parts.push({ text: prompt });
     } else if (action === "check_canvas") {
-      if (!image_base64) {
+      if (!question_text || !image_base64) {
         return new Response(
-          JSON.stringify({ error: "Missing image_base64 for check_canvas." }),
+          JSON.stringify({ error: "Missing question_text or image_base64 for check_canvas." }),
           { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
 
       const cleanBase64 = image_base64.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, "");
       const prompt = [
-        `Jsi laskavý a přesný AI učitel pro přijímací zkoušky CERMAT (předmět: ${subjectLabel}).`,
-        `Na přiloženém obrázku je ručně psaný výpočet nebo poznámky žáka z Plochy na počítání.`,
-        `Odpověz česky, stručně a přehledně ve dvou jasných bodech:`,
-        `1. **Kde nastala chyba (nebo co už je správně):** Pečlivě přečti ručně psaný postup na obrázku a označ konkrétní krok či místo, kde žák udělal chybu (pokud postup vypadá prázdně nebo nečitelně, napiš mu, aby do Plochy na počítání zapsal první krok výpočtu).`,
-        `2. **Jak ten krok správně opravit:** Ukaž přesnou opravu tohoto kroku a jak z něj dojít dál.`,
-        `Matematiku zapisuj v LaTeXu ($...$ / $$...$$), aby se správně vykreslila v KaTeXu.`,
+        `Předmět: ${subjectLabel}.`,
+        `Zkontroluj ručně psaný postup na obrázku a odpověz přesně v této struktuře:`,
+        `1. **Kde je chyba:** Jedna krátká věta, co je v postupu špatně (pokud je plátno prázdné nebo nečitelné, napiš v jedné větě, co zapsat jako první krok).`,
+        `2. **Jak na to:** Jedna až dvě krátké odrážky se správným krokem.`,
         "",
-        `Zadání úlohy:\n${question_text}`,
-        user_answer ? `Odpověď, kterou žák zadal do pole: ${user_answer}` : "",
-        correct_answer ? `Správná odpověď podle klíče: ${correct_answer}` : "",
+        `Zadání:\n${question_text}`,
+        user_answer ? `Zadaná odpověď: ${user_answer}` : "",
+        correct_answer ? `Správný výsledek: ${correct_answer}` : "",
       ]
         .filter(Boolean)
         .join("\n");
@@ -177,6 +205,34 @@ Deno.serve(async (req: Request) => {
           data: cleanBase64,
         },
       });
+    } else if (action === "analyze_mistakes") {
+      const mistakesText =
+        Array.isArray(mistakes) && mistakes.length > 0
+          ? mistakes
+              .slice(0, 10)
+              .map(
+                (m, i) =>
+                  `${i + 1}. [${m.topic_tag || "Téma"}] ${m.question_text || ""} | Žák: ${m.user_answer || "?"} | Správně: ${m.correct_answer || "?"}`,
+              )
+              .join("\n")
+          : question_text || "";
+
+      if (!mistakesText) {
+        return new Response(
+          JSON.stringify({ error: "Missing mistakes or question_text for analyze_mistakes." }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+
+      const prompt = [
+        `Předmět: ${subjectLabel}.`,
+        `Z těchto chyb vypíchni nejčastější typ chyby a jak se jí vyhnout.`,
+        `Odpověz jen ve 2 až 4 krátkých odrážkách, bez úvodu:`,
+        "",
+        mistakesText,
+      ].join("\n");
+
+      parts.push({ text: prompt });
     } else {
       return new Response(JSON.stringify({ error: `Unsupported action: ${action}` }), {
         status: 400,
