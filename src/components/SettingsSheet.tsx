@@ -235,9 +235,10 @@ const Database: React.FC = () => {
   );
 };
 
-type Reset = "done" | "ink" | "pdf" | "all";
+type Reset = "done" | "results" | "ink" | "pdf" | "all";
 const RESETS: Array<{ what: Reset; title: string; ask: string }> = [
   { what: "done", title: "Smazat označení Hotovo", ask: "Zmizí všechny zelené fajfky v tomhle zařízení." },
+  { what: "results", title: "Smazat výsledky kontrol", ask: "Zmizí body a vyhodnocení všech testů v tomhle zařízení." },
   { what: "ink", title: "Smazat všechno psaní", ask: "Zmizí psaní ve všech testech v tomhle zařízení." },
   { what: "pdf", title: "Smazat stažené testy", ask: "Testy se při otevření stáhnou znovu." },
   { what: "all", title: "Smazat všechna data", ask: "Zmizí všechno včetně klíčů, nastavení a přihlášení v tomhle zařízení." },
@@ -339,7 +340,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           </button>
         </header>
         <div className="settings-body">
-          <h3>Vysvětlování</h3>
+          <h3>Rady od AI</h3>
           <form
             className="group pad"
             onSubmit={(e) => {
@@ -367,7 +368,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           </form>
           <div className="group">
             <Choice<ExplainStyle>
-              label="Jak vysvětlovat"
+              label="Jak radit"
               value={s.explainStyle}
               onChange={(explainStyle) => updateSettings({ explainStyle })}
               options={(Object.keys(STYLE_LABEL) as ExplainStyle[]).map((value) => ({ value, ...STYLE_LABEL[value] }))}
@@ -375,7 +376,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           </div>
           <div className="group">
             <Toggle
-              title="Vysvětlit hned po označení"
+              title="Poradit hned po označení"
               hint="Bez potvrzení tlačítkem"
               checked={s.autoExplain}
               onChange={(autoExplain) => updateSettings({ autoExplain })}
@@ -408,8 +409,8 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               value={s.paper}
               onChange={(paper) => updateSettings({ paper })}
               options={[
-                { value: "dark", title: "Černý", hint: "Stejný obsah, otočená světlost" },
-                { value: "white", title: "Původní bílý", hint: "Přesně jako vytištěný test" },
+                { value: "white", title: "Bílý", hint: "Přesně jako vytištěný test" },
+                { value: "dark", title: "Černý", hint: "Na večer, otočená světlost" },
               ]}
             />
           </div>

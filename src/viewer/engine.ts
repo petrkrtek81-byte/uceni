@@ -64,6 +64,9 @@ function pressureOf(e: PointerEvent, enabled: boolean) {
  */
 export class ViewerEngine {
   readonly selectionEl = document.createElement("div");
+  /** Místo pod poslední stranou; drží velikost obrazovky i při přiblížení. */
+  readonly footerEl = document.createElement("div");
+  private marks: HTMLElement[] = [];
 
   private stage = document.createElement("div");
   private detail = document.createElement("div");
@@ -115,10 +118,13 @@ export class ViewerEngine {
     },
   ) {
     this.stage.className = "v-stage";
+    this.stage.style.cssText = `width:${PAGE_W}px;height:${doc.height}px`;
     this.detail.className = "v-detail";
     this.inkCanvas.className = "v-ink";
     this.selectionEl.className = "v-selection";
     this.selectionEl.hidden = true;
+    this.footerEl.className = "v-footer";
+    this.footerEl.dataset.ui = "";
 
     for (const p of doc.pages) {
       const el = document.createElement("div");
@@ -128,12 +134,13 @@ export class ViewerEngine {
       this.slots.push({ el, canvas: null, ppu: 0, job: null, failed: false });
     }
     this.stage.append(this.detail);
-    host.append(this.stage, this.inkCanvas, this.selectionEl);
+    host.append(this.stage, this.inkCanvas, this.footerEl, this.selectionEl);
     host.dataset.paper = config.paper;
 
     this.listen();
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(host);
+    this.observer.observe(this.footerEl);
     this.resize();
   }
 
@@ -176,6 +183,19 @@ export class ViewerEngine {
     this.undoStack = [];
     this.redoStack = [];
     this.requestDraw();
+  }
+
+  /** Orámuje místa, ke kterým AI radila. */
+  setMarks(list: Array<{ rect: Rect; state: string }>) {
+    for (const el of this.marks) el.remove();
+    this.marks = list.map(({ rect, state }) => {
+      const el = document.createElement("div");
+      el.className = "v-mark";
+      el.dataset.state = state;
+      el.style.cssText = `left:${rect.x}px;top:${rect.y}px;width:${rect.w}px;height:${rect.h}px`;
+      return el;
+    });
+    this.stage.append(...this.marks);
   }
 
   getStrokes() {
@@ -232,6 +252,7 @@ export class ViewerEngine {
     this.stage.remove();
     this.inkCanvas.remove();
     this.selectionEl.remove();
+    this.footerEl.remove();
     void this.doc.pdf.loadingTask.destroy();
   }
 
@@ -290,7 +311,7 @@ export class ViewerEngine {
     this.view.x = pw <= w ? (w - pw) / 2 : clamp(this.view.x, w - pw, 0);
     if (this.mode !== "pinch") this.centerAtFit();
     const { top } = this.insets;
-    const minY = Math.min(top, h - this.insets.bottom - ph);
+    const minY = Math.min(top, h - this.insets.bottom - ph - this.footerEl.offsetHeight);
     this.view.y = clamp(this.view.y, minY, top);
 
     this.moving = true;
@@ -334,6 +355,7 @@ export class ViewerEngine {
       if (this.live) drawStrokes(ctx, [this.live], this.config.paper, clip, false);
     }
 
+    this.footerEl.style.transform = `translate3d(0,${y + this.doc.height * s}px,0)`;
     this.positionSelection();
     this.pump();
     this.emitState();

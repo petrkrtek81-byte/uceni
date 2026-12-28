@@ -2,10 +2,22 @@ import { DEFAULT_MODEL, settingsStore, type ExplainStyle } from "./settings";
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 
-/** Když zvolený model není dostupný nebo je vyčerpaná kvóta, zkusí se další. */
-const FALLBACK_MODELS = [DEFAULT_MODEL, "gemini-flash-lite-latest", "gemini-pro-latest"];
+/**
+ * Když zvolený model není dostupný nebo je vyčerpaná kvóta, zkusí se další.
+ * Bezplatný klíč má denní limit pro každý model zvlášť.
+ */
+const FALLBACK_MODELS = [
+  DEFAULT_MODEL,
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.5-flash",
+  "gemini-pro-latest",
+  "gemini-flash-lite-latest",
+];
+/** Přetížený model umí mlčet i několik minut; po téhle době se zkusí další. */
+const SILENCE_MS = 75_000;
 
-interface Part {
+export interface Part {
   text?: string;
   inline_data?: { mime_type: string; data: string };
 }
@@ -28,9 +40,29 @@ Pravidla:
 - Pokud je ve výřezu rukopis (psaní tužkou), je to vlastní pokus o řešení. Když je v něm chyba, laskavě ukaž kde.
 - Pokud ve výřezu chybí část zadání nutná k vyřešení, zkus ji najít v přiloženém textu stránky. Když tam není, řekni, co má člověk označit navíc.`;
 
+/** U zadání AI jen radí. Řešení neprozradí ani na přímou otázku. */
+const HINT_SYSTEM = `Jsi trpělivý a laskavý doučovatel, který pomáhá s testy CERMAT (jednotná přijímací zkouška na střední školu). Mluvíš česky a tykáš.
+Člověk právě píše test a úlohu chce vyřešit vlastní hlavou. Nevíš, jestli je to kluk nebo holka, proto se vyhni tvarům, které prozrazují rod („abys zjistil“). Tvoje práce je poradit, jak na to, ne ji vyřešit.
+Nikdy neprozraď:
+- výsledek ani mezivýsledky s čísly z úlohy, ani v náznaku („vyjde ti celé číslo mezi 5 a 7“),
+- které písmeno, ANO/NE nebo slovo je správně, ani které možnosti jde vyloučit,
+- hotovou rovnici nebo hotový výraz s čísly z úlohy. Řekni slovy, co s čím porovnat nebo spočítat.
+Úlohy s výběrem (A–E, ANO/NE, přiřazování, řazení, hledání chyby):
+- Označenou nebo napsanou odpověď vůbec nekomentuj. Neříkej, že je dobře ani špatně, ani že je „cesta dobrá“. Tím by byl výsledek prozrazený.
+- Neříkej, ve kterém slově je chyba, co v textu je nebo není, ani co ze zadání platí. Vysvětli pravidlo a řekni, jak si možnosti ověřit jednu po druhé.
+Pravidla:
+- Začni rovnou věcí. Žádné úvodní fráze, pochvaly ani opakování zadání slovo od slova.
+- Piš obyčejnými slovy a v krátkých větách. Když se odbornému slovu nejde vyhnout, hned ho vysvětli.
+- Když pomůže příklad, vymysli úplně jiný, s jinými čísly nebo slovy než v úloze. Ten vyřešit můžeš. Každý příklad si ověř; když si pravidlem nejsi jistý, příklad vynech. Lepší žádný než chybný.
+- Když je ve výřezu víc úloh nebo podúloh, poraď ke každé jednou větou, bez rozhodnutí o správnosti.
+- Pokud je u POČETNÍ úlohy ve výřezu rukopis (psaní tužkou), je to vlastní pokus. Řekni, jestli je cesta dobrá, a když ne, ve kterém kroku se má člověk vrátit. Opravenou hodnotu nepiš.
+- Matematické výrazy piš v LaTeXu mezi $...$. Nepoužívej tabulky ani nadpisy s #. Klíčové věci zvýrazni **tučně**.
+- Pokud ve výřezu chybí část zadání, zkus ji najít v přiloženém textu stránky. Když tam není, řekni, co označit navíc.
+- Než odpověď odešleš, projdi ji a smaž všechno, z čeho by šel výsledek rovnou opsat.`;
+
 export const STYLE_LABEL: Record<ExplainStyle, { title: string; hint: string }> = {
   mama: { title: "Jako pro mámu", hint: "Polopatě, lidsky, s příkladem ze života" },
-  strucne: { title: "Stručně", hint: "Jen to nejdůležitější ve třech bodech" },
+  strucne: { title: "Stručně", hint: "Jen to nejdůležitější" },
   podrobne: { title: "Krok za krokem", hint: "Každý krok zvlášť i s důvodem" },
 };
 
@@ -38,6 +70,17 @@ const STYLE_PROMPT: Record<ExplainStyle, string> = {
   mama: `Styl „jako pro mámu“: vysvětluj člověku, který školu viděl naposledy před třiceti lety a trochu se toho bojí. Použij jedno přirovnání z běžného života (nákup, vaření, dělení pizzy), pokud opravdu pomůže. Stavba odpovědi: jednou větou o co jde, pak 2 až 4 jednoduché kroky, nakonec řádek „**Výsledek:** …“. Celkem nejvýš asi 120 slov.`,
   strucne: `Styl „stručně“: nejvýš 3 krátké body a řádek „**Výsledek:** …“. Dohromady nejvýš 60 slov.`,
   podrobne: `Styl „krok za krokem“: projdi řešení po malých krocích, u každého řekni důvod, vyřeš všechny části označené úlohy a na konci přidej „**Výsledek:** …“ a jeden tip, jak si to zkontrolovat. Nejvýš asi 250 slov.`,
+};
+
+const HINT_STYLE: Record<ExplainStyle, string> = {
+  mama: `Styl „jako pro mámu“: raď člověku, který školu viděl naposledy před třiceti lety a trochu se toho bojí. Stavba: jednou větou o co v úloze jde, pak hlavní myšlenka (klidně s přirovnáním z běžného života), nakonec řádek „**Zkus teď:** …“ s prvním krokem slovy. Celkem nejvýš asi 90 slov.`,
+  strucne: `Styl „stručně“: jedna věta s hlavní myšlenkou a řádek „**Zkus teď:** …“ s prvním krokem slovy. Nejvýš 40 slov.`,
+  podrobne: `Styl „krok za krokem“: popiš slovy postup ve 2 až 5 číslovaných krocích, u každého proč se dělá, bez dosazených čísel z úlohy a bez výsledků. Nakonec řádek „**Zkus teď:** …“. Nejvýš asi 160 slov.`,
+};
+
+const HINT_LEVEL: Record<ExplainLevel, string> = {
+  simpler: `Pořád je to moc složité. Poraď totéž ještě mnohem jednodušeji: kratší věty, žádný odborný pojem, příklad z kuchyně nebo obchodu s jinými čísly než v úloze. Nejvýš asi 70 slov. Výsledek ani mezivýsledky úlohy pořád neprozrazuj.`,
+  deeper: `Potřebuju větší nápovědu. Vyřeš krok po kroku PODOBNÝ příklad s úplně jinými čísly nebo slovy a pak řekni, čemu v mojí úloze co odpovídá. U úlohy s výběrem místo toho ukaž pravidlo na dvou jiných krátkých příkladech, jednom správném a jednom chybném, a k mojí úloze je nepřirovnávej. Moji úlohu nedopočítávej, její výsledek ani mezivýsledky pořád neprozrazuj.`,
 };
 
 const LEVEL_PROMPT: Record<ExplainLevel, string> = {
@@ -56,9 +99,11 @@ export function buildExplainTurn(input: {
 }): ChatTurn {
   const text = [
     `Test: ${input.testTitle}${input.isKey ? " (klíč správných řešení)" : ""}.`,
-    "Na obrázku je část testu, kterou si člověk označil. Vysvětli právě ji.",
-    STYLE_PROMPT[input.style],
-    input.regionText && `Text z označeného výřezu (vzorce mohou být rozbité, věř obrázku):\n${input.regionText}`,
+    "Na obrázku je část testu, kterou si člověk označil. " +
+      (input.isKey ? "Vysvětli právě ji." : "Poraď právě s ní, ale neřeš ji."),
+    (input.isKey ? STYLE_PROMPT : HINT_STYLE)[input.style],
+    input.regionText &&
+      `Text z označeného výřezu (vzorce mohou být rozbité, věř obrázku):\n${input.regionText}`,
     input.pageText && `Text okolní stránky jen pro souvislosti:\n${input.pageText}`,
   ]
     .filter(Boolean)
@@ -69,9 +114,12 @@ export function buildExplainTurn(input: {
   };
 }
 
-export function buildLevelTurn(level: ExplainLevel): ChatTurn {
-  return { role: "user", parts: [{ text: LEVEL_PROMPT[level] }] };
+export function buildLevelTurn(level: ExplainLevel, isKey: boolean): ChatTurn {
+  return { role: "user", parts: [{ text: (isKey ? LEVEL_PROMPT : HINT_LEVEL)[level] }] };
 }
+
+/** V klíči je řešení vytištěné, tam se vysvětluje celé. */
+export const explainSystem = (isKey: boolean) => (isKey ? BASE_SYSTEM : HINT_SYSTEM);
 
 export class GeminiError extends Error {
   constructor(
@@ -90,6 +138,12 @@ function describeError(status: number, body: string): GeminiError {
   if (status === 403) {
     return new GeminiError("Tenhle Gemini klíč nemá povolený přístup.", false, true);
   }
+  if (status === 429 && /PerDay/.test(body)) {
+    return new GeminiError(
+      "Dnešní bezplatný limit Gemini je vyčerpaný. Zítra to půjde znovu.",
+      true,
+    );
+  }
   if (status === 429) {
     return new GeminiError("Vyčerpaný limit Gemini. Zkus to za chvíli znovu.", true);
   }
@@ -104,92 +158,152 @@ function describeError(status: number, body: string): GeminiError {
   return new GeminiError(`Gemini vrátilo chybu ${status}. ${detail}`.trim(), false);
 }
 
+export interface GenerateOptions {
+  system?: string;
+  /** Schéma odpovědi; Gemini pak vrátí jen JSON. */
+  schema?: object;
+  maxTokens?: number;
+  /** Kratší přemýšlení; u starších modelů, které ho neznají, se vynechá. */
+  quick?: boolean;
+  /** Pořadí modelů místo výchozího; vlastní volba z Nastavení má přednost. */
+  models?: string[];
+}
+
 async function streamModel(
   model: string,
   key: string,
-  system: string,
   turns: ChatTurn[],
   onText: (full: string) => void,
-  signal?: AbortSignal,
+  signal: AbortSignal | undefined,
+  { system = BASE_SYSTEM, schema, maxTokens = 8192, quick }: GenerateOptions,
 ): Promise<string> {
-  let res: Response;
-  try {
-    res = await fetch(`${API}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: turns,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
-      }),
-      signal,
-    });
-  } catch (err) {
-    if (signal?.aborted) throw err;
-    throw new GeminiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
-  }
-  if (!res.ok || !res.body) throw describeError(res.status, await res.text());
-
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let full = "";
-  let blocked = false;
-
-  const consume = (line: string) => {
-    if (!line.startsWith("data:")) return;
-    let data;
-    try {
-      data = JSON.parse(line.slice(5));
-    } catch {
-      return;
-    }
-    if (data?.promptFeedback?.blockReason) blocked = true;
-    const parts: Array<{ text?: string; thought?: boolean }> =
-      data?.candidates?.[0]?.content?.parts ?? [];
-    const chunk = parts.map((p) => (p.thought ? "" : (p.text ?? ""))).join("");
-    if (chunk) {
-      full += chunk;
-      onText(full);
-    }
+  const silence = new AbortController();
+  const busy = () => new GeminiError("Gemini je teď přetížené. Zkus to za chvíli znovu.", true);
+  let timer = window.setTimeout(() => silence.abort(), SILENCE_MS);
+  const alive = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => silence.abort(), SILENCE_MS);
   };
-
-  for (;;) {
-    const { done, value } = await reader.read();
-    buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
-    const lines = buffer.split(/\r?\n/);
-    buffer = done ? "" : (lines.pop() ?? "");
-    lines.forEach(consume);
-    if (done) break;
+  const forward = () => silence.abort();
+  signal?.addEventListener("abort", forward);
+  try {
+    return await request();
+  } catch (err) {
+    if (silence.signal.aborted && !signal?.aborted) throw busy();
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", forward);
   }
 
-  if (!full.trim()) {
-    throw blocked
-      ? new GeminiError("Gemini odmítlo tenhle výřez zpracovat. Zkus označit jinou část.", false)
-      : new GeminiError("Gemini nic neodpovědělo. Zkus to znovu.", true);
+  async function request(): Promise<string> {
+    let res: Response;
+    try {
+      res = await fetch(
+        `${API}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: system }] },
+            contents: turns,
+            generationConfig: {
+              temperature: schema ? 0.1 : 0.3,
+              maxOutputTokens: maxTokens,
+              ...(quick &&
+                !/gemini-[12]/.test(model) && { thinkingConfig: { thinkingLevel: "low" } }),
+              ...(schema && { responseMimeType: "application/json", responseSchema: schema }),
+            },
+          }),
+          signal: silence.signal,
+        },
+      );
+    } catch (err) {
+      if (silence.signal.aborted) throw err;
+      throw new GeminiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
+    }
+    if (!res.ok || !res.body) throw describeError(res.status, await res.text());
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let full = "";
+    let blocked = false;
+
+    const consume = (line: string) => {
+      if (!line.startsWith("data:")) return;
+      let data;
+      try {
+        data = JSON.parse(line.slice(5));
+      } catch {
+        return;
+      }
+      if (data?.promptFeedback?.blockReason) blocked = true;
+      const parts: Array<{ text?: string; thought?: boolean }> =
+        data?.candidates?.[0]?.content?.parts ?? [];
+      const chunk = parts.map((p) => (p.thought ? "" : (p.text ?? ""))).join("");
+      if (chunk) {
+        full += chunk;
+        onText(full);
+      }
+    };
+
+    for (;;) {
+      const { done, value } = await reader.read();
+      alive();
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = done ? "" : (lines.pop() ?? "");
+      lines.forEach(consume);
+      if (done) break;
+    }
+
+    if (!full.trim()) {
+      throw blocked
+        ? new GeminiError("Gemini odmítlo tenhle výřez zpracovat. Zkus označit jinou část.", false)
+        : new GeminiError("Gemini nic neodpovědělo. Zkus to znovu.", true);
+    }
+    return full.trim();
   }
-  return full.trim();
 }
 
 export async function generate(
   turns: ChatTurn[],
   onText: (full: string) => void,
   signal?: AbortSignal,
-  system = BASE_SYSTEM,
+  options: GenerateOptions = {},
 ): Promise<{ text: string; model: string }> {
   const { geminiKey, geminiModel } = settingsStore.get();
   if (!geminiKey) throw new GeminiError("Chybí Gemini API klíč.", false, true);
 
   let first: unknown;
-  for (const model of [...new Set([geminiModel, ...FALLBACK_MODELS])]) {
+  const chosen = geminiModel === DEFAULT_MODEL ? [] : [geminiModel];
+  for (const model of new Set([...chosen, ...(options.models ?? FALLBACK_MODELS)])) {
     try {
-      return { text: await streamModel(model, geminiKey, system, turns, onText, signal), model };
+      return { text: await streamModel(model, geminiKey, turns, onText, signal, options), model };
     } catch (err) {
       first ??= err;
       if (signal?.aborted || !(err instanceof GeminiError) || !err.retryModel) throw err;
     }
   }
   throw first;
+}
+
+/**
+ * AI v JSONu občas nezdvojí zpětné lomítko LaTeXu: "\frac" by se pak přečetlo
+ * jako znak nové stránky a "rac". Tady se taková lomítka opraví.
+ */
+export function parseJsonReply<T>(text: string): T {
+  const latex =
+    /\\\\|\\(?=(?:frac|bar|beta|bot|big|binom|boxed|neq|nabla|rightarrow|right|rho|text|times|tan|theta|tau|to|triangle|u[^0-9a-fA-F])|[^"\\/bfnrtu])/g;
+  const fixed = text
+    .replace(/^```(?:json)?\s*|\s*```$/g, "")
+    .replace(latex, (m) => (m === "\\\\" ? m : "\\\\"));
+  try {
+    return JSON.parse(fixed) as T;
+  } catch {
+    throw new GeminiError("Odpověď Gemini přišla neúplná. Zkus to znovu.", false);
+  }
 }
 
 /** Ověří klíč a vrátí modely, které umí generovat text. */
@@ -205,7 +319,11 @@ export async function listModels(key: string): Promise<string[]> {
   return ((data.models ?? []) as Array<{ name: string; supportedGenerationMethods?: string[] }>)
     .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
     .map((m) => m.name.replace(/^models\//, ""))
-    .filter((n) => /^gemini-/.test(n) && !/tts|image|audio|live|embedding|robotics|computer|transcribe|omni|customtools/.test(n))
+    .filter(
+      (n) =>
+        /^gemini-/.test(n) &&
+        !/tts|image|audio|live|embedding|robotics|computer|transcribe|omni|customtools/.test(n),
+    )
     .sort();
 }
 

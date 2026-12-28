@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { SUBJECT_LABEL, TESTS, findTest, type CermatTest } from "../lib/catalog";
 import { readJson, writeJson } from "../lib/store";
 import { supabase } from "../lib/supabase";
-import { getLastTest, isDone, useDoneMap } from "../lib/testStore";
+import { TEST_MAX, sumPoints } from "../lib/check";
+import { getLastTest, isDone, useDoneMap, useResults } from "../lib/testStore";
 import type { SubjectFilter } from "../types";
 import { DoneCheck } from "./Icons";
 import { TestStrip } from "./TestStrip";
@@ -31,19 +32,27 @@ const Row: React.FC<{ test: CermatTest; done: boolean; withSubject?: boolean }> 
   test,
   done,
   withSubject,
-}) => (
-  <Link to={`/test/${test.id}`} className="row">
-    <span className="row-main">
-      <span className="row-title">{test.termLabel}</span>
-      {withSubject && (
-        <span className="row-sub">
-          {SUBJECT_LABEL[test.subject]} {test.year}
+}) => {
+  const result = useResults()[test.id]?.value;
+  return (
+    <Link to={`/test/${test.id}`} className="row">
+      <span className="row-main">
+        <span className="row-title">{test.termLabel}</span>
+        {withSubject && (
+          <span className="row-sub">
+            {SUBJECT_LABEL[test.subject]} {test.year}
+          </span>
+        )}
+      </span>
+      {result && (
+        <span className="row-points">
+          {sumPoints(result.items)} z {TEST_MAX} b.
         </span>
       )}
-    </span>
-    {done && <DoneCheck size={22} />}
-  </Link>
-);
+      {done && <DoneCheck size={22} />}
+    </Link>
+  );
+};
 
 export const LibraryPage: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSettings }) => {
   const done = useDoneMap();
@@ -71,7 +80,12 @@ export const LibraryPage: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSe
     <div className="library">
       <header className="library-top">
         <TestStrip />
-        <button type="button" className="circle glass" onClick={onOpenSettings} aria-label="Nastavení">
+        <button
+          type="button"
+          className="circle glass"
+          onClick={onOpenSettings}
+          aria-label="Nastavení"
+        >
           <Gear size={21} />
         </button>
       </header>

@@ -1,6 +1,6 @@
 # Testy CERMAT
 
-Čtečka všech 84 oficiálních testů jednotné přijímací zkoušky pro čtyřleté obory (matematika a čeština, 2015–2026) i s klíči. Do testu jde psát tužkou nebo prstem, označenou část vysvětlí Gemini. Černý vzhled ve stylu Apple Notes / Liquid Glass, laděno pro iPad s Apple Pencil.
+Čtečka všech 84 oficiálních testů jednotné přijímací zkoušky pro čtyřleté obory (matematika a čeština, 2015–2026) i s klíči. Do testu jde psát tužkou nebo prstem, s označenou úlohou Gemini poradí (řešení neprozradí) a celý test na konci zkontroluje a oboduje. Bílý papír v černém rozhraní ve stylu Apple Notes / Liquid Glass, laděno pro iPad s Apple Pencil.
 
 ## Spuštění
 
@@ -17,19 +17,21 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 | Část | Soubor |
 | --- | --- |
 | Katalog a řazení testů | `src/lib/catalog.ts`, data v `scripts/cermat_urls.json` |
-| Vykreslení PDF, černý papír, výřez pro AI | `src/lib/pdf.ts` |
+| Vykreslení PDF, volitelný černý papír, výřez pro AI | `src/lib/pdf.ts` |
 | Úvodní strana: dva sloupce pokynů pod sebou | `src/data/cover-columns.json`, počítá `scripts/cover-columns.py` |
 | Zoom, posun, tužka, výběr oblasti | `src/viewer/engine.ts` |
 | Tahy pera | `src/lib/ink.ts` |
-| Obrazovka testu a karta Vysvětlení | `src/viewer/TestViewer.tsx`, `src/viewer/ExplainSheet.tsx` |
+| Obrazovka testu a karta s radou | `src/viewer/TestViewer.tsx`, `src/viewer/ExplainSheet.tsx` |
 | Gemini (styly, model, streamování) | `src/lib/gemini.ts` |
-| Hotovo, kresby a synchronizace | `src/lib/testStore.ts` |
+| Kontrola celého testu, body, silná a slabá místa, podobné úlohy | `src/lib/check.ts`, `src/viewer/ResultsSheet.tsx`, `src/viewer/PracticeView.tsx`, `src/viewer/SketchView.tsx` |
+| Hotovo, kresby, výsledky a synchronizace | `src/lib/testStore.ts` |
 | Nastavení | `src/lib/settings.ts`, `src/components/SettingsSheet.tsx` |
 | Liquid Glass (lom na hraně, odlesk podle ukazatele) | `src/lib/glass.ts`, `.glass` v `src/index.css`; předloha [ektogamat/apple-liquid-glass](https://github.com/ektogamat/apple-liquid-glass) (MIT) |
 | Trénink po úlohách (původní aplikace) | `src/TrainerApp.tsx` |
 
 - **Zoom** mění jen transformaci kontejneru uvnitř testu, stránka webu se nepřibližuje. Tahy se ukládají v souřadnicích dokumentu (šířka stránky = 1000), proto sedí při každém přiblížení.
 - **Data** jsou vždy nejdřív v zařízení (Hotovo v localStorage, kresby a stažená PDF v IndexedDB). Po přihlášení se Hotovo a kresby synchronizují do Supabase, vyhrává novější změna.
+- **Kontrola testu** pošle Gemini obrázky stran i s vlastním psaním a oficiální klíč. Body sčítá aplikace. Úlohy, ke kterým AI radila, se nepočítají a po kontrole jsou žluté (dobře) nebo červené (špatně). Výsledky a místa s radou se synchronizují přes tabulku `test_annotations` jako řádky `<test>--vysledek` a `<test>--rady`.
 - **Gemini klíč** se zadává v Nastavení a zůstává jen v zařízení. Do repozitáře nepatří.
 
 ## Nový test

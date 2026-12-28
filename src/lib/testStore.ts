@@ -1,6 +1,8 @@
 import type { User } from "@supabase/supabase-js";
 import { idbClear, idbGet, idbKeys, idbSet } from "./idb";
+import type { TestResult } from "./check";
 import type { InkStroke } from "./ink";
+import type { Rect } from "./pdf";
 import { createStore, readJson, writeJson } from "./store";
 import { supabase } from "./supabase";
 
@@ -56,6 +58,128 @@ export function setDone(testId: string, done: boolean) {
   void syncDone();
 }
 
+// ------------------------------------------- výsledky kontroly a rady od AI
+
+interface RowRecord<T> {
+  value: T;
+  updated_at: string;
+  dirty?: boolean;
+}
+
+/**
+ * Data k testu uložená ve stejné tabulce jako kresby, jako řádek s příponou
+ * a jednoprvkovým polem. Nepotřebují tak žádnou další migraci.
+ */
+function rowStore<T>(suffix: string, prefix: string, valid: (v: unknown) => boolean) {
+  type RowMap = Record<string, RowRecord<T>>;
+  const key = (space: string) => `${prefix}:${space}`;
+  const read = (space: string) => readJson<RowMap>(key(space), {});
+  const store = createStore<RowMap>(read(ns));
+
+  const save = (next: RowMap): boolean => {
+    store.set(next);
+    return writeJson(key(ns), next);
+  };
+
+  return {
+    store,
+    /** Vrací false, když v zařízení není místo; hodnota pak drží jen do zavření. */
+    put(testId: string, value: T): boolean {
+      const ok = save({
+        ...store.get(),
+        [testId]: { value, updated_at: new Date().toISOString(), dirty: true },
+      });
+      void syncDone();
+      return ok;
+    },
+    reset: () => save({}),
+    /** První přihlášení na zařízení přenese, co vzniklo bez účtu. */
+    enter(space: string) {
+      const own = read(space);
+      if (space !== "guest") {
+        for (const [id, rec] of Object.entries(read("guest"))) {
+          if (!own[id]) own[id] = { ...rec, dirty: true };
+        }
+      }
+      save(own);
+    },
+    async sync(user: User) {
+      const { data, error } = await supabase
+        .from("test_annotations")
+        .select("doc_id, strokes, updated_at")
+        .eq("user_id", user.id)
+        .like("doc_id", `%${suffix}`);
+      if (error) throw error;
+      if (ns !== user.id) return;
+      const merged: RowMap = { ...store.get() };
+      for (const row of data) {
+        const id = (row.doc_id as string).slice(0, -suffix.length);
+        const value = (row.strokes as T[])[0];
+        if (!valid(value)) continue;
+        if (!merged[id] || newer(row, merged[id])) {
+          merged[id] = { value, updated_at: row.updated_at };
+        }
+      }
+      save(merged);
+
+      const pending = Object.entries(merged).filter(([, r]) => r.dirty);
+      if (pending.length === 0) return;
+      const { error: upErr } = await supabase.from("test_annotations").upsert(
+        pending.map(([id, r]) => ({
+          user_id: user.id,
+          doc_id: id + suffix,
+          strokes: [r.value],
+          updated_at: r.updated_at,
+        })),
+        { onConflict: "user_id,doc_id" },
+      );
+      if (upErr) throw upErr;
+      if (ns !== user.id) return;
+      const after = { ...store.get() };
+      for (const [id, sent] of pending) {
+        if (after[id]?.updated_at === sent.updated_at) after[id] = { ...sent, dirty: false };
+      }
+      save(after);
+    },
+  };
+}
+
+const results = rowStore<TestResult>("--vysledek", "uceni_results_v1", (v) =>
+  Array.isArray((v as TestResult | undefined)?.items),
+);
+export const useResults = results.store.use;
+export const saveResult = results.put;
+
+const helped = rowStore<{ rects: Rect[] }>("--rady", "uceni_helped_v1", (v) =>
+  Array.isArray((v as { rects?: unknown } | undefined)?.rects),
+);
+export const useHelped = helped.store.use;
+export const getHelped = (testId: string) => helped.store.get()[testId]?.value.rects ?? [];
+export const setHelped = (testId: string, rects: Rect[]) => helped.put(testId, { rects });
+
+/** Zapíše místo s radou. Překrývající se výběry stejné úlohy spojí do jednoho. */
+export function addHelped(testId: string, rect: Rect) {
+  let joined = rect;
+  const rest: Rect[] = [];
+  for (const r of getHelped(testId)) {
+    const w = Math.min(r.x + r.w, joined.x + joined.w) - Math.max(r.x, joined.x);
+    const h = Math.min(r.y + r.h, joined.y + joined.h) - Math.max(r.y, joined.y);
+    const smaller = Math.min(r.w * r.h, joined.w * joined.h);
+    if (w <= 0 || h <= 0 || w * h < smaller * 0.5) {
+      rest.push(r);
+      continue;
+    }
+    const [x, y] = [Math.min(r.x, joined.x), Math.min(r.y, joined.y)];
+    joined = {
+      x,
+      y,
+      w: Math.max(r.x + r.w, joined.x + joined.w) - x,
+      h: Math.max(r.y + r.h, joined.y + joined.h) - y,
+    };
+  }
+  setHelped(testId, [...rest, joined]);
+}
+
 let syncing = false;
 let syncAgain = false;
 
@@ -103,6 +227,8 @@ async function syncDone(): Promise<void> {
       saveDone(after);
     }
     await pushPendingInk(user);
+    await results.sync(user);
+    await helped.sync(user);
     syncStore.set("synced");
   } catch {
     syncStore.set("error");
@@ -175,10 +301,12 @@ export async function pushInk(docId: string, record?: InkRecord): Promise<void> 
     const rec = record ?? (await idbGet<InkRecord>("ink", inkKey(user.id, docId)));
     if (!rec?.dirty) return;
     syncStore.set("syncing");
-    const { error } = await supabase.from("test_annotations").upsert(
-      { user_id: user.id, doc_id: docId, strokes: rec.strokes, updated_at: rec.updated_at },
-      { onConflict: "user_id,doc_id" },
-    );
+    const { error } = await supabase
+      .from("test_annotations")
+      .upsert(
+        { user_id: user.id, doc_id: docId, strokes: rec.strokes, updated_at: rec.updated_at },
+        { onConflict: "user_id,doc_id" },
+      );
     if (error) throw error;
     const now = await idbGet<InkRecord>("ink", inkKey(user.id, docId));
     if (!now || now.updated_at === rec.updated_at) {
@@ -228,6 +356,8 @@ function switchNamespace(next: string) {
     }
   }
   saveDone(own);
+  results.enter(next);
+  helped.enter(next);
   namespaceStore.set(next);
 }
 
@@ -259,8 +389,10 @@ export const getLastTest = () => readJson<string | null>(LAST_KEY, null);
 export const setLastTest = (id: string) => void writeJson(LAST_KEY, id);
 
 /** Smaže data v tomto zařízení. Data uložená v účtu v Supabase zůstávají. */
-export async function resetLocal(what: "done" | "ink" | "pdf" | "all") {
+export async function resetLocal(what: "done" | "results" | "ink" | "pdf" | "all") {
   if (what === "done" || what === "all") saveDone({});
+  if (what === "results" || what === "all") results.reset();
+  if (what === "ink" || what === "all") helped.reset();
   if (what === "ink" || what === "all") await idbClear("ink");
   if (what === "pdf" || what === "all") await idbClear("pdf");
   if (what === "all") {

@@ -5,6 +5,7 @@ import {
   GeminiError,
   buildExplainTurn,
   buildLevelTurn,
+  explainSystem,
   generate,
   type ChatTurn,
   type ExplainLevel,
@@ -17,6 +18,8 @@ interface Props {
   capture: () => Promise<Snippet>;
   testTitle: string;
   isKey: boolean;
+  /** Přišla rada k zadání; úloha se pak nepočítá do bodů. */
+  onHelped: () => void;
   onClose: () => void;
   onOpenSettings: () => void;
 }
@@ -25,6 +28,7 @@ export const ExplainSheet: React.FC<Props> = ({
   capture,
   testTitle,
   isKey,
+  onHelped,
   onClose,
   onOpenSettings,
 }) => {
@@ -39,36 +43,46 @@ export const ExplainSheet: React.FC<Props> = ({
   const answer = useRef("");
   const controller = useRef<AbortController | null>(null);
   const body = useRef<HTMLDivElement>(null);
+  const helped = useRef(onHelped);
+  helped.current = onHelped;
 
-  const run = useCallback(async (prepare: () => Promise<void> | void) => {
-    controller.current?.abort();
-    const ctl = new AbortController();
-    controller.current = ctl;
-    setBusy(true);
-    setError(null);
-    setText("");
-    body.current?.scrollTo({ top: 0 });
-    try {
-      await prepare();
-      if (ctl.signal.aborted) return;
-      const res = await generate(
-        turns.current,
-        (t) => !ctl.signal.aborted && setText(t),
-        ctl.signal,
-      );
-      if (ctl.signal.aborted) return;
-      answer.current = res.text;
-      setText(res.text);
-    } catch (err) {
-      if (ctl.signal.aborted) return;
-      setError({
-        message: err instanceof Error ? err.message : "Vysvětlení se nepovedlo načíst.",
-        needsKey: err instanceof GeminiError && err.needsKey,
-      });
-    } finally {
-      if (!ctl.signal.aborted) setBusy(false);
-    }
-  }, []);
+  const run = useCallback(
+    async (prepare: () => Promise<void> | void) => {
+      controller.current?.abort();
+      const ctl = new AbortController();
+      controller.current = ctl;
+      setBusy(true);
+      setError(null);
+      setText("");
+      body.current?.scrollTo({ top: 0 });
+      try {
+        await prepare();
+        if (ctl.signal.aborted) return;
+        const res = await generate(
+          turns.current,
+          (t) => {
+            if (ctl.signal.aborted) return;
+            setText(t);
+            helped.current();
+          },
+          ctl.signal,
+          { system: explainSystem(isKey) },
+        );
+        if (ctl.signal.aborted) return;
+        answer.current = res.text;
+        setText(res.text);
+      } catch (err) {
+        if (ctl.signal.aborted) return;
+        setError({
+          message: err instanceof Error ? err.message : "Vysvětlení se nepovedlo načíst.",
+          needsKey: err instanceof GeminiError && err.needsKey,
+        });
+      } finally {
+        if (!ctl.signal.aborted) setBusy(false);
+      }
+    },
+    [isKey],
+  );
 
   const start = useCallback(
     () =>
@@ -92,7 +106,7 @@ export const ExplainSheet: React.FC<Props> = ({
       turns.current = [
         ...turns.current,
         { role: "model", parts: [{ text: answer.current }] },
-        buildLevelTurn(level),
+        buildLevelTurn(level, isKey),
       ];
     });
 
@@ -103,10 +117,10 @@ export const ExplainSheet: React.FC<Props> = ({
   const ready = !busy && !error && Boolean(text);
 
   return (
-    <section className="sheet glass" aria-label="Vysvětlení" data-ui>
+    <section className="sheet glass" aria-label={isKey ? "Vysvětlení" : "Rada"} data-ui>
       <header className="sheet-head">
-        <h2>Vysvětlení</h2>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="Zavřít vysvětlení">
+        <h2>{isKey ? "Vysvětlení" : "Rada"}</h2>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="Zavřít">
           <X size={20} />
         </button>
       </header>
@@ -114,13 +128,16 @@ export const ExplainSheet: React.FC<Props> = ({
       <div className="sheet-body" ref={body} aria-live="polite" aria-busy={busy}>
         {missingKey ? (
           <p>
-            Pro vysvětlování je potřeba Gemini API klíč. Vlož ho v Nastavení, uloží se jen v tomhle
+            Pro radu od AI je potřeba Gemini API klíč. Vlož ho v Nastavení, uloží se jen v tomhle
             zařízení.
           </p>
         ) : error ? (
           <p>{error.message}</p>
         ) : text ? (
-          <RichText text={text} />
+          <>
+            <RichText text={text} />
+            {!isKey && !busy && <p className="help">Úloha s radou se nepočítá do bodů.</p>}
+          </>
         ) : (
           <div className="thinking">
             {preview && <img src={preview} alt="Označená část testu" />}
@@ -140,19 +157,29 @@ export const ExplainSheet: React.FC<Props> = ({
           </button>
         ) : (
           <>
-            <button type="button" className="btn" disabled={!ready} onClick={() => follow("simpler")}>
+            <button
+              type="button"
+              className="btn"
+              disabled={!ready}
+              onClick={() => follow("simpler")}
+            >
               Ještě jednodušeji
             </button>
-            <button type="button" className="btn" disabled={!ready} onClick={() => follow("deeper")}>
-              Podrobněji
+            <button
+              type="button"
+              className="btn"
+              disabled={!ready}
+              onClick={() => follow("deeper")}
+            >
+              {isKey ? "Podrobněji" : "Víc napovědět"}
             </button>
             <button
               type="button"
               className="icon-btn"
               disabled={!ready}
               onClick={retry}
-              aria-label="Vysvětlit znovu"
-              title="Vysvětlit znovu"
+              aria-label="Zkusit jinak"
+              title="Zkusit jinak"
             >
               <RotateCcw size={18} />
             </button>

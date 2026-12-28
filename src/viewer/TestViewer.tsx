@@ -20,23 +20,32 @@ import { DoneCheck } from "../components/Icons";
 import { TestStrip } from "../components/TestStrip";
 import { findTest, fullTitle, type CermatTest } from "../lib/catalog";
 import { INK_COLORS, PEN_SIZES, type InkColor, type InkStroke } from "../lib/ink";
-import { captureRegion, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
-import { useSettings } from "../lib/settings";
+import { capturePage, captureRegion, hasAnswers, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
+import { TEST_MAX, checkTest, markState, sumPoints, type TestResult } from "../lib/check";
+import { GeminiError } from "../lib/gemini";
+import { settingsStore, useSettings } from "../lib/settings";
 import { readJson, writeJson } from "../lib/store";
 import {
+  addHelped,
+  getHelped,
   isDone,
   loadInk,
   namespaceStore,
   pullInk,
   pushInk,
   saveInkLocal,
+  saveResult,
   setDone,
+  setHelped,
   setLastTest,
   useDoneMap,
+  useHelped,
+  useResults,
   userStore,
 } from "../lib/testStore";
 import { ViewerEngine, type EngineConfig, type EngineState, type Tool } from "./engine";
 import { ExplainSheet } from "./ExplainSheet";
+import { ResultsSheet, type CheckState } from "./ResultsSheet";
 
 const PEN_KEY = "uceni_pen_v1";
 const INITIAL: EngineState = {
@@ -55,7 +64,12 @@ const TOOLS: Array<{ tool: Tool; label: string; Icon: typeof Pencil }> = [
   { tool: "eraser", label: "Guma", Icon: Eraser },
 ];
 
-const DoneButton: React.FC<{ test: CermatTest }> = ({ test }) => {
+const DoneButton: React.FC<{
+  test: CermatTest;
+  resultLabel: string;
+  /** Chybí, dokud test není načtený, a u klíče. */
+  onResults?: () => void;
+}> = ({ test, resultLabel, onResults }) => {
   const done = isDone(useDoneMap(), test.id);
   const [asking, setAsking] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -104,6 +118,18 @@ const DoneButton: React.FC<{ test: CermatTest }> = ({ test }) => {
               {done ? "Zrušit" : "Hotovo"}
             </button>
           </div>
+          {onResults && (
+            <button
+              type="button"
+              className="btn popover-check"
+              onClick={() => {
+                setAsking(false);
+                onResults();
+              }}
+            >
+              {resultLabel}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -153,8 +179,11 @@ const Viewer: React.FC<{
   const loaded = useRef<LoadedDoc | null>(null);
   /** Kresba se změnila od načtení – pomalejší stažení z účtu ji nesmí přepsat. */
   const touched = useRef(false);
+  /** Kolik rad patří k psaní, které se právě smazalo celé. */
+  const cleared = useRef(0);
 
   const [selectionEl, setSelectionEl] = useState<HTMLElement | null>(null);
+  const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   /** Dokument, který je opravdu v prohlížeči (při přepnutí se liší od docId). */
   const [readyDoc, setReadyDoc] = useState<string | null>(null);
@@ -210,6 +239,7 @@ const Viewer: React.FC<{
     setState(INITIAL);
     setExplain(null);
     touched.current = false;
+    cleared.current = 0;
 
     const flush = async () => {
       clearTimeout(saveTimer);
@@ -241,6 +271,11 @@ const Viewer: React.FC<{
           onStrokes: (list) => {
             touched.current = true;
             unsaved = list;
+            // Nový pokus: první tah po smazání všeho zruší i staré rady. Krok zpět ne.
+            if (cleared.current && list.length > 0) {
+              if (list.length === 1) setHelped(docId, getHelped(docId).slice(cleared.current));
+              cleared.current = 0;
+            }
             setShowPalette(false);
             clearTimeout(saveTimer);
             clearTimeout(pushTimer);
@@ -253,6 +288,7 @@ const Viewer: React.FC<{
         });
         engine.current = eng;
         setSelectionEl(eng.selectionEl);
+        setFooterEl(eng.footerEl);
         setStatus("ready");
         setReadyDoc(docId);
       } catch {
@@ -269,6 +305,7 @@ const Viewer: React.FC<{
       engine.current = null;
       loaded.current = null;
       setSelectionEl(null);
+      setFooterEl(null);
       setReadyDoc(null);
     };
     // `namespace`: po přihlášení se načtou kresby daného účtu
@@ -317,6 +354,109 @@ const Viewer: React.FC<{
     return captureRegion(loaded.current, explain, engine.current.getStrokes());
   }, [explain]);
 
+  // ------------------------------------------------------ kontrola testu
+  const stored = useResults()[test.id]?.value ?? null;
+  /** Výsledek, který se nevešel do úložiště, drží aspoň otevřená obrazovka. */
+  const [fresh, setFresh] = useState<TestResult | null>(null);
+  const result = fresh ?? stored;
+  const helped = useHelped()[test.id]?.value.rects;
+  useEffect(() => {
+    if (readyDoc !== docId || isKey) return;
+    engine.current?.setMarks(
+      (helped ?? []).map((rect) => ({ rect, state: markState(rect, result) })),
+    );
+  }, [readyDoc, docId, isKey, helped, result]);
+  /** Každý výběr se zapíše jednou, i když rada přichází po kouskách. */
+  const noted = useRef<Rect | null>(null);
+  const noteHelp = () => {
+    if (isKey || !explain || noted.current === explain) return;
+    noted.current = explain;
+    addHelped(test.id, explain);
+  };
+  const [resultsOpen, setResultsOpen] = useState(false);
+  const [check, setCheck] = useState<CheckState>({ phase: "idle" });
+  const checking = useRef<AbortController | null>(null);
+
+  // Kontrola patří k otevřenému testu a účtu; s nimi končí.
+  useEffect(
+    () => () => {
+      checking.current?.abort();
+      checking.current = null;
+      setCheck({ phase: "idle" });
+      setFresh(null);
+      setResultsOpen(false);
+    },
+    [docId, namespace],
+  );
+
+  const runCheck = async () => {
+    const eng = engine.current;
+    const pdf = loaded.current;
+    if (!eng || !pdf || checking.current) return;
+    if (!settingsStore.get().geminiKey) {
+      setCheck({ phase: "error", message: "Pro kontrolu je potřeba Gemini API klíč.", needsKey: true });
+      return;
+    }
+    const strokes = eng.getStrokes();
+    if (!hasAnswers(pdf, strokes)) {
+      setCheck({ phase: "blank" });
+      return;
+    }
+    const ctl = new AbortController();
+    checking.current = ctl;
+    setCheck({ phase: "running", checked: 0 });
+    try {
+      const res = await checkTest({
+        test,
+        title: fullTitle(test),
+        doc: pdf,
+        strokes,
+        helped: getHelped(test.id),
+        signal: ctl.signal,
+        onProgress: (n) => !ctl.signal.aborted && setCheck({ phase: "running", checked: n }),
+      });
+      if (ctl.signal.aborted) return;
+      setFresh(saveResult(test.id, res) ? null : res);
+      setCheck({ phase: "idle" });
+      setResultsOpen(true);
+    } catch (err) {
+      if (ctl.signal.aborted) return;
+      setCheck({
+        phase: "error",
+        message: err instanceof Error ? err.message : "Kontrola se nepovedla.",
+        needsKey: err instanceof GeminiError && err.needsKey,
+      });
+    } finally {
+      if (checking.current === ctl) checking.current = null;
+    }
+  };
+  // Po doplnění klíče v Nastavení nabídne kontrolu místo chyby.
+  useEffect(() => {
+    if (!settings.geminiKey) return;
+    setCheck((c) =>
+      c.phase === "error" && c.needsKey
+        ? { phase: "error", message: "Klíč je uložený, kontrola může začít.", needsKey: false }
+        : c,
+    );
+  }, [settings.geminiKey]);
+
+  /** Otevře výsledky; když ještě nejsou, rovnou spustí kontrolu. */
+  const openResults = () => {
+    setResultsOpen(true);
+    if (result) setCheck((c) => (c.phase === "running" ? c : { phase: "idle" }));
+    else void runCheck();
+  };
+  const pageImage = useCallback(
+    async (n: number) => (loaded.current ? capturePage(loaded.current, n) : null),
+    [],
+  );
+  const resultLabel =
+    check.phase === "running"
+      ? "Kontroluji test…"
+      : result
+        ? `Výsledek: ${sumPoints(result.items)} z ${TEST_MAX} bodů`
+        : "Zkontrolovat celý test";
+
   const inkTool = tool === "pen" || tool === "marker";
   const activeColor = tool === "marker" ? pen.marker : pen.color;
 
@@ -346,7 +486,11 @@ const Viewer: React.FC<{
             </div>
           )}
           <div className="v-title">{fullTitle(test)}</div>
-          <DoneButton test={test} />
+          <DoneButton
+            test={test}
+            resultLabel={resultLabel}
+            onResults={!isKey && status === "ready" ? openResults : undefined}
+          />
           <button type="button" className="circle glass" onClick={onOpenSettings} aria-label="Nastavení">
             <Gear size={21} />
           </button>
@@ -362,13 +506,35 @@ const Viewer: React.FC<{
       )}
       {status === "error" && <MissingPdf doc={doc} onRetry={() => setAttempt((n) => n + 1)} />}
 
+      {footerEl &&
+        !isKey &&
+        createPortal(
+          <button type="button" className="btn primary" onClick={openResults}>
+            {resultLabel}
+          </button>,
+          footerEl,
+        )}
+      {resultsOpen && (
+        <ResultsSheet
+          title={fullTitle(test)}
+          subject={test.subject}
+          state={check}
+          result={result}
+          unsaved={Boolean(fresh)}
+          pageImage={pageImage}
+          onCheck={() => void runCheck()}
+          onClose={() => setResultsOpen(false)}
+          onOpenSettings={onOpenSettings}
+        />
+      )}
+
       {selectionEl &&
         state.selection &&
         state.selection !== explain &&
         createPortal(
           <div className="sel-actions" data-ui>
             <button type="button" className="btn primary" onClick={() => setExplain(state.selection)}>
-              Vysvětlit
+              {isKey ? "Vysvětlit" : "Poradit"}
             </button>
             <button
               type="button"
@@ -386,7 +552,9 @@ const Viewer: React.FC<{
         <>
           {tool === "select" && !state.selection && (
             <div className="hint glass" role="status">
-              Tažením označ, co chceš vysvětlit
+              {isKey
+                ? "Tažením označ, co chceš vysvětlit"
+                : "Tažením označ, s čím chceš poradit. Do bodů se to pak nepočítá."}
             </div>
           )}
           {saveFailed && (
@@ -427,7 +595,11 @@ const Viewer: React.FC<{
                 className="tool"
                 aria-label="Smazat všechno psaní v tomto testu"
                 title="Smazat všechno psaní (jde vrátit zpět)"
-                onClick={() => engine.current?.clearInk()}
+                onClick={() => {
+                  if (!isKey && engine.current?.getStrokes().length)
+                    cleared.current = getHelped(test.id).length;
+                  engine.current?.clearInk();
+                }}
               >
                 <Trash2 size={20} />
               </button>
@@ -491,8 +663,8 @@ const Viewer: React.FC<{
           <button
             type="button"
             className="circle big glass explain-btn"
-            aria-label="Označit část testu k vysvětlení"
-            title="Označit část k vysvětlení"
+            aria-label={isKey ? "Označit, co vysvětlit" : "Označit, s čím poradit"}
+            title={isKey ? "Označit, co vysvětlit" : "Označit, s čím poradit"}
             aria-pressed={tool === "select"}
             onClick={() => pickTool(tool === "select" ? "hand" : "select")}
           >
@@ -506,6 +678,7 @@ const Viewer: React.FC<{
           capture={capture}
           testTitle={fullTitle(test)}
           isKey={isKey}
+          onHelped={noteHelp}
           onClose={closeExplain}
           onOpenSettings={onOpenSettings}
         />

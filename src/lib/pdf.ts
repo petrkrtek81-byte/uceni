@@ -294,3 +294,52 @@ export async function captureRegion(
     pageText: tidy(around, 6000),
   };
 }
+
+/** Barva psaní na stránkách pro kontrolu; v testech se nikde netiskne. */
+const CHECK_INK = "#d4008f";
+const CHECK_FRAME = "#0050ff";
+
+/** Celá strana testu jako obrázek pro AI, volitelně i s vlastním psaním. */
+export async function capturePage(
+  doc: LoadedDoc,
+  pageNumber: number,
+  strokes: InkStroke[] = [],
+  /** Místa, ke kterým AI radila; dostanou modrý rámeček s číslem. */
+  helped: Rect[] = [],
+): Promise<string | null> {
+  const parts = doc.pages.filter((p) => p.index === pageNumber - 1);
+  if (parts.length === 0) return null;
+  const last = parts[parts.length - 1];
+  const rect: Rect = { x: 0, y: parts[0].y, w: PAGE_W, h: last.y + last.h - parts[0].y };
+  const ppu = 1.15;
+  const canvas = await renderRegion(doc, rect, ppu, "white").promise;
+  const ctx = canvas.getContext("2d")!;
+  ctx.setTransform(ppu, 0, 0, ppu, 0, -rect.y * ppu);
+  drawStrokes(ctx, strokes, "white", rect, true, CHECK_INK);
+  ctx.strokeStyle = ctx.fillStyle = CHECK_FRAME;
+  ctx.lineWidth = 3;
+  ctx.font = "bold 20px sans-serif";
+  helped.forEach((r, i) => {
+    if (r.y >= rect.y + rect.h || r.y + r.h <= rect.y) return;
+    ctx.strokeRect(r.x, r.y, r.w, r.h);
+    ctx.fillText(`RADA ${i + 1}`, Math.min(r.x, PAGE_W - 90), Math.max(r.y, rect.y + 28) - 7);
+  });
+  const data = canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
+  canvas.width = canvas.height = 0; // Safari uvolní paměť hned
+  return data;
+}
+
+/** Je něco napsané mimo úvodní stranu s pokyny? */
+export function hasAnswers(doc: LoadedDoc, strokes: InkStroke[]): boolean {
+  const first = doc.pages.find((p) => p.index > 0);
+  return strokes.some((s) => s.pts[1] >= (first?.y ?? 0));
+}
+
+export async function docBase64(doc: TestDoc, signal: AbortSignal): Promise<string> {
+  const bytes = new Uint8Array(await fetchBytes(doc, signal));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}

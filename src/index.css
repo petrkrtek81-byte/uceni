@@ -413,6 +413,12 @@
   font-size: 15px;
   color: var(--text-2);
 }
+.row-points {
+  flex: none;
+  font-size: 15px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
 .row-icon {
   color: var(--text-2);
 }
@@ -436,7 +442,8 @@
   overflow: clip; /* prohlížeč nesmí obsah odrolovat sám */
   touch-action: none;
 }
-.v-host[data-paper="white"] {
+/* Bílý list na černém stole. */
+[data-paper="white"] .v-stage {
   background: #fff;
 }
 .v-host[data-tool="hand"] {
@@ -468,6 +475,22 @@
   position: absolute;
   max-width: none;
 }
+.v-footer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 20px 20px 28px;
+  pointer-events: none;
+}
+.v-footer:empty {
+  padding: 0;
+}
+.v-footer .btn {
+  pointer-events: auto;
+}
 .v-ink {
   position: absolute;
   inset: 0;
@@ -485,7 +508,26 @@
   pointer-events: none;
 }
 [data-paper="white"] .v-selection {
-  border-color: #b58900;
+  border-color: #f0b000;
+}
+/* Místo s radou od AI: po kontrole žluté (dobře), nebo červené (špatně). */
+.v-mark {
+  position: absolute;
+  border-radius: 10px;
+  border: 1.5px dashed rgb(152 152 160 / 0.7);
+  pointer-events: none;
+}
+.v-mark[data-state="good"] {
+  border: 2px solid var(--accent);
+}
+.v-mark[data-state="bad"] {
+  border: 2px solid var(--red);
+}
+[data-paper="white"] .v-mark[data-state="good"] {
+  border-color: #f0b000;
+}
+[data-paper="white"] .v-mark[data-state="bad"] {
+  border-color: #d92d20;
 }
 .sel-actions {
   position: absolute;
@@ -520,9 +562,6 @@
   inset: 0 0 -26px;
   background: linear-gradient(rgb(0 0 0 / 0.94) 60%, transparent);
 }
-.viewer:has([data-paper="white"]) .v-top::before {
-  background: linear-gradient(rgb(255 255 255 / 0.94) 60%, transparent);
-}
 .v-top > * > *,
 .v-top > .strip {
   pointer-events: auto;
@@ -548,9 +587,6 @@
   white-space: nowrap;
   font-weight: 600;
   pointer-events: none;
-}
-.viewer:has([data-paper="white"]) .v-title {
-  color: #111;
 }
 /* Na úzkém displeji název ukazuje aktivní položka v liště pod ním. */
 @media (max-width: 760px) {
@@ -833,6 +869,212 @@
 }
 .math-inline {
   white-space: nowrap;
+}
+
+/* ------------------------------------------------------ vyhodnocení testu */
+
+.popover-check {
+  width: 100%;
+  margin-top: 8px;
+}
+.check-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 72px 12px;
+  text-align: center;
+}
+.practice {
+  padding-top: 12px;
+}
+.report,
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 22px;
+  color: var(--text-2);
+}
+.score strong {
+  font-size: 68px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.score-sub,
+.score-notes {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.score-notes li + li {
+  margin-top: 4px;
+}
+.topics li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  padding: 12px 16px;
+}
+.topic-points {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.topics i {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(var(--tone), var(--tone)) no-repeat 0 / calc(var(--part) * 100%) 100%
+    var(--fill-2);
+}
+.topics .ok {
+  --tone: var(--green);
+}
+.topics .bad {
+  --tone: var(--red);
+}
+.item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.item-card + .item-card {
+  margin-top: 10px;
+}
+.item-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  color: var(--text-2);
+}
+.item-card .good {
+  color: var(--accent);
+}
+.item-card .bad {
+  color: var(--red);
+}
+.item-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.item-card .rich-text,
+.option .rich-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.all-right {
+  display: flex;
+  gap: 10px;
+}
+.report .help,
+.sheet-body .help,
+.check-note .help {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.sheet-body .help {
+  margin-top: 12px;
+}
+.btn.again {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+.btn.back {
+  gap: 2px;
+  margin-left: -14px;
+  padding: 0 14px 0 8px;
+}
+.sketch {
+  width: 100%;
+  max-width: 420px;
+  align-self: center;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 0.32);
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.sketch text {
+  fill: var(--text);
+  stroke: #17171a;
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 13px;
+}
+.sketch .point {
+  fill: var(--text-2);
+  font-weight: 600;
+}
+.sketch .angle {
+  stroke: var(--accent);
+}
+.sketch .angle-label {
+  fill: var(--accent);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option {
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: 24px;
+  background: var(--fill);
+  text-align: left;
+}
+.option[data-state="right"] {
+  background: rgb(48 209 88 / 0.26);
+}
+.option[data-state="wrong"] {
+  background: rgb(255 69 58 / 0.26);
+}
+.answer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.answer label {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  color: var(--text-2);
+}
+.verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.settings .verdict h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 20px;
+}
+.verdict .ok {
+  color: var(--green);
+}
+.verdict .bad {
+  color: var(--red);
+}
+.verdict h4 {
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------- Nastavení */

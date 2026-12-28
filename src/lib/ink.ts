@@ -81,6 +81,8 @@ export function drawStrokes(
   paper: Paper,
   clip: { x: number; y: number; w: number; h: number },
   cached = true,
+  /** Jedna barva pro všechno psaní (kontrola pak rukopis odliší od tisku). */
+  color?: string,
 ) {
   for (const layer of ["marker", "pen"] as const) {
     ctx.globalAlpha = layer === "marker" ? 0.36 : 1;
@@ -89,7 +91,7 @@ export function drawStrokes(
       const { path, box } = cached ? shapeOf(s) : buildShape(s);
       if (box[0] > clip.x + clip.w || box[2] < clip.x) continue;
       if (box[1] > clip.y + clip.h || box[3] < clip.y) continue;
-      ctx.fillStyle = (INK_COLORS[s.color] ?? INK_COLORS.ink)[paper];
+      ctx.fillStyle = color ?? (INK_COLORS[s.color] ?? INK_COLORS.ink)[paper];
       ctx.fill(path);
     }
   }

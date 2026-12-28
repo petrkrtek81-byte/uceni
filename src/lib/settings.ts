@@ -13,6 +13,8 @@ export interface Settings {
   finger: FingerMode;
   pressure: boolean;
   paper: Paper;
+  /** Od verze 2 je výchozí bílý papír; starší uložená volba se zahodí. */
+  version: number;
   supabaseUrl: string;
   supabaseKey: string;
 }
@@ -28,15 +30,19 @@ const DEFAULTS: Settings = {
   autoExplain: false,
   finger: "auto",
   pressure: true,
-  paper: "dark",
+  paper: "white",
+  version: 2,
   supabaseUrl: "",
   supabaseKey: "",
 };
 
-export const settingsStore = createStore<Settings>({
-  ...DEFAULTS,
-  ...readJson<Partial<Settings>>(KEY, {}),
-});
+function load(): Settings {
+  const saved = readJson<Partial<Settings>>(KEY, {});
+  if (!saved.version) delete saved.paper;
+  return { ...DEFAULTS, ...saved, version: DEFAULTS.version };
+}
+
+export const settingsStore = createStore<Settings>(load());
 
 export function updateSettings(patch: Partial<Settings>): boolean {
   const next = { ...settingsStore.get(), ...patch };
