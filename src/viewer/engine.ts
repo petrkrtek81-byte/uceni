@@ -45,6 +45,8 @@ const MAX_ZOOM = 8;
 const MIN_ZOOM = 0.5;
 /** Na úzkém displeji se prázdné okraje papíru ve výchozím stavu schovají. */
 const SIDE_MARGIN = 0.105;
+/** Tablet na výšku: ubrat jen část okraje, ať je text větší a zbude místo na psaní. */
+const PORTRAIT_MARGIN = 0.05;
 const BASE_PIXELS = 4_500_000;
 const PEN_SEEN_KEY = "uceni_pen_seen";
 
@@ -245,8 +247,8 @@ export class ViewerEngine {
 
     this.size = { w, h };
     this.dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const narrow = w < 700;
-    const visible = narrow ? PAGE_W * (1 - 2 * SIDE_MARGIN) : PAGE_W;
+    const margin = w < 700 ? SIDE_MARGIN : h > w ? PORTRAIT_MARGIN : 0;
+    const visible = PAGE_W * (1 - 2 * margin);
     this.fit = Math.min(w, 1080) / visible;
 
     this.inkCanvas.width = Math.round(w * this.dpr);
@@ -286,6 +288,7 @@ export class ViewerEngine {
     const pw = PAGE_W * this.view.s;
     const ph = this.doc.height * this.view.s;
     this.view.x = pw <= w ? (w - pw) / 2 : clamp(this.view.x, w - pw, 0);
+    if (this.mode !== "pinch") this.centerAtFit();
     const { top } = this.insets;
     const minY = Math.min(top, h - this.insets.bottom - ph);
     this.view.y = clamp(this.view.y, minY, top);
@@ -294,6 +297,15 @@ export class ViewerEngine {
     clearTimeout(this.settleTimer);
     this.settleTimer = window.setTimeout(() => this.settle(), 140);
     this.requestDraw();
+  }
+
+  /** Bez přiblížení drží list uprostřed. */
+  private atFit() {
+    return this.view.s <= this.fit * 1.02;
+  }
+
+  private centerAtFit() {
+    if (this.atFit()) this.view.x = (this.size.w - PAGE_W * this.view.s) / 2;
   }
 
   private requestDraw() {
@@ -366,7 +378,7 @@ export class ViewerEngine {
       canUndo: this.undoStack.length > 0,
       canRedo: this.redoStack.length > 0,
       selection: this.mode === "select" ? null : this.selection,
-      page: (page < 0 ? this.doc.pages.length - 1 : page) + 1,
+      page: (this.doc.pages.at(page)?.index ?? 0) + 1,
       penSeen: this.penSeen,
     };
     const key = JSON.stringify(state);
@@ -452,6 +464,7 @@ export class ViewerEngine {
   private settle() {
     if (this.destroyed) return;
     this.moving = false;
+    if (this.mode === "idle") this.centerAtFit();
     for (const s of this.slots) s.failed = false;
     this.renderDetail();
     this.requestDraw();
@@ -471,7 +484,7 @@ export class ViewerEngine {
   /** Po dojezdu zoomu překreslí viditelný výřez v plném rozlišení displeje. */
   private renderDetail() {
     const ppu = this.view.s * this.dpr;
-    const base = this.basePpu(this.doc.pages[0].h);
+    const base = this.basePpu(Math.max(...this.doc.pages.map((p) => p.h)));
     if (ppu <= base * 1.12) {
       this.clearDetail();
       return;
@@ -686,12 +699,13 @@ export class ViewerEngine {
     if (Math.hypot(p.x - this.downAt.x, p.y - this.downAt.y) > 8) this.downAt.moved = true;
 
     if (this.mode === "pan") {
-      this.view.x += dx;
+      // Bez přiblížení se list posouvá jen svisle, ať neujíždí do stran.
+      if (!this.atFit()) this.view.x += dx;
       this.view.y += dy;
       const dt = Math.max(1, e.timeStamp - this.velocity.t);
       const k = Math.min(1, dt / 40);
       this.velocity = {
-        x: this.velocity.x * (1 - k) + (dx / dt) * k,
+        x: !this.atFit() ? this.velocity.x * (1 - k) + (dx / dt) * k : 0,
         y: this.velocity.y * (1 - k) + (dy / dt) * k,
         t: e.timeStamp,
       };

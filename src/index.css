@@ -423,6 +423,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
+  overflow: clip; /* prohlížeč nesmí obsah odrolovat sám */
   overscroll-behavior: none;
   -webkit-user-select: none;
   user-select: none;
@@ -432,6 +433,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  overflow: clip; /* prohlížeč nesmí obsah odrolovat sám */
   touch-action: none;
 }
 .v-host[data-paper="white"] {
@@ -649,6 +651,24 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-2);
 }
+/* Tablet na výšku: zoom leží ve spodní řadě, ať nezakrývá okraj textu. */
+@media (orientation: portrait) and (min-width: 700px) {
+  .zoom {
+    right: calc(84px + var(--safe-r));
+    bottom: calc(22px + var(--safe-b));
+    flex-direction: row-reverse;
+    width: auto;
+    height: 46px;
+  }
+  .zoom button {
+    width: 46px;
+    height: 46px;
+  }
+  .zoom .zoom-value {
+    width: 52px;
+    height: 46px;
+  }
+}
 @media (max-width: 400px) {
   .toolbar .tool {
     width: 41px;
@@ -726,6 +746,12 @@
   border-radius: 32px;
   --tint: rgb(28 28 31 / 0.8);
   animation: rise 0.42s var(--ease);
+}
+/* Tablet na výšku má dost místa na delší vysvětlení. */
+@media (orientation: portrait) and (min-width: 700px) {
+  .sheet {
+    height: min(46dvh, 580px);
+  }
 }
 .sheet-head {
   display: flex;

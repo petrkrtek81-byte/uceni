@@ -1,6 +1,7 @@
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import COVER_COLUMNS from "../data/cover-columns.json";
 import type { TestDoc } from "./catalog";
 import { idbGet, idbSet } from "./idb";
 import { drawStrokes, type InkStroke } from "./ink";
@@ -11,11 +12,21 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 /** Šířka stránky v souřadnicích dokumentu. Neměnit – jsou v ní uložené kresby. */
 export const PAGE_W = 1000;
 
+/**
+ * Díl dokumentu. Většinou celá stránka; úvodní strana s pokyny ve dvou
+ * sloupcích se skládá ze čtyř dílů pod sebou (hlavička, sloupce, patička).
+ */
 export interface PageBox {
   index: number;
   page: PDFPageProxy;
+  /** Poloha v dokumentu. */
+  x: number;
   y: number;
+  w: number;
   h: number;
+  /** Levý horní roh výřezu na stránce v bodech PDF. */
+  srcX: number;
+  srcY: number;
   /** Kolik jednotek dokumentu je jeden bod PDF. */
   unit: number;
 }
@@ -31,6 +42,64 @@ export interface Rect {
   y: number;
   w: number;
   h: number;
+}
+
+interface CoverColumns {
+  top: number;
+  bottom: number;
+  /** Levý a pravý sloupec: x0, y0, x1, y1 v bodech PDF. */
+  columns: number[][];
+}
+/** Sloupec na úvodní straně je úzký, proto se oproti stránce zvětší. */
+const COLUMN_SCALE = 1.45;
+const COLUMN_GAP = 26;
+
+/** Rozloží stránku na díly pod sebou. `y` je začátek stránky v dokumentu. */
+function layoutPage(page: PDFPageProxy, index: number, y: number, cover?: CoverColumns): PageBox[] {
+  const { width, height } = page.getViewport({ scale: 1 });
+  const unit = PAGE_W / width;
+  const band = (from: number, to: number, at: number): PageBox => ({
+    index,
+    page,
+    x: 0,
+    y: at,
+    w: PAGE_W,
+    h: (to - from) * unit,
+    srcX: 0,
+    srcY: from,
+    unit,
+  });
+  if (!cover) return [band(0, height, y)];
+
+  const parts = [band(0, cover.top, y)];
+  let at = y + parts[0].h + COLUMN_GAP;
+  const big = unit * COLUMN_SCALE;
+  const widest = Math.max(...cover.columns.map(([x0, , x1]) => x1 - x0)) * big;
+  for (const [x0, y0, x1, y1] of cover.columns) {
+    parts.push({
+      index,
+      page,
+      x: (PAGE_W - widest) / 2,
+      y: at,
+      w: (x1 - x0) * big,
+      h: (y1 - y0) * big,
+      srcX: x0,
+      srcY: y0,
+      unit: big,
+    });
+    at += (y1 - y0) * big + COLUMN_GAP;
+  }
+  parts.push(band(cover.bottom, height, at));
+  return parts;
+}
+
+/** Transformace celé stránky PDF tak, aby díl padl na své místo ve výřezu `rect`. */
+function viewportOf(p: PageBox, rect: Rect, ppu: number) {
+  return p.page.getViewport({
+    scale: p.unit * ppu,
+    offsetX: (p.x - p.srcX * p.unit - rect.x) * ppu,
+    offsetY: (p.y - p.srcY * p.unit - rect.y) * ppu,
+  });
 }
 
 function isPdf(buf: ArrayBuffer): boolean {
@@ -76,12 +145,12 @@ export async function loadDoc(doc: TestDoc, signal: AbortSignal): Promise<Loaded
   const all = await Promise.all(
     Array.from({ length: pdf.numPages }, (_, i) => pdf.getPage(i + 1)),
   );
+  const cover = (COVER_COLUMNS as Record<string, CoverColumns>)[doc.path];
   for (const [index, page] of all.entries()) {
-    const vp = page.getViewport({ scale: 1 });
-    const unit = PAGE_W / vp.width;
-    const h = vp.height * unit;
-    pages.push({ index, page, y, h, unit });
-    y += h;
+    const parts = layoutPage(page, index, y, index === 0 ? cover : undefined);
+    pages.push(...parts);
+    const last = parts[parts.length - 1];
+    y = last.y + last.h;
   }
   if (signal.aborted) {
     void task.destroy();
@@ -143,19 +212,26 @@ export function renderRegion(
     for (const p of doc.pages) {
       if (p.y >= rect.y + rect.h || p.y + p.h <= rect.y) continue;
       if (cancelled) throw new Error("cancelled");
+      // Ořez na díl, aby se nepřikreslil zbytek stránky.
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(
+        (p.x - rect.x) * pixelsPerUnit,
+        (p.y - rect.y) * pixelsPerUnit,
+        p.w * pixelsPerUnit,
+        p.h * pixelsPerUnit,
+      );
+      ctx.clip();
       const task = p.page.render({
         canvas: null,
         canvasContext: ctx,
-        viewport: p.page.getViewport({
-          scale: p.unit * pixelsPerUnit,
-          offsetX: -rect.x * pixelsPerUnit,
-          offsetY: (p.y - rect.y) * pixelsPerUnit,
-        }),
+        viewport: viewportOf(p, rect, pixelsPerUnit),
         // Stránky se kreslí do společného plátna, pozadí je už hotové.
         background: "rgba(0,0,0,0)",
       });
       current = task;
       await task.promise;
+      ctx.restore();
     }
     if (cancelled) throw new Error("cancelled");
     if (paper === "dark") toDark(ctx, canvas.width, canvas.height);
@@ -195,13 +271,13 @@ export async function captureRegion(
   for (const p of doc.pages) {
     if (p.y >= rect.y + rect.h || p.y + p.h <= rect.y) continue;
     const content = await p.page.getTextContent();
-    const vp = p.page.getViewport({ scale: p.unit });
+    const vp = viewportOf(p, { x: 0, y: 0, w: 0, h: 0 }, 1);
     for (const item of content.items) {
       if (!("str" in item)) continue;
       const text = item.str + (item.hasEOL ? "\n" : " ");
+      const [x, wy] = vp.convertToViewportPoint(item.transform[4], item.transform[5]);
+      if (x < p.x - 2 || x > p.x + p.w || wy < p.y || wy > p.y + p.h) continue;
       around.push(text);
-      const [x, y] = vp.convertToViewportPoint(item.transform[4], item.transform[5]);
-      const wy = y + p.y;
       const right = x + item.width * p.unit;
       if (right > rect.x && x < rect.x + rect.w && wy > rect.y && wy < rect.y + rect.h + 8) {
         inside.push(text);

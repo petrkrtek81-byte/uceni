@@ -18,6 +18,7 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 | --- | --- |
 | Katalog a řazení testů | `src/lib/catalog.ts`, data v `scripts/cermat_urls.json` |
 | Vykreslení PDF, černý papír, výřez pro AI | `src/lib/pdf.ts` |
+| Úvodní strana: dva sloupce pokynů pod sebou | `src/data/cover-columns.json`, počítá `scripts/cover-columns.py` |
 | Zoom, posun, tužka, výběr oblasti | `src/viewer/engine.ts` |
 | Tahy pera | `src/lib/ink.ts` |
 | Obrazovka testu a karta Vysvětlení | `src/viewer/TestViewer.tsx`, `src/viewer/ExplainSheet.tsx` |
