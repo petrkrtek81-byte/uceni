@@ -24,6 +24,7 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 | Gemini (styly, model, streamování) | `src/lib/gemini.ts` |
 | Hotovo, kresby a synchronizace | `src/lib/testStore.ts` |
 | Nastavení | `src/lib/settings.ts`, `src/components/SettingsSheet.tsx` |
+| Liquid Glass (lom na hraně, odlesk podle ukazatele) | `src/lib/glass.ts`, `.glass` v `src/index.css`; předloha [ektogamat/apple-liquid-glass](https://github.com/ektogamat/apple-liquid-glass) (MIT) |
 | Trénink po úlohách (původní aplikace) | `src/TrainerApp.tsx` |
 
 - **Zoom** mění jen transformaci kontejneru uvnitř testu, stránka webu se nepřibližuje. Tahy se ukládají v souřadnicích dokumentu (šířka stránky = 1000), proto sedí při každém přiblížení.
