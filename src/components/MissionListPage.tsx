@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { User } from "@supabase/supabase-js";
 import {
   AlertCircle,
@@ -7,11 +7,11 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Clock,
   Compass,
   FileText,
-  GraduationCap,
   Layers,
   LogIn,
   LogOut,
@@ -171,23 +171,20 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" />
-            </div>
+            <Link to="/" className="circle glass" aria-label="Zpět na testy">
+              <ChevronLeft size={24} />
+            </Link>
             <div>
               <h1 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                CERMAT Trenažér
+                Trénink
               </h1>
-              <p className="text-xs font-medium text-slate-500">
-                Adaptivní příprava na přijímačky • 100% zdarma
-              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => navigate("/profile")}
+              onClick={() => navigate("/trenink/profile")}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700"
               title="Otevřít profil a historii postupů"
             >
@@ -268,7 +265,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => navigate(`/train/session/${latestInProgressSession.id}`)}
+                onClick={() => navigate(`/trenink/train/session/${latestInProgressSession.id}`)}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-amber-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-xs transition hover:bg-amber-700 sm:flex-none"
               >
                 <Play className="h-4 w-4 fill-current" />
@@ -341,7 +338,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
               <button
                 type="button"
                 disabled={loadingData || filteredQuestions.length === 0}
-                onClick={() => navigate(`/train/adaptive/${subjectFilter}`)}
+                onClick={() => navigate(`/trenink/train/adaptive/${subjectFilter}`)}
                 className="group flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-4.5 text-base font-extrabold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:from-indigo-700 hover:to-violet-700 hover:shadow-xl disabled:opacity-50"
               >
                 <Play className="h-5 w-5 fill-current transition group-hover:scale-110" />
@@ -537,7 +534,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
               <button
                 type="button"
                 disabled={browseWrongCount === 0}
-                onClick={() => navigate(`/train/mistakes/${browseSubject}`)}
+                onClick={() => navigate(`/trenink/train/mistakes/${browseSubject}`)}
                 className={`inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-bold transition ${
                   browseWrongCount > 0
                     ? "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
@@ -585,7 +582,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
                           <button
                             key={mission.id}
                             type="button"
-                            onClick={() => navigate(`/train/mission/${mission.id}`)}
+                            onClick={() => navigate(`/trenink/train/mission/${mission.id}`)}
                             className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
                           >
                             <div>
@@ -642,7 +639,7 @@ export const MissionListPage: React.FC<MissionListPageProps> = ({
                           <button
                             key={mission.id}
                             type="button"
-                            onClick={() => navigate(`/train/mission/${mission.id}`)}
+                            onClick={() => navigate(`/trenink/train/mission/${mission.id}`)}
                             className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
                           >
                             <div>

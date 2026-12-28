@@ -30,6 +30,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache CERMAT PDFs
+        uses: actions/cache@v4
+        with:
+          path: public/tests
+          key: cermat-${{ hashFiles('scripts/cermat_urls.json') }}
+          restore-keys: cermat-
+
+      - name: Download CERMAT PDFs
+        run: npm run tests:fetch
+
       - name: Build
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}

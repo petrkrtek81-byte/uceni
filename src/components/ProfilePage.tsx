@@ -149,7 +149,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/trenink")}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -300,7 +300,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                       </button>
                       <button
                         type="button"
-                        onClick={() => navigate(`/train/session/${s.id}`)}
+                        onClick={() => navigate(`/trenink/train/session/${s.id}`)}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700"
                       >
                         <Play className="h-3.5 w-3.5 fill-current" />

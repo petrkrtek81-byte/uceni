@@ -1,29 +1,46 @@
-# CERMAT Trenažér (Matematika & Český jazyk)
+# Testy CERMAT
 
-Moderní interaktivní trenažér pro přípravu na jednotné přijímací zkoušky CERMAT (4leté obory) s kreslicí plochou na počítání a AI kontrolou postupu přes Gemini API.
+Čtečka všech 84 oficiálních testů jednotné přijímací zkoušky pro čtyřleté obory (matematika a čeština, 2015–2026) i s klíči. Do testu jde psát tužkou nebo prstem, označenou část vysvětlí Gemini. Černý vzhled ve stylu Apple Notes / Liquid Glass, laděno pro iPad s Apple Pencil.
 
-## Struktura projektu
-
-- `src/` – React + TypeScript + Vite + Tailwind CSS + KaTeX + `HashRouter`
-- `supabase/migrations/001_initial_schema.sql` – tabulky `missions`, `questions`, `user_progress` a RLS politiky
-- `supabase/functions/gemini-tutor/index.ts` – Supabase Edge Function pro akce `explain` a `check_canvas` (s automatickým přepínáním Gemini modelů při vyčerpání kvóty)
-- `scripts/download_cermat.mjs` – hromadné stažení PDF z `prijimacky.cermat.gov.cz` do `Desktop/CERMAT_testy`
-- `scripts/parse_cermat.py` & `scripts/parse_cermat.mjs` – převod PDF dvojic (zadání + klíč) do `cermat_questions.json`
-- `scripts/import_to_supabase.mjs` – nahrání misí a otázek do Supabase
-- `.github/workflows/deploy.yml` – automatický deploy na GitHub Pages
-
-## Lokální spuštění
+## Spuštění
 
 ```bash
 npm install
-cp .env.example .env.local
-# doplňte VITE_SUPABASE_URL a VITE_SUPABASE_ANON_KEY
+npm run tests:fetch   # stáhne PDF z webu CERMATu do public/tests (60 MB)
 npm run dev
 ```
 
-## Nasazení na GitHub Pages
+PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow `.github/workflows/deploy.yml`.
 
-1. Nahrajte repozitář na GitHub (`https://github.com/petrkrtek81-byte/uceni.git`, větev `main`).
-2. V repozitáři otevřete **Settings → Pages** a v sekci **Build and deployment → Source** vyberte **GitHub Actions**.
-3. (Volitelně) v **Settings → Secrets and variables → Actions** nastavte `VITE_SUPABASE_URL` a `VITE_SUPABASE_ANON_KEY`.
-4. Po každém `git push` na `main` se aplikace automaticky sestaví a nasadí.
+## Architektura
+
+| Část | Soubor |
+| --- | --- |
+| Katalog a řazení testů | `src/lib/catalog.ts`, data v `scripts/cermat_urls.json` |
+| Vykreslení PDF, černý papír, výřez pro AI | `src/lib/pdf.ts` |
+| Zoom, posun, tužka, výběr oblasti | `src/viewer/engine.ts` |
+| Tahy pera | `src/lib/ink.ts` |
+| Obrazovka testu a karta Vysvětlení | `src/viewer/TestViewer.tsx`, `src/viewer/ExplainSheet.tsx` |
+| Gemini (styly, model, streamování) | `src/lib/gemini.ts` |
+| Hotovo, kresby a synchronizace | `src/lib/testStore.ts` |
+| Nastavení | `src/lib/settings.ts`, `src/components/SettingsSheet.tsx` |
+| Trénink po úlohách (původní aplikace) | `src/TrainerApp.tsx` |
+
+- **Zoom** mění jen transformaci kontejneru uvnitř testu, stránka webu se nepřibližuje. Tahy se ukládají v souřadnicích dokumentu (šířka stránky = 1000), proto sedí při každém přiblížení.
+- **Data** jsou vždy nejdřív v zařízení (Hotovo v localStorage, kresby a stažená PDF v IndexedDB). Po přihlášení se Hotovo a kresby synchronizují do Supabase, vyhrává novější změna.
+- **Gemini klíč** se zadává v Nastavení a zůstává jen v zařízení. Do repozitáře nepatří.
+
+## Nový test
+
+Přidej do `scripts/cermat_urls.json` záznam pro zadání a klíč. V aplikaci se objeví a zařadí sám.
+
+## Supabase
+
+Aplikace funguje i bez databáze. Pro synchronizaci mezi zařízeními:
+
+1. V Supabase otevři **SQL Editor → New query**.
+2. Vlož obsah `supabase/migrations/005_test_progress_and_annotations.sql` a dej **Run**. Migrace je samostatná a jde pustit opakovaně.
+3. V aplikaci **Nastavení → Účet → Vyzkoušet** musí hlásit připravené tabulky. Pak vytvoř účet.
+4. V **Authentication → URL Configuration** nastav Site URL na adresu aplikace, jinak odkaz v potvrzovacím e-mailu povede na localhost.
+
+Migrace 001–004 a složka `supabase/functions` jsou potřeba jen pro sekci Trénink. Ta se v přehledu ukáže, až budou v databázi otázky.

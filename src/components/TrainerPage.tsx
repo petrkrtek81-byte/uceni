@@ -614,7 +614,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
     }
 
     persistSession({ status: "completed", current_index: currentIndex });
-    navigate("/");
+    navigate("/trenink");
   }, [
     currentIndex,
     sessionLength,
@@ -721,7 +721,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
           </p>
           <button
             type="button"
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/trenink")}
             className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -762,7 +762,7 @@ export const TrainerPage: React.FC<TrainerPageProps> = ({
               type="button"
               onClick={() => {
                 if (activeSessionRef.current) onUpsertSession(activeSessionRef.current);
-                navigate("/");
+                navigate("/trenink");
               }}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
             >
