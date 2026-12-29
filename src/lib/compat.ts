@@ -107,7 +107,7 @@ function describeError(id: CompatProvider, status: number, body: string): AiErro
       false,
     );
   }
-  if (status >= 500) return new AiError(`${name} je teď přetížený. Zkus to znovu.`, false);
+  if (status >= 500) return new AiError(`${name} je teď přetížený. Zkus to znovu.`, true);
   let detail = "";
   try {
     detail = JSON.parse(body)?.error?.message ?? "";
@@ -136,7 +136,7 @@ export async function generateCompat(
   ];
   outer?.throwIfAborted();
 
-  return withSilence(name, outer, async (signal, alive) => {
+  const ask = async (signal: AbortSignal, alive: () => void) => {
     let res: Response;
     try {
       res = await fetch(`${api}/chat/completions`, {
@@ -179,6 +179,17 @@ export async function generateCompat(
     }
     if (!full.trim()) throw new AiError(`${name} nic neodpověděl. Zkus to znovu.`, false);
     return { text: full.trim(), model };
+  };
+
+  return withSilence(name, outer, async (signal, alive) => {
+    try {
+      return await ask(signal, alive);
+    } catch (err) {
+      // Bezplatné modely občas odpověď přeruší; napodruhé většinou projde.
+      if (signal.aborted || !(err instanceof AiError) || !err.retryModel) throw err;
+      alive();
+      return ask(signal, alive);
+    }
   });
 }
 
