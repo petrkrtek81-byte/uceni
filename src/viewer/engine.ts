@@ -21,6 +21,8 @@ export interface EngineConfig {
   finger: FingerMode;
   pressure: boolean;
   paper: Paper;
+  /** Tužka píše i při nástroji Posouvat (v záznamovém archu). */
+  penWrites?: boolean;
 }
 
 interface Insets {
@@ -67,6 +69,8 @@ export class ViewerEngine {
   /** Místo pod poslední stranou; drží velikost obrazovky i při přiblížení. */
   readonly footerEl = document.createElement("div");
   private marks: HTMLElement[] = [];
+  private tags: HTMLElement[] = [];
+  private fields: HTMLElement[] = [];
 
   private stage = document.createElement("div");
   private detail = document.createElement("div");
@@ -115,6 +119,8 @@ export class ViewerEngine {
       onState: (s: EngineState) => void;
       onStrokes: (list: InkStroke[]) => void;
       onSelectionEnd: (rect: Rect) => void;
+      /** Klepnutí na místo v dokumentu; true, když ho někdo použil. */
+      onTap?: (at: { x: number; y: number }) => boolean;
     },
   ) {
     this.stage.className = "v-stage";
@@ -198,6 +204,56 @@ export class ViewerEngine {
     this.stage.append(...this.marks);
   }
 
+  /** Políčka archu: žluté podbarvení, křížky a přepis tiskacím. */
+  setFields(list: Array<{ rect: Rect; kind: "active" | "cross" | "text"; text?: string }>) {
+    for (const el of this.fields) el.remove();
+    this.fields = list.map(({ rect, kind, text }) => {
+      const el = document.createElement("div");
+      el.className = `v-field is-${kind}`;
+      el.style.cssText = `left:${rect.x}px;top:${rect.y}px;width:${rect.w}px;height:${rect.h}px`;
+      if (text) el.textContent = text;
+      return el;
+    });
+    this.stage.append(...this.fields);
+  }
+
+  /** Smaže tahy, třeba když se křížek mění klepnutím. */
+  removeStrokes(list: InkStroke[]) {
+    if (list.length === 0) return;
+    this.pushEdit({ add: [], remove: list });
+    this.commit(this.strokes.filter((s) => !list.includes(s)));
+  }
+
+  /** Tlačítka u úloh, která vedou do záznamového archu. */
+  setTags(list: Array<{ id: string; y: number; text: string }>, onTag: (id: string) => void) {
+    for (const el of this.tags) el.remove();
+    this.tags = list.map(({ id, y, text }) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "v-tag";
+      el.dataset.ui = "";
+      el.style.top = `${y}px`;
+      el.classList.toggle("is-filled", Boolean(text));
+      el.setAttribute(
+        "aria-label",
+        text ? `Úloha ${id}, zapsáno ${text}` : `Zapsat úlohu ${id} do záznamového archu`,
+      );
+      const label = document.createElement("span");
+      label.textContent = text || "Zapsat";
+      el.append(label);
+      el.addEventListener("click", () => onTag(id));
+      return el;
+    });
+    this.stage.append(...this.tags);
+  }
+
+  /** Posune test tak, aby úloha začínala nahoře pod lištou. */
+  goTo(y: number) {
+    this.stopInertia();
+    this.view.y = this.insets.top + 8 - y * this.view.s;
+    this.applyView();
+  }
+
   getStrokes() {
     return this.strokes;
   }
@@ -271,6 +327,8 @@ export class ViewerEngine {
     const margin = w < 700 ? SIDE_MARGIN : h > w ? PORTRAIT_MARGIN : 0;
     const visible = PAGE_W * (1 - 2 * margin);
     this.fit = Math.min(w, 1080) / visible;
+    // Tlačítka u úloh patří k pravému kraji toho, co je bez přiblížení vidět.
+    this.stage.style.setProperty("--edge", `${PAGE_W * margin}px`);
 
     this.inkCanvas.width = Math.round(w * this.dpr);
     this.inkCanvas.height = Math.round(h * this.dpr);
@@ -666,7 +724,10 @@ export class ViewerEngine {
     this.downAt = { t: e.timeStamp, ...p, moved: false };
     this.velocity = { x: 0, y: 0, t: e.timeStamp };
 
-    const { tool } = this.config;
+    const tool =
+      this.config.penWrites && this.config.tool === "hand" && e.pointerType === "pen"
+        ? "pen"
+        : this.config.tool;
     const pan =
       tool === "hand" ||
       e.button === 1 ||
@@ -789,6 +850,7 @@ export class ViewerEngine {
 
   private onTap(e: PointerEvent) {
     const p = this.local(e);
+    if (this.events.onTap?.(this.toWorld(p.x, p.y))) return;
     const double =
       e.timeStamp - this.lastTap.t < 320 &&
       Math.hypot(p.x - this.lastTap.x, p.y - this.lastTap.y) < 30;
@@ -807,6 +869,9 @@ export class ViewerEngine {
     if (mode === "ink" && this.live) {
       const stroke = this.live;
       this.live = null;
+      const { x, y, moved } = this.downAt;
+      // Ťuknutí perem do čtverečku je křížek, ne tečka.
+      if (!cancel && !moved && this.events.onTap?.(this.toWorld(x, y))) cancel = true;
       if (!cancel) {
         this.pushEdit({ add: [stroke], remove: [] });
         this.commit([...this.strokes, stroke]);

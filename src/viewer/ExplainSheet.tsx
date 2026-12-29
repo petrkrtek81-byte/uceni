@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { RotateCcw, X } from "lucide-react";
+import { ChevronLeft, RotateCcw, X } from "lucide-react";
 import { RichText } from "../components/MathText";
 import {
   buildExplainTurn,
@@ -10,31 +10,50 @@ import {
   type ExplainLevel,
 } from "../lib/gemini";
 import { AiError, type ChatTurn } from "../lib/aiCore";
+import { noteTime } from "../lib/eta";
+import type { FoundHint } from "../lib/hints";
 import type { Snippet } from "../lib/pdf";
 import { hasAi, useSettings } from "../lib/settings";
+import { Waiting } from "./Waiting";
 
 interface Props {
+  /** Hotové rady k označeným úlohám; u klíče a neznámého místa nejsou. */
+  found: FoundHint[];
+  /** V označené části je něco napsané, je tedy co rozebírat. */
+  hasInk: boolean;
+  /** Zkontrolovaná odpověď ze záznamového archu, u které se hledá chyba. */
+  archAnswer?: string;
   /** Připraví výřez až při otevření karty. */
-  capture: () => Promise<Snippet & { answerKey: string | null }>;
+  capture: () => Promise<Snippet & { answerKey: string | null; archImage: string | null }>;
   testTitle: string;
   isKey: boolean;
   /** Přišla rada k zadání; úloha se pak nepočítá do bodů. */
   onHelped: () => void;
   onClose: () => void;
-  onOpenSettings: () => void;
+  /** Chybí klíč pro AI. */
+  onNeedKey: () => void;
 }
 
 export const ExplainSheet: React.FC<Props> = ({
+  found,
+  hasInk,
+  archAnswer,
   capture,
   testTitle,
   isKey,
   onHelped,
   onClose,
-  onOpenSettings,
+  onNeedKey,
 }) => {
   const settings = useSettings();
   const { explainStyle } = settings;
   const aiReady = hasAi(settings);
+  /** Rozbor od AI se spouští až na klepnutí; klíč správných řešení vysvětluje AI hned. */
+  const [wantAi, setWantAi] = useState(isKey || archAnswer !== undefined);
+  const showAi = wantAi && aiReady;
+  const [startedAt, setStartedAt] = useState(0);
+  const [picked, setPicked] = useState(0);
+  const [opened, setOpened] = useState(1);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ message: string; needsKey: boolean } | null>(null);
@@ -53,6 +72,8 @@ export const ExplainSheet: React.FC<Props> = ({
       controller.current?.abort();
       const ctl = new AbortController();
       controller.current = ctl;
+      const started = Date.now();
+      setStartedAt(started);
       setBusy(true);
       setError(null);
       setText("");
@@ -65,17 +86,18 @@ export const ExplainSheet: React.FC<Props> = ({
           (t) => {
             if (ctl.signal.aborted) return;
             const shown = visibleReply(t);
-          setText(shown);
+            setText(shown);
             if (shown) helped.current();
           },
           ctl.signal,
           { system: explainSystem(isKey) },
         );
         if (ctl.signal.aborted) return;
+        noteTime("rada", started);
         answer.current = res.text;
         const shown = visibleReply(res.text);
-      if (!shown) throw new Error("Odpověď přišla neúplná. Zkus to znovu.");
-      setText(shown);
+        if (!shown) throw new Error("Odpověď přišla neúplná. Zkus to znovu.");
+        setText(shown);
       } catch (err) {
         if (ctl.signal.aborted) return;
         setError({
@@ -95,16 +117,29 @@ export const ExplainSheet: React.FC<Props> = ({
         answer.current = "";
         const snip = await capture();
         setPreview(`data:${snip.mimeType};base64,${snip.imageBase64}`);
-        turns.current = [buildExplainTurn({ ...snip, testTitle, isKey, style: explainStyle })];
+        turns.current = [buildExplainTurn({ ...snip, testTitle, isKey, archAnswer, style: explainStyle })];
       }),
-    [run, capture, testTitle, isKey, explainStyle],
+    [run, capture, testTitle, isKey, archAnswer, explainStyle],
   );
 
-  // Nový výřez, doplněný klíč i změna stylu v Nastavení spustí vysvětlení znovu.
+  // Doplněný klíč i změna stylu v Nastavení spustí AI znovu.
   useEffect(() => {
-    if (aiReady) void start();
+    if (showAi) void start();
     return () => controller.current?.abort();
-  }, [start, aiReady]);
+  }, [start, showAi]);
+
+  // Nově načtené rady nebo jiná úloha začínají první radou.
+  useEffect(() => {
+    setPicked(0);
+    setOpened(1);
+    body.current?.scrollTo({ top: 0 });
+    if (found.length > 0) helped.current();
+  }, [found]);
+
+  const askAi = () => {
+    setWantAi(true);
+    if (!aiReady) onNeedKey();
+  };
 
   const follow = (level: ExplainLevel) =>
     run(() => {
@@ -118,24 +153,56 @@ export const ExplainSheet: React.FC<Props> = ({
   // Zopakuje poslední otázku; když se nepovedl ani výřez, začne od začátku.
   const retry = () => (turns.current.length ? run(() => {}) : start());
 
-  const missingKey = !aiReady;
   const ready = !busy && !error && Boolean(text);
+  const hint = found[picked];
+  const title = isKey ? "Vysvětlení" : showAi ? "Rozbor od AI" : hint ? `Rada k úloze ${hint.id}` : "Rada";
+  const askLabel = isKey ? "Vysvětlit s AI" : hasInk || archAnswer !== undefined ? "Rozebrat, co mám špatně" : "Poradit víc s AI";
 
   return (
-    <section className="sheet glass" aria-label={isKey ? "Vysvětlení" : "Rada"} data-ui>
+    <section className="sheet glass" aria-label={title} data-ui>
       <header className="sheet-head">
-        <h2>{isKey ? "Vysvětlení" : "Rada"}</h2>
+        <h2>{title}</h2>
         <button type="button" className="icon-btn" onClick={onClose} aria-label="Zavřít">
           <X size={20} />
         </button>
       </header>
 
-      <div className="sheet-body" ref={body} aria-live="polite" aria-busy={busy}>
-        {missingKey ? (
-          <p>
-            Pro radu od AI je potřeba API klíč. V Nastavení se přihlas k účtu, který ho má
-            uložený, nebo vlož vlastní. Je tam i návod, jak ho získat zdarma.
-          </p>
+      {!showAi && found.length > 1 && (
+        <div className="hint-tabs" role="group" aria-label="Která úloha">
+          {found.map((f, i) => (
+            <button
+              key={f.id + i}
+              type="button"
+              aria-pressed={i === picked}
+              onClick={() => {
+                setPicked(i);
+                setOpened(1);
+              }}
+            >
+              {f.id}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="sheet-body" ref={body} aria-live="polite" aria-busy={showAi && busy}>
+        {!showAi ? (
+          hint ? (
+            <>
+              <div className="hint-list">
+                {hint.hints.slice(0, opened).map((h) => (
+                  <p key={h}>{h}</p>
+                ))}
+              </div>
+              <p className="help">Úloha s radou se nepočítá do bodů.</p>
+            </>
+          ) : (
+            <p>
+              {isKey
+                ? "Klíč vysvětluje AI a ta potřebuje API klíč. V Nastavení je návod, jak ho získat."
+                : "Tady žádnou úlohu nevidím. Označ ji i s jejím číslem, nebo si nech poradit od AI."}
+            </p>
+          )
         ) : error ? (
           <p>{error.message}</p>
         ) : text ? (
@@ -145,49 +212,77 @@ export const ExplainSheet: React.FC<Props> = ({
           </>
         ) : (
           <div className="thinking">
+            <Waiting key={startedAt} kind="rada" startedAt={startedAt}>
+              Čtu označenou část…
+            </Waiting>
             {preview && <img src={preview} alt="Označená část testu" />}
-            <span>Čtu označenou část…</span>
           </div>
         )}
       </div>
 
       <footer className="sheet-foot">
-        {missingKey || error?.needsKey ? (
-          <button type="button" className="btn primary" onClick={onOpenSettings}>
-            Otevřít Nastavení
-          </button>
-        ) : error ? (
-          <button type="button" className="btn primary" onClick={retry}>
-            Zkusit znovu
-          </button>
+        {!showAi ? (
+          <>
+            {hint && opened < hint.hints.length && (
+              <button type="button" className="btn" onClick={() => setOpened(opened + 1)}>
+                Další rada
+              </button>
+            )}
+            <button type="button" className="btn primary" onClick={askAi}>
+              {askLabel}
+            </button>
+          </>
         ) : (
           <>
-            <button
-              type="button"
-              className="btn"
-              disabled={!ready}
-              onClick={() => follow("simpler")}
-            >
-              Ještě jednodušeji
-            </button>
-            <button
-              type="button"
-              className="btn"
-              disabled={!ready}
-              onClick={() => follow("deeper")}
-            >
-              {isKey ? "Podrobněji" : "Víc napovědět"}
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              disabled={!ready}
-              onClick={retry}
-              aria-label="Zkusit jinak"
-              title="Zkusit jinak"
-            >
-              <RotateCcw size={18} />
-            </button>
+            {found.length > 0 && (
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setWantAi(false)}
+                aria-label="Zpět na radu"
+                title="Zpět na radu"
+              >
+                <ChevronLeft size={22} />
+              </button>
+            )}
+            {error ? (
+              <button
+                type="button"
+                className="btn primary"
+                onClick={error.needsKey ? onNeedKey : retry}
+              >
+                {error.needsKey ? "Opravit klíč" : "Zkusit znovu"}
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={!ready}
+                  onClick={() => follow("simpler")}
+                >
+                  Ještě jednodušeji
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={!ready}
+                  onClick={() => follow("deeper")}
+                >
+                  {isKey ? "Podrobněji" : "Víc napovědět"}
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  disabled={!ready}
+                  onClick={retry}
+                  aria-label="Zkusit jinak"
+                  title="Zkusit jinak"
+                >
+                  <RotateCcw size={18} />
+                </button>
+              </>
+            )}
           </>
         )}
       </footer>

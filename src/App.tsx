@@ -40,13 +40,15 @@ const Loading = () => (
 );
 
 const Main: React.FC = () => {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const openSettings = () => setSettingsOpen(true);
+  const [settings, setSettings] = useState<"closed" | "open" | "key">("closed");
+  const openSettings = () => setSettings("open");
+  /** Rovnou k návodu na klíč; po uložení klíče se Nastavení samo zavře. */
+  const askForKey = () => setSettings("key");
   const entered = entryStore.use();
 
   // Po odhlášení se Nastavení zavře, ať po dalším vstupu nevyskočí.
   useEffect(() => {
-    if (!entered) setSettingsOpen(false);
+    if (!entered) setSettings("closed");
   }, [entered]);
 
   if (!entered) return <Welcome />;
@@ -55,12 +57,14 @@ const Main: React.FC = () => {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<LibraryPage onOpenSettings={openSettings} />} />
-          <Route path="/test/:testId" element={<TestViewer onOpenSettings={openSettings} />} />
+          <Route path="/test/:testId" element={<TestViewer onOpenSettings={openSettings} onNeedKey={askForKey} />} />
           <Route path="/trenink/*" element={<TrainerApp onOpenSettings={openSettings} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
+      {settings !== "closed" && (
+        <SettingsSheet forKey={settings === "key"} onClose={() => setSettings("closed")} />
+      )}
     </>
   );
 };

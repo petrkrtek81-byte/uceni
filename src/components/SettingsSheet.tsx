@@ -119,7 +119,7 @@ const ProviderChoice: React.FC<{ onChange: (v: Provider) => void }> = ({ onChang
   return (
     <>
       <Choice<Provider>
-        label="Která AI radí a kontroluje"
+        label="Která AI rozebírá a kontroluje"
         value={provider}
         onChange={onChange}
         options={shown.map((value) => ({
@@ -227,7 +227,7 @@ type Reset = "done" | "results" | "ink" | "pdf" | "all" | "account";
 const RESETS: Array<{ what: Reset; title: string; ask: string }> = [
   { what: "done", title: "Smazat označení Hotovo", ask: "Zmizí všechny zelené fajfky v tomhle zařízení." },
   { what: "results", title: "Smazat výsledky kontrol", ask: "Zmizí body a vyhodnocení všech testů v tomhle zařízení." },
-  { what: "ink", title: "Smazat všechno psaní", ask: "Zmizí psaní ve všech testech v tomhle zařízení." },
+  { what: "ink", title: "Smazat všechno psaní", ask: "Zmizí psaní i záznamové archy všech testů v tomhle zařízení." },
   { what: "pdf", title: "Smazat stažené testy", ask: "Testy se při otevření stáhnou znovu." },
   { what: "all", title: "Smazat všechna data", ask: "Zmizí všechno včetně klíčů, nastavení a přihlášení v tomhle zařízení." },
   { what: "account", title: "Smazat data z účtu", ask: "Z účtu i z tohohle zařízení zmizí psaní, výsledky, hotové testy i klíče. Vrátit to nepůjde." },
@@ -280,10 +280,15 @@ const Data: React.FC = () => {
   );
 };
 
-export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+export const SettingsSheet: React.FC<{
+  /** Otevřené kvůli chybějícímu klíči: ukáže návod a po uložení se zavře. */
+  forKey: boolean;
+  onClose: () => void;
+}> = ({ forKey, onClose }) => {
   const s = useSettings();
   const user = userStore.use();
   const dialog = useRef<HTMLDialogElement>(null);
+  const keyForm = useRef<HTMLFormElement>(null);
   const saved = activeKey(s);
   const ai = PROVIDERS[s.provider];
   const [key, setKey] = useState(saved);
@@ -293,7 +298,8 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
 
   useEffect(() => {
     dialog.current?.showModal();
-  }, []);
+    if (forKey) keyForm.current?.scrollIntoView();
+  }, [forKey]);
 
   // Klíč z účtu se může načíst nebo po odhlášení zmizet i s otevřeným Nastavením.
   useEffect(() => setKey(saved), [saved, s.provider]);
@@ -311,17 +317,21 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     setChecking(true);
     try {
       let note = "Klíč je smazaný.";
+      let works = Boolean(key);
       if (key) {
         setAiNote("Ověřuji klíč…");
         note = `Klíč funguje a je uložený ${where}.`;
         if (provider === "gemini") setModels(await listModels(key));
         else if (provider === "claude") await checkClaudeKey(key);
         else if (!(await checkCompatKey(provider, key))) {
+          works = false;
           note = `Klíč je uložený ${where}, ale chybí na něm kredit. Dobij ho na stránce ${ai.name}.`;
         }
       }
-      if (user ? await saveAccountKeys(user, { provider, keys }) : updateSettings({ keys: { ...s.keys, ...keys } })) setAiNote(note);
-      else setAiNote("Klíč se nepodařilo uložit. Zkus to znovu s internetem.");
+      if (user ? await saveAccountKeys(user, { provider, keys }) : updateSettings({ keys: { ...s.keys, ...keys } })) {
+        setAiNote(note);
+        if (forKey && works) dialog.current?.close();
+      } else setAiNote("Klíč se nepodařilo uložit. Zkus to znovu s internetem.");
     } catch (err) {
       setAiNote(err instanceof Error ? err.message : "Klíč se nepodařilo ověřit.");
     } finally {
@@ -345,7 +355,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           </button>
         </header>
         <div className="settings-body">
-          <h3>Rady od AI</h3>
+          <h3>Rozbor chyb a kontrola od AI</h3>
           <div className="group">
             <ProviderChoice onChange={chooseProvider} />
           </div>
@@ -353,12 +363,19 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
             Nejlepší je vložit klíč k OpenRouteru i Gemini. Když jednomu dojde limit, použije se druhý.
           </p>
           <form
+            ref={keyForm}
             className="group pad"
             onSubmit={(e) => {
               e.preventDefault();
               void saveKey();
             }}
           >
+            {forKey && (
+              <p>
+                Rozbor chyby dělá AI a ta potřebuje klíč. Níž je návod, jak ho získat. Obyčejné rady
+                k úlohám fungují i bez něj.
+              </p>
+            )}
             <label htmlFor="ai-key">{ai.name} API klíč</label>
             <Secret id="ai-key" value={key} placeholder={ai.placeholder} onChange={setKey} />
             <p className="help">{user
@@ -394,7 +411,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           <div className="group">
             <Toggle
               title="Poradit hned po označení"
-              hint="Bez potvrzení tlačítkem"
+              hint="Bez potvrzení tlačítkem, AI se spustí až na tvoje klepnutí"
               checked={s.autoExplain}
               onChange={(autoExplain) => updateSettings({ autoExplain })}
             />

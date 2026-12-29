@@ -26,6 +26,8 @@ export interface CermatTest {
   shortTerm: string;
   zadani: TestDoc;
   klic: TestDoc | null;
+  /** Oficiální záznamový arch. */
+  arch: TestDoc | null;
 }
 
 /** Pořadí termínů v rámci jednoho roku: ostré testy první, cvičné poslední. */
@@ -64,9 +66,11 @@ function buildCatalog(entries: RawEntry[]): CermatTest[] {
       termLabel: info.label,
       shortTerm: info.short,
       klic: null,
+      arch: null,
     };
     const doc: TestDoc = { path: `tests/${subject}/${e.suggested_filename}`, sourceUrl: e.url };
     if (e.kind === "klic") cur.klic = doc;
+    else if (e.kind === "arch") cur.arch = doc;
     else cur.zadani = doc;
     byId.set(id, cur);
   }

@@ -985,8 +985,83 @@
 .viewer:has([data-paper="dark"]) .thinking img {
   filter: invert(1) hue-rotate(180deg);
 }
-.thinking span {
+.thinking p:first-child {
   animation: breathe 1.6s ease-in-out infinite;
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  color: var(--text-2);
+}
+.wait-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(128 128 134 / 0.28);
+  overflow: hidden;
+}
+.wait-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: scale 0.5s linear;
+}
+.wait-time {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgb(128 128 134 / 0.16);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+}
+.ad small {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.ad img {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.hint-tabs {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 2px 14px 4px;
+  overflow-x: auto;
+}
+.hint-tabs button {
+  flex: none;
+  min-height: 44px;
+  min-width: 52px;
+  padding: 0 14px;
+  border-radius: 22px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.hint-tabs button[aria-pressed="true"] {
+  background: var(--fill-2);
+  color: var(--text);
+  font-weight: 600;
+}
+.hint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.5;
 }
 
 .rich-text {
@@ -1039,11 +1114,7 @@
   padding: 72px 12px;
   text-align: center;
 }
-.practice {
-  padding-top: 12px;
-}
-.report,
-.practice {
+.report {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1123,8 +1194,7 @@
   font-weight: 600;
   color: var(--text);
 }
-.item-card .rich-text,
-.option .rich-text {
+.item-card .rich-text {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -1144,89 +1214,6 @@
 .btn.again {
   align-self: flex-start;
   margin-top: 8px;
-}
-.btn.back {
-  gap: 2px;
-  margin-left: -14px;
-  padding: 0 14px 0 8px;
-}
-.sketch {
-  width: 100%;
-  max-width: 420px;
-  align-self: center;
-  border-radius: 20px;
-  background: rgb(0 0 0 / 0.32);
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-.sketch text {
-  fill: var(--text);
-  stroke: #17171a;
-  stroke-width: 4;
-  paint-order: stroke;
-  font-size: 13px;
-}
-.sketch .point {
-  fill: var(--text-2);
-  font-weight: 600;
-}
-.sketch .angle {
-  stroke: var(--accent);
-}
-.sketch .angle-label {
-  fill: var(--accent);
-}
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.option {
-  min-height: 48px;
-  padding: 11px 18px;
-  border-radius: 24px;
-  background: var(--fill);
-  text-align: left;
-}
-.option[data-state="right"] {
-  background: rgb(48 209 88 / 0.26);
-}
-.option[data-state="wrong"] {
-  background: rgb(255 69 58 / 0.26);
-}
-.answer {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
-.answer label {
-  grid-column: 1 / -1;
-  font-size: 15px;
-  color: var(--text-2);
-}
-.verdict {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.settings .verdict h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 8px 0 0;
-  font-size: 20px;
-}
-.verdict .ok {
-  color: var(--green);
-}
-.verdict .bad {
-  color: var(--red);
-}
-.verdict h4 {
-  font-weight: 600;
 }
 
 /* --------------------------------------------------------------- Nastavení */
@@ -1580,4 +1567,409 @@
   max-height: 260px;
   height: auto;
   margin: 0 auto;
+}
+
+/* --------------------------------------------------------- záznamový arch */
+
+/* Tlačítko u úlohy leží v pravém okraji papíru a zvětšuje se s ním. */
+.v-tag {
+  position: absolute;
+  right: calc(var(--edge, 0px) + 6px);
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid #c9c9cf;
+  background: rgb(255 255 255 / 0.94);
+  color: #55555c;
+  font-size: 15px;
+  font-weight: 500;
+  touch-action: manipulation;
+}
+.v-tag::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+.v-tag span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v-tag.is-filled {
+  border-color: #e3b400;
+  background: #fff3b0;
+  color: #1a1600;
+  font-weight: 650;
+}
+.v-footer {
+  gap: 10px;
+}
+.practice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 12px 0;
+}
+
+.arch {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  animation: rise 0.28s var(--ease);
+}
+.arch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: none;
+  padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l));
+}
+.arch-back {
+  gap: 0.25em;
+  padding-left: 10px;
+}
+.arch-count {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.arch-alert {
+  padding: 0 20px 10px;
+  color: var(--red);
+}
+.arch-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px calc(24px + var(--safe-b));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.arch-paper {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 26px 22px 34px;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  color-scheme: light;
+}
+.arch-paper h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.arch-title {
+  margin-bottom: 16px;
+  color: #55555c;
+}
+.arch-tasks section {
+  break-inside: avoid;
+  border-bottom: 1px solid #d6d6db;
+}
+@media (min-width: 700px) {
+  .arch-paper:not(.is-single) .arch-tasks {
+    columns: 2;
+    column-gap: 26px;
+  }
+}
+.arch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  scroll-margin: 80px;
+  transition: background-color 0.25s;
+}
+.arch-row[data-active] {
+  background: #ffe95c;
+}
+.arch-row b {
+  flex: none;
+  width: 42px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.arch-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid #8e8e96;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 18px;
+}
+.arch-row input::placeholder {
+  color: #77777f;
+  font-size: 16px;
+}
+.arch-boxes {
+  display: flex;
+  gap: 2px;
+}
+.arch-boxes button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 46px;
+  padding: 2px 6px 4px;
+  font-size: 15px;
+  line-height: 1.1;
+}
+.arch-boxes i {
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid #55555c;
+  background: #fff;
+}
+/* Křížek jako propiskou. */
+.arch-boxes [aria-pressed="true"] i {
+  background:
+    linear-gradient(45deg, transparent 46%, #10309c 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #10309c 46% 54%, transparent 54%), #fff;
+}
+.arch-drawn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.arch-drawn input {
+  width: 24px;
+  height: 24px;
+}
+.arch :focus-visible {
+  outline-color: #10309c;
+}
+.arch-top :focus-visible {
+  outline-color: var(--accent);
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.item-actions.again {
+  margin-top: 8px;
+}
+.claim-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.claim-points .btn {
+  min-width: 44px;
+  padding: 0 12px;
+}
+.how {
+  width: 100%;
+}
+.how summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+.how p + p {
+  margin-top: 8px;
+}
+.key-crop {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.key-crop canvas {
+  display: block;
+  width: 100%;
+}
+.practice-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.arch-count {
+  white-space: nowrap;
+}
+.arch-check {
+  gap: 0.3em;
+}
+@media (max-width: 480px) {
+  .arch-top .wide {
+    display: none;
+  }
+  .arch-paper {
+    padding-inline: 10px;
+  }
+  .arch-row {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .arch-boxes {
+    gap: 0;
+  }
+  .arch-boxes button {
+    min-width: 44px;
+  }
+}
+
+/* ---------------------------------------------- oficiální záznamový arch */
+.arch-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+}
+.arch-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+.v-field {
+  position: absolute;
+  pointer-events: none;
+}
+.v-field.is-active {
+  background: rgb(255 214 10 / 0.42);
+  outline: 4px solid #ffd60a;
+  border-radius: 3px;
+}
+.v-field.is-cross {
+  background:
+    linear-gradient(45deg, transparent 46%, #0a60d6 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #0a60d6 46% 54%, transparent 54%);
+}
+/* Přepis tiskacím sedí v rohu políčka, aby nezakryl psaní. */
+.v-field.is-text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1px 3px;
+  overflow: hidden;
+  color: #0a60d6;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: right;
+}
+.peek-wrap {
+  flex: none;
+  padding: 0 12px 10px;
+}
+.peek-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--text-2);
+}
+.peek-toggle svg {
+  transition: rotate 0.2s;
+}
+.peek-toggle[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.peek {
+  max-height: 27vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+  background: #fff;
+}
+.peek canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arch-type {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 0 18px 10px;
+}
+.arch-type b {
+  font-variant-numeric: tabular-nums;
+}
+.arch-type input,
+.copy-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--text);
+  font-size: 18px;
+}
+.arch-type input::placeholder {
+  color: var(--text-2);
+  font-size: 16px;
+}
+.arch-tip {
+  flex: none;
+  padding: 0 20px 12px;
+  color: var(--text-2);
+}
+.arch-zoom {
+  position: absolute;
+  right: calc(14px + var(--safe-r));
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 7px;
+  border-radius: 29px;
+}
+.copy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.copy-row {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.copy-row input {
+  flex: none;
+}
+.copy-ink {
+  flex: none;
+  min-height: 56px;
+  border-radius: 10px;
+  background: #fff;
+}
+.copy-ink canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 170px;
+  margin: 0 auto;
+}
+.copy-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }

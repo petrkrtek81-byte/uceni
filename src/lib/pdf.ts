@@ -260,6 +260,19 @@ export interface Snippet {
   hasInk: boolean;
 }
 
+/** Je v téhle části něco napsané? */
+export const hasInkIn = (rect: Rect, strokes: InkStroke[]) =>
+  strokes.some((s) =>
+    s.pts.some(
+      (x, i) =>
+        i % 3 === 0 &&
+        x >= rect.x &&
+        x <= rect.x + rect.w &&
+        s.pts[i + 1] >= rect.y &&
+        s.pts[i + 1] <= rect.y + rect.h,
+    ),
+  );
+
 /** Výřez pro AI: vždy černá na bílé, vlastní psaní purpurově, plus text z PDF. */
 export async function captureRegion(
   doc: LoadedDoc,
@@ -271,16 +284,7 @@ export async function captureRegion(
   const ctx = canvas.getContext("2d")!;
   ctx.setTransform(ppu, 0, 0, ppu, -rect.x * ppu, -rect.y * ppu);
   drawStrokes(ctx, strokes, "white", rect, true, CHECK_INK);
-  const hasInk = strokes.some((s) =>
-    s.pts.some(
-      (x, i) =>
-        i % 3 === 0 &&
-        x >= rect.x &&
-        x <= rect.x + rect.w &&
-        s.pts[i + 1] >= rect.y &&
-        s.pts[i + 1] <= rect.y + rect.h,
-    ),
-  );
+  const hasInk = hasInkIn(rect, strokes);
 
   const inside: string[] = [];
   const around: string[] = [];
@@ -313,7 +317,7 @@ export async function captureRegion(
 }
 
 /** Barva psaní na obrázcích pro AI; v testech se nikde netiskne. */
-const CHECK_INK = "#d4008f";
+export const CHECK_INK = "#d4008f";
 const CHECK_FRAME = "#0050ff";
 
 /** Celá strana testu jako obrázek pro AI, volitelně i s vlastním psaním. */

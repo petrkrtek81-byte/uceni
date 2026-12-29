@@ -1,4 +1,4 @@
-// Stáhne oficiální PDF testů (zadání i klíče) podle cermat_urls.json do public/tests.
+// Stáhne oficiální PDF testů (zadání, klíče i záznamové archy) podle cermat_urls.json do public/tests.
 // Už stažené soubory přeskočí. Přidání testu = nový záznam v cermat_urls.json.
 import fs from "node:fs";
 import path from "node:path";

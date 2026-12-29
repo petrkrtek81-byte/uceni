@@ -8,3 +8,4 @@ supabase/.temp
 tsconfig.tsbuildinfo
 public/pdfjs
 public/tests
+__pycache__/

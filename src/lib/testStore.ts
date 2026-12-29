@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { idbClear, idbGet, idbKeys, idbSet } from "./idb";
+import { EMPTY_ARCH, type ArchData } from "./arch";
 import type { TestResult } from "./check";
 import type { InkStroke } from "./ink";
 import type { Rect } from "./pdf";
@@ -60,6 +61,9 @@ export const entryStore = {
 
 export const useDoneMap = doneStore.use;
 export const isDone = (map: DoneMap, id: string) => map[id]?.done === true;
+
+export const getDoneIds = () =>
+  new Set(Object.keys(doneStore.get()).filter((id) => isDone(doneStore.get(), id)));
 
 const newer = (a?: { updated_at: string }, b?: { updated_at: string }) =>
   Date.parse(a?.updated_at ?? "") > (Date.parse(b?.updated_at ?? "") || 0);
@@ -168,6 +172,7 @@ const results = rowStore<TestResult>("--vysledek", "uceni_results_v1", (v) =>
 );
 export const useResults = results.store.use;
 export const saveResult = results.put;
+export const getResult = (testId: string) => results.store.get()[testId]?.value ?? null;
 
 const helped = rowStore<{ rects: Rect[] }>("--rady", "uceni_helped_v1", (v) =>
   Array.isArray((v as { rects?: unknown } | undefined)?.rects),
@@ -175,6 +180,13 @@ const helped = rowStore<{ rects: Rect[] }>("--rady", "uceni_helped_v1", (v) =>
 export const useHelped = helped.store.use;
 export const getHelped = (testId: string) => helped.store.get()[testId]?.value.rects ?? [];
 export const setHelped = (testId: string, rects: Rect[]) => helped.put(testId, { rects });
+
+const arches = rowStore<ArchData>("--arch", "uceni_arch_v1", (v) =>
+  Boolean((v as ArchData | undefined)?.a && (v as ArchData).s),
+);
+export const useArches = arches.store.use;
+export const getArch = (testId: string) => arches.store.get()[testId]?.value ?? EMPTY_ARCH;
+export const saveArch = arches.put;
 
 /** Zapíše místo s radou. Překrývající se výběry stejné úlohy spojí do jednoho. */
 export function addHelped(testId: string, rect: Rect) {
@@ -248,6 +260,7 @@ async function syncDone(): Promise<void> {
     await pushPendingInk(user);
     await results.sync(user);
     await helped.sync(user);
+    await arches.sync(user);
     syncStore.set("synced");
   } catch {
     syncStore.set("error");
@@ -377,6 +390,7 @@ function switchNamespace(next: string) {
   saveDone(own);
   results.enter(next);
   helped.enter(next);
+  arches.enter(next);
   namespaceStore.set(next);
 }
 
@@ -420,7 +434,10 @@ export const setLastTest = (id: string) => void writeJson(LAST_KEY, id);
 export async function resetLocal(what: "done" | "results" | "ink" | "pdf" | "all") {
   if (what === "done" || what === "all") saveDone({});
   if (what === "results" || what === "all") results.reset();
-  if (what === "ink" || what === "all") helped.reset();
+  if (what === "ink" || what === "all") {
+    helped.reset();
+    arches.reset();
+  }
   if (what === "ink" || what === "all") await idbClear("ink");
   if (what === "pdf" || what === "all") await idbClear("pdf");
   if (what === "all") {

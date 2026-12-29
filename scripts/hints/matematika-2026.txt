@@ -1,0 +1,166 @@
+# matematika-2026-1_radny
+1.1|Zlomky jde sečíst, až když mají stejný jmenovatel. Najdi nejmenší číslo, které je násobkem 9 i 18.|Rozšiř první zlomek na osmnáctiny, sečti čitatele a zkus výsledek ještě zkrátit.
+1.2|Dělit zlomkem znamená násobit jeho převrácenou hodnotou.|Otoč druhý zlomek a před násobením zkrať do kříže 9 a 18.
+1.3|Aritmetický průměr dvou čísel je jejich součet vydělený dvěma.|Sečti výsledky z 1.1 a 1.2 na společný jmenovatel a teprve pak vyděl dvěma (dvěma se násobí jmenovatel).
+2.1|Nejdřív spočítej každou závorku zvlášť.|V obou závorkách vyjde záporné číslo. Jaké znaménko má součin dvou záporných čísel?
+2.2|Vezmi zvlášť čitatel a zvlášť jmenovatel velkého zlomku a teprve nakonec je vyděl.|Ve jmenovateli má dělení přednost před sčítáním. Hlavní zlomková čára je dělení, takže čitatel násobíš převráceným jmenovatelem.
+3.1|Můžeš rovnou dosadit, nebo si všimnout, že výraz odpovídá vzorci (A − B)².|Najdi A a B tak, aby A² = 9a² a B² = 1. Pak dosadíš do jediné závorky a tu umocníš.
+3.2|Nejdřív odstraň závorku a sečti, co jde.|Některé členy se vyruší a zůstane rozdíl dvou druhých mocnin: A² − B² = (A + B)(A − B).
+3.3|Roznásob první dvě závorky každý s každým. Zvlášť spočítej druhý součin a pozor na dvě znaménka minus.|Minus krát minus dá plus. Pak sečti zvlášť členy s x², zvlášť s x a zvlášť čísla.
+4.1|Nejdřív roznásob obě závorky. Před první závorkou je minus, takže se v ní změní znaménka.|Převeď všechna x na jednu stranu a čísla na druhou. Nakonec si výsledek ověř dosazením.
+4.2|V obou rovnicích je 3x. Když rovnice od sebe odečteš, x zmizí.|Pozor na znaménka u y: odečítáš zápornou hodnotu. Vypočtené y pak dosaď do jedné z rovnic.
+5|Větší sud je menší sud a ještě třetina menšího. Kolik třetin menšího sudu to je dohromady?|360 litrů odpovídá čtyřem třetinám menšího sudu. Zjisti nejdřív, kolik je jedna třetina.
+6.1|Celá trasa je x a Petr ujel dvě třetiny. Jaká část ještě zbývá?|Zbytek do celku zapiš jako zlomek krát x.
+6.2|Vracel se o čtvrtinu toho, co předtím ujel, ne o čtvrtinu celé trasy.|Vzdálenost od nádraží ke stánku je ⅔x. Vypočti z ní čtvrtinu a zkrať.
+6.3|24 km je od místa s telefonem k chatě. Slož tuhle vzdálenost z výsledků 6.1 a 6.2.|Až budeš znát x, sečti tři úseky: ke stánku, zpátky k telefonu a odtud až k chatě.
+7.1|Zjisti, kolik km uběhl Adam za 30 minut a kolik mu zbývalo do cíle.|Báře zbývalo do cíle stejně, ale její okruh je kratší. Odečti to od jejích 9 km.
+7.2|Bára běží stále stejně rychle a z 7.1 víš, kolik km uběhla za 30 minut.|Vypočti, za kolik minut uběhne 1 km, a vynásob to délkou jejího okruhu.
+8.1|Přímka q je kolmá k AB, takže s AB svírá 90°. Přímka o půlí úhel při vrcholu B.|Najdi trojúhelník, který tvoří přímky o, q a strana AB. Znáš v něm pravý úhel a z vyznačeného úhlu dopočítáš další. Součet je 180°.
+8.2|Střed kružnice opsané leží přímo na straně AB. Kdy se to stane? Vzpomeň si na Thaletovu větu.|Úhel při vrcholu C je pravý. Úhel při B dostaneš z toho, že ho přímka o půlí, a zbytek doplníš do 180°.
+9|Strana AB je kolmá k přímce b a B leží na b. Kde tedy leží B, když znáš A?|Z bodu A veď kolmici k b, její pata je B. Pak vezmi do kružítka délku AB zvětšenou o 2 cm a z bodu B protni přímku c. Kolik průsečíků vyjde?
+10|Přímka o je osou souměrnosti a leží na ní B a D. Vrchol C je proto obrazem bodu A.|Úhlopříčky se půlí v průsečíku přímky o a úsečky AC. BD je dvakrát delší než AC, takže od středu k B je to stejně daleko, jako měří celá AC.
+11.1|Rýže a cukr mají procenta v diagramu. Kolik procent zbývá na kávu s banány?|Porovnej to číslo se dvěma pětinami: kolik procent je jedna pětina?
+11.2|Kávy a banánů je stejně tun, takže mají v diagramu stejný podíl.|Zapiš poměr procent kávy a rýže a zkrať ho.
+11.3|Víš, kolik procent nákladu tvoří káva a že váží 36 tun.|Vypočti, kolik tun je 1 % nebo 5 %, a z toho pak rýži.
+12|Počet míst pro zásobování se nezměnil, je to pořád 15. Změnil se celek.|Loni: 15 je dvacetina celku. Letos: 15 jsou 4 % celku. Vypočti oba celky a odečti je.
+13|Trojúhelník je rovnoramenný. Z obvodu a základny zjistíš délku jednoho ramene.|Výška na základnu ji půlí a vznikne pravoúhlý trojúhelník. Výšku vypočti Pythagorovou větou a u obsahu nezapomeň dělit dvěma.
+14|Podstavy mají oba hranoly stejné, takže se povrchy liší jen v plášti.|Plášť jsou čtyři obdélníky se šířkou 3 cm. O kolik se musí lišit výška, aby se jejich obsah lišil celkem o 72 cm²?
+15.1|Nepotřebuješ centimetry. Spočítej, z kolika základních kvádrů se skládá těleso A a z kolika B.|Základ (100 %) je těleso A. Rozdíl počtu kvádrů vyděl počtem kvádrů v A.
+15.2|Porovnáváš B s tělesem C, takže 100 % je teď těleso C.|Rozdíl počtu kvádrů vyděl počtem kvádrů v C. Otvor se do objemu nepočítá.
+15.3|Zjisti rozměry otvoru uvnitř tělesa C podle obrázku a jeho objem.|Porovnej objem otvoru s objemem tělesa C bez výplně. To je 100 %.
+16.1|Spočítej zvlášť, kolik míčků dal za 14 sekund Jas, kolik Dok a kolik odebral Pat.|Dok přidává jen v sudých sekundách a Pat odebírá v sekundách dělitelných pěti. Kolik takových je do 14?
+16.2|Zapiš si tabulku stavu po jednotlivých sekundách prvních 10 sekund.|Každých 10 sekund přibude stejný počet míčků a průběh se opakuje. Hledej, kdy se stav poprvé dostane nad 30. Může to být i uprostřed desítky.
+16.3|Vypiš si změny v prvních 10 sekundách: liché, sudé a násobky pěti se chovají různě.|Zjisti, kolikrát se za 10 sekund počet změní o 3. Pak urči, ve které desítce a sekundě nastane třicátá taková změna, a dopočítej stav.
+# matematika-2026-2_radny
+1|Nejdřív převeď obě plochy na stejnou jednotku.|1 m² je 100 × 100 cm². Pak převeď 0,1 m² a odečti.
+2.1|Násobení má přednost před sčítáním.|Vynásob zlomky, pohlídej si minus a pak teprve sečti na společný jmenovatel.
+2.2|Dělení má přednost, takže spočítej nejdřív obě dělení a odečti až nakonec.|Dělit zlomkem znamená násobit převráceným. Když dělíš zlomek pěti, násobíš pěti jeho jmenovatel.
+2.3|Spočítej zvlášť čitatel a zvlášť jmenovatel velkého zlomku.|Nakonec čitatel vynásob převrácenou hodnotou jmenovatele a zkrať.
+3.1|Násobení má přednost: nejdřív spočítej oba součiny.|U druhého součinu násobíš minus krát minus. Pak sečti všechny členy s x.
+3.2|Roznásob závorku a sečti členy, které mají stejná písmena i mocniny.|Podívej se, co mají zbylé členy společné, číslo i písmeno, a to dej před závorku.
+3.3|Druhý součin je skrytý vzorec: (1 − 2y)(1 + 2y).|První dvě závorky roznásob každý s každým. Pak sečti zvlášť y³, y², y a čísla.
+4.1|Zbav se zlomků: vynásob celou rovnici dvěma, tedy i pětku.|Pak odstraň závorky, převeď x na jednu stranu a čísla na druhou.
+4.2|Najdi společný násobek jmenovatelů 5 a 20 a vynásob jím každý člen rovnice, i sedmičku.|Před druhým zlomkem je minus, které platí pro celý čitatel. Dej ho do závorky.
+5.1|Zjisti, kolikrát se 250 g rajčat vejde do 850 g.|Stejným číslem vynásob 25 g cukru. Nemusí to být celé číslo.
+5.2|Základ (100 %) je správné množství podle receptu, ne to, co František nasypal.|Vypočti, o kolik gramů dal víc, a vyděl to správným množstvím.
+6.1|Punč stojí celou cenu čaje a k tomu ještě 75 %.|Vypočti 75 % ze 40 a přičti to ke 40.
+6.2|Jeden čaj stojí 40 korun. Kolik stojí x čajů?|Zapiš součin ceny a počtu.
+6.3|Když je čajů x, punčů je zbytek do 510. Zapiš to výrazem.|Tržba za čaj plus tržba za punč je 29 700. Sestav z toho rovnici.
+7.1|Obsahy částí kruhu jsou ve stejném poměru jako jejich úhly u středu.|Jedna bílá a jedna šedá část tvoří dohromady třetinu kruhu, tedy 120°. Z obrázku zjisti velikost jedné z nich.
+7.2|Obvod výseče tvoří oblouk a dva poloměry.|Oblouk je taková část obvodu 2πr, jakou část z 360° má úhel výseče. Zaokrouhli až na konci.
+8.1|Trojúhelník jde sestrojit, jen když je každá strana kratší než součet zbylých dvou.|Strana c musí být delší než rozdíl a a b. Obvod je celé číslo, takže i c je celé.
+8.2|Strana c musí být kratší než součet a + b.|Najdi největší celé číslo, které je ještě menší než tento součet.
+9|OP je osa strany AB, takže B je obraz bodu A v osové souměrnosti podle OP.|Šestiúhelník se skládá ze šesti rovnostranných trojúhelníků: vzdálenost AS je stejná jako AB. Najdi S na polopřímce OP, opiš kružnici a nanášej na ni délku AB.
+10|Oba trojúhelníky mají pravý úhel u C. Kde leží všechny body, ze kterých je úsečka vidět pod pravým úhlem?|Narýsuj Thaletovu kružnici nad AB a druhou nad BD. C je jejich společný bod, který není B.
+11.1|Auta, která zůstala do úterý, jsou ta z předchozích dnů plus nová minus ta, co odjela.|Vezmi údaje, které v pondělí a úterý znáš, a dopočítej chybějící sloupec.
+11.2|Porovnej, kolik aut zůstalo po úterý a kolik jich zůstalo po středě.|Zůstatek + nová − odjetá = zůstatek pro další den. Nová auta jsou jediná neznámá.
+11.3|Z popisu pátku víš, že ráno na parkovišti stálo 9 aut. To je zůstatek po čtvrtku.|Ke čtvrtečnímu zůstatku přičti nová auta a odečti 9.
+12|Dvě strany trojúhelníku mají vždy jeden kroužek společný. Při porovnání součinů se zkrátí.|Napiš rovnost součinů pro dvě strany, zkrať společné číslo a hledej celá čísla, která vyhoví i třetí straně.
+13|Začni povrchem celé krychle 10 × 10 × 10.|U jedné vyříznuté krychličky spočítej, kolik čtverečků 2 × 2 zmizelo a kolik nových vzniklo. Rozdíl vynásob čtyřmi.
+14|28 hrnků je sedm osmin. Kolik hrnků je jedna osmina?|Po dalším hrnku zbývá do plna o jeden hrnek méně než celá osmina. Tomu odpovídá 1 050 ml.
+15.1|Základ (100 %) je bedna s hruškami, protože se porovnává s ní.|20 kg je tedy 125 %. Vypočti 100 %.
+15.2|Kolik procent jahod se zamrazilo, když víš, že zbytek šel na džem a sirup?|Tomu odpovídají 3 kg. Zjisti 5 % a pak 65 %.
+15.3|Menší zavazadlo má 40 % hmotnosti většího.|Dohromady je to 140 % většího a váží to 42 kg. Vypočti obě hmotnosti a odečti je.
+16.1|Nakresli si prvních pár obrazců a napiš, kolik mají bílých a šedých dílů.|Vložením čtverce se prostřední čtverec změní na 4 trojúhelníky stejné barvy a uprostřed zůstane 1 čtverec. Barvy se střídají, sleduj zvlášť sudé obrazce.
+16.2|Bílé díly přibývají po čtyřech, ale ne v každém obrazci.|Rozmysli si, jestli je uprostřed bílý čtverec, nebo šedý. Podle toho je bílých o 1 víc než násobek čtyř, nebo přesně násobek čtyř.
+16.3|Vložený čtverec má vždy poloviční obsah než ten předchozí.|Vezmi celek jako 1 a zapiš obsahy vložených čtverců ½, ¼, … Šedá plocha je rozdíl dvou po sobě jdoucích čtverců.
+# matematika-2026-1_nahradni
+1|Spočítej, jak dlouho jel do oběda, od 7:44 do 12:02.|Od 7 hodin odečti dobu jízdy před obědem. Zbytek přičti k času, kdy se po 38 minutách vrátil do auta.
+2.1|Dělení má přednost před odčítáním.|Druhý zlomek otoč a násob, před násobením zkrať. Pak odečti 2.
+2.2|Převeď desetinné číslo na zlomek.|5,5 je 55 desetin, tedy 11 polovin. Pak zkracuj do kříže a nezapomeň na minus.
+2.3|Zvlášť vypočti čitatel (rozdíl zlomků) a zvlášť jmenovatel (součin).|Nakonec čitatel násob převrácenou hodnotou jmenovatele.
+3.1|Hledej rozdíl druhých mocnin: A² − B² = (A + B)(A − B).|Které číslo na druhou dá 25a² a které druhý člen?
+3.2|Nejdřív umocni závorku podle vzorce (A − B)² = A² − 2AB + B².|Teprve potom vynásob čtyřmi každý člen.
+3.3|První součin je vzorec (A − B)(A + B) = A² − B².|Zbylé závorky roznásob, u té s minusem změň znaménka, a nakonec sečti stejné členy.
+4.1|Vynásob celou rovnici společným násobkem čísel 7, 14 a 2.|Každý čitatel dej do závorky, násob i samotnou dvojku. Pak odstraň závorky.
+4.2|V obou rovnicích je 2x. Odečti je od sebe a x zmizí.|Pozor na znaménka u y. Vypočtené y dosaď do jednodušší rovnice.
+5.1|Poplatek 600 korun platí Tereza jen jednou, vstupné pokaždé.|Sečti pevnou částku a cenu za x vstupů.
+5.2|Mirek chodí stejně často jako Tereza, takže jeho výraz je také s x.|Polož oba výrazy rovné a vyřeš rovnici.
+6.1|Zapiš obvod prvního i druhého šestiúhelníku jako součet stran bílých a šedých trojúhelníků.|Označ stranu bílého trojúhelníku a kratší strany šedého písmeny. Strany, kterými jsou trojúhelníky slepené, do obvodu nepatří. Porovnej oba obvody.
+6.2|Nejdelší stranu šedého trojúhelníku znáš, chybí součet dvou kratších.|Z obvodu šestiúhelníku odečti strany bílých trojúhelníků, které jsi zjistil(a) v 6.1.
+7.1|Povrch krychle tvoří 6 stejných čtverců.|Vypočti obsah jedné stěny a najdi číslo, které na druhou dává tento obsah.
+7.2|Bílý hranol má s krychlí společnou celou stěnu. Jeho nejdelší hrana je hrana krychle a ještě její polovina.|Sečti délky obou těles vedle sebe a vynásob obsahem společné stěny.
+8.1|Pravidelný pětiúhelník má všechny vnitřní úhly stejné. Kolik je jejich součet?|Osa souměrnosti je kolmá na protější stranu a půlí úhel při vrcholu. Najdi trojúhelník, ve kterém φ leží, a doplň do 180°.
+8.2|U středu S se kolem dokola vejde 360° a osy ho dělí na stejné díly.|Vyznač si pravé úhly, které svírají osy se stranami, a dopočítej ω ze součtu úhlů v útvaru, kde leží.
+9|S je střed strany AC. Jak najdeš C, když znáš A a S?|Ramena jsou stejně dlouhá, takže i jejich poloviny: |CP| = |CS|. Kružnicí ze středu C protni přímku p a z P najdi B. Průsečíky mohou být dva.
+10|Bod V je stejně daleko od všech vrcholů, je to tedy střed obdélníku, kde se půlí úhlopříčky.|Strana KN je kolmá ke k a prochází bodem U, tím najdeš K. Zobraz K středově podle V a dostaneš M. Potom doplň kolmice.
+11.1|Každé z 35 dětí sloužilo právě jednou.|Sečti v grafu všechny služby dětí od pondělí do čtvrtka a odečti od 35.
+11.2|U každého jídla porovnej počet dětí s tím, kolik osob mělo sloužit (4, 5, 5).|Zjisti, u kterého jídla dětí chybělo nejvíc. Ten počet doplnili instruktoři.
+11.3|Instruktor smí sloužit nejvýš jednou za den, takže rozhoduje den, kdy jich bylo potřeba nejvíc.|Pro každý den sečti chybějící osoby u všech jídel a najdi největší součet.
+12|Čím rychlejší připojení, tím kratší čas. Je to nepřímá úměrnost.|Velikost videa je pro oba stejná: rychlost krát čas. Kolikrát je Karel rychlejší?
+13|Zjisti, za kolik kg brambor se vymění 40 slepic.|To množství vyděl kilogramy za jednu husu.
+14|Označ počet dvoučlenných a čtyřčlenných štafet a sestav dvě rovnice: pro štafety a pro lidi.|Ptají se na část lidí, ne štafet. Počet běžců ve čtyřčlenných štafetách děl 60.
+15.1|Nejdřív zjisti cenu jedné sady.|Škola zaplatila cenu sady bez 90 korun. Kolik procent z ceny to je?
+15.2|Porovnává se s pastelkami, ty jsou 100 %.|Temper jsou 3 díly, pastelky 2 díly. O kolik dílů víc a jaká je to část ze dvou?
+15.3|Znáš součet ceny slabikáře a balíčku (cena sady) i jejich rozdíl.|Odečti 50 od ceny sady a rozděl na dvě půlky. Základ (100 %) je balíček.
+16.1|Kratší strana obdélníku se nemění, je to strana 1. obrazce. Ve 2. obrazci se dělí na dvě, ve 3. na tři.|Delší strana 4. obrazce je a + a/2 + a/3 + a/4. Dej to na společný jmenovatel a polož rovno 125.
+16.2|Pátý obrazec má navíc jen přidané čtverečky.|Kolik jich je a jakou mají stranu, když se jich pět vejde na kratší stranu?
+16.3|Kratší strana zůstává stejná, delší je součet a + a/2 + … + a/6.|Přidej ke 125 cm strany čtverců z 5. a 6. obrazce a vypočti obvod.
+# matematika-2026-2_nahradni
+1|Každý hod je o desetinu delší než ten předchozí, ne než první.|Vypočti druhý hod, z něj třetí a až nakonec odečti 7 m a převeď na cm.
+2.1|Násobení má přednost před odčítáním. Spočítej oba součiny zvlášť.|Kladné krát záporné je záporné. Pohlídej si počet desetinných míst.
+2.2|Nejdřív závorka, a v ní násobení před odčítáním.|Před násobením zkrať. Dělení šesti znamená násobit jmenovatel šesti.
+2.3|Spočítej zvlášť obě závorky, ve druhé má přednost násobení.|Zlomky v první závorce převeď na společný jmenovatel a pak násob převrácenou hodnotou druhé závorky.
+3.1|Každý člen vyděl výrazem −x a výsledky napiš do závorky.|Dělíš záporným výrazem, takže se u každého člena změní znaménko. Zkontroluj zpětným roznásobením.
+3.2|Nejdřív umocni závorku podle vzorce (A + B)² = A² + 2AB + B², až pak násob tím, co je před ní.|Nezapomeň na prostřední člen 2AB a násob všechny tři členy.
+3.3|První součin je vzorec (A + B)(A − B).|Mocninu (n + 1)² nejdřív rozepiš a teprve pak násob číslem před závorkou i s minusem.
+4.1|Zbav se desetinných čísel: vynásob rovnici čtyřmi.|Pak roznásob závorky a převeď x na jednu stranu.
+4.2|Nejdřív roznásob závorky a zkrať zlomky.|Potom celou rovnici vynásob společným jmenovatelem, každý člen.
+5.1|Roura staví dvakrát delší úsek než Trubka. Kdo má tedy polovinu?|Zapiš polovinu z r.
+5.2|Sečti úseky Roury a Trubky a výsledek vyděl čtyřmi.|r + r/2 sečti jako zlomky, dělení čtyřmi násobí jmenovatel.
+5.3|Odečti výraz pro Potrubí od výrazu pro Trubku. Rozdíl je 12 km.|Převeď oba zlomky na osminy a vyřeš rovnici pro r.
+6.1|Obvod obdélníku jsou dvě délky a dvě šířky.|Od 68 odečti dvě strany délky 10 a zbytek rozděl na dvě.
+6.2|Oba menší obdélníky mají stejnou výšku 10 cm, liší se jen šířkou.|Rozdíl obvodů 12 cm vznikl ze dvou šířek, takže šířky se liší o polovinu. Jejich součet je strana AB.
+7.1|Bod M je střed hrany. Lichoběžník má jednu základnu jako celou hranu a druhou jako polovinu.|Rozděl stěnu na čtyři stejné trojúhelníky nebo obdélníčky a spočítej, kolik z nich je šedých.
+7.2|Všechny tři šedé lichoběžníky jsou stejně velké. Krychle má šest stěn.|Vyjádři šedou plochu ve čtvrtinách stěny, bílou jako zbytek do 24 čtvrtin a poměr zkrať.
+8.1|8 km uběhne za 40 minut. Za kolik minut uběhne 1 km?|Vynásob třemi.
+8.2|Za čas z 8.1 uběhne pomalejší 2,5 km.|Vypočti jeho čas na 1 km a vynásob osmi.
+9.1|BD je přepona. Vrchol C je stejně daleko od B i D a je u něj pravý úhel.|Narýsuj osu úsečky BD a kružnici se středem v jejím středu, která prochází B. Z obou průsečíků vyber ten dál od přímky p.
+9.2|Lichoběžník má jednu dvojici rovnoběžných stran. Která to může být?|Buď je AB ∥ CD, nebo AD ∥ BC. Pro každou možnost veď rovnoběžku a najdi její průsečík s přímkou p.
+10|Kružnice k má střed S a prochází bodem D. Úhlopříčky obdélníku jsou její průměry.|Přímka AC prochází S i U. Její průsečíky s k jsou A a C, bod B leží naproti D přes střed S.
+11.1|Výška v 16 letech je přesně uprostřed mezi 15. a 17. rokem.|Z grafu vezmi známé výšky a dopočítej, o kolik vyrostla za každý z těch dvou let.
+11.2|Od 12 do 15 let rostla každý rok stejně.|Rozdíl výšek v 15 a 12 letech vyděl třemi a připočítávej po jednom roce.
+11.3|Nejdřív doplň všech šest výšek.|Sečti je a vyděl šesti. Rychleji: počítej, o kolik je každá nad nebo pod 167.
+12|Zjisti, kolik Květa zaplatila za čtvrtý díl.|První díl je 0,7 a třetí 1,3 ceny druhého. Kolikrát cena druhého je to dohromady?
+13|Počet dětí zapiš dvakrát: pomocí počtu trojic a pomocí počtu pětic.|Když je pětic p, trojic je p + 9. Tři krát trojice plus jedno dítě se rovná pět krát p.
+14|Boční stěny jsou čtverce, takže výška hranolu je stejná jako hrana podstavy.|Hranol má 12 stejně dlouhých hran. Vypočti jednu a vynásob jí obsah podstavy.
+15.1|75 % byli chlapci. Kolik procent tvořily dívky?|Tu část vypočti z 28.
+15.2|Základ (100 %) jsou chlapci, dívek je 150 %.|Poměr chlapců a dívek je 2 : 3, dohromady 30.
+15.3|Dívky tvořily 44 % účastníků, chlapci tedy zbytek. Kolik procent je těch 14 chlapců?|Vypočti 1 %, pak počet zúčastněných dívek a odečti ho od 16.
+16.1|Nejvíc získá ten, kdo si koupí všech 10 otázek a odpoví správně.|Začíná s 10 žetony, 10 utratí a pak připočti 5 × 2 a 5 × 3.
+16.2|Koupil si 9 otázek. Lehčí mu přinesly 2 žetony za kus, těžší 3 žetony.|Zkoušej počty správných odpovědí (nejvýš 5 od každého druhu), aby 2 × lehčí bylo o 3 víc než 3 × těžší. Pak spočítej stav.
+16.3|Na konci má stejně jako na začátku, takže kolik utratil, tolik získal.|Utratit může nejvýš 10. Zkoušej kombinace, kde 2 × lehčí + 3 × těžší je nejvýš 10, a u každé spočítej chybné odpovědi. Hledej všechny s nejvyšším počtem.
+# matematika-2026-nanecisto
+1|Prvočíslo má právě dva dělitele. Číslo 1 to tedy není.|Vypiš tři nejmenší prvočísla, sečti je a až součet umocni.
+2.1|Nejdřív mocniny, pak násobení a nakonec sčítání a odčítání.|Pozor na rozdíl: −5² znamená minus z 5², ale (−12)² je kladné.
+2.2|Nejdřív spočítej, co je pod odmocninou: 1 minus druhá mocnina 0,8.|0,8² je 0,64. Odmocni a až pak děl šesti.
+3.1|Násobení má přednost před sčítáním.|Před násobením zkus zkrátit 24 se 7 nebo 3, pak převeď na společný jmenovatel.
+3.2|Začni v závorce násobením a zkracuj do kříže: 125 s 25 a 7 s 21.|Potom odečti 9 jako zlomek se stejným jmenovatelem a vyděl čtyřmi.
+4.1|Roznásob závorku a podívej se, které písmeno je ve všech členech.|Když vytkneš celé y, z posledního členu po vytknutí zbude 1, ne nula.
+4.2|Roznásob závorku, členy s n se vyruší.|Zbyde rozdíl dvou druhých mocnin. Čeho je 9n² druhou mocninou?
+4.3|Uvnitř první závorky nejdřív vynásob 2x · x.|Roznásob obě části a hlídej znaménka. Pak sečti x², x a čísla.
+5.1|Roznásob závorku a pak celou rovnici vynásob čtyřmi.|Převeď x na jednu stranu, čísla na druhou, a ověř dosazením.
+5.2|Z první rovnice si vyjádři y pomocí x.|Dosaď za y do druhé rovnice a dej ho do závorky, protože je před ním −2.
+6.1|Dvě housky stojí 2h. Tři rohlíky jsou o 6 korun levnější.|Zapiš to jako rozdíl.
+6.2|Vezmi výsledek z 6.1, je to cena tří rohlíků.|Vyděl celý výraz třemi (každý člen).
+6.3|6 rohlíků je dvakrát tolik co 3 rohlíky z 6.1.|Sečti cenu 6 rohlíků a 6 housek vyjádřenou pomocí h a polož rovnou 78.
+7.1|Víc automatů, kratší čas: nepřímá úměrnost.|Vypočti, kolik hodin práce jednoho automatu je celá zakázka (12 × 60), a vyděl dvaceti.
+7.2|Celá zakázka je 12 × 60 hodin práce jednoho automatu.|Kolik takových hodin odpracuje 5 automatů za 24 hodin? Zapiš část z celku a zkrať.
+7.3|Rozděl práci na čtvrtinu a tři čtvrtiny z 12 × 60.|Čtvrtinu vyděl 15 automaty, zbytek 18 automaty a časy sečti.
+8.1|Hledej osu, podle které je útvar B skoro souměrný.|Zkoušej osy svislé, vodorovné i šikmé. U každé najdi trojúhelník, který nemá svůj protějšek.
+8.2|Středově souměrný útvar vypadá stejně, když ho otočíš o 180°.|Zkus najít střed a zjisti, který trojúhelník nemá naproti svůj obraz. Prohlédni si i další možné středy.
+9|D a F jsou sousedi vrcholu E, takže přímka p je jejich krátká úhlopříčka. Střed S leží na druhé straně p než E.|DEFS je kosočtverec, S je proto obraz bodu E v osové souměrnosti podle p. Pak opiš kružnici se středem S přes E.
+10.1|Úhlopříčky se půlí. Jak daleko je S od A, když AC měří 6 cm?|S leží i na druhé úhlopříčce, tedy na přímce BM. Protni ji kružnicí ze středu A.
+10.2|Střed S půlí obě úhlopříčky.|Prodluž AS za S o stejnou délku a máš C, stejně BS a máš D. Udělej to pro každý střed z 10.1.
+11.1|Všechny dílky na ose jsou stejné. Spočítej dílky za sobotu a neděli u každého cyklisty.|Zapiš poměr tří součtů a zkrať ho.
+11.2|Základ (100 %) je Adamova nedělní trasa.|Stačí porovnat dílky: o kolik jich má Cyril víc, děleno Adamovými dílky.
+11.3|Zjisti, kolik km je jeden dílek: Ben má za víkend o 45 km víc než Adam.|45 vyděl rozdílem jejich dílků a vynásob Benovými sobotními dílky.
+12|Objem tělesa je objem kvádru minus polovina válce.|Válec má poloměr 1 cm, jeho délku vyčti z obrázku. Nezapomeň, že se vyřízla jen polovina.
+13|Chybí druhá odvěsna. Přepona je nejdelší strana.|Pythagorova věta: od 20² odečti 16² a odmocni. Obsah je součin odvěsen děleno dvěma.
+14|S je střed úhlopříček a X střed strany BC. SX je střední příčka, takže je rovnoběžná s CD i AB.|Úhel 20° tak najdeš i mezi úhlopříčkou AC a stranou. Úhlopříčky kosočtverce jsou na sebe kolmé, dopočítej trojúhelník.
+15.1|Vypočti cenu jednoho sýra v obou baleních.|Základ (100 %) je sýr z menšího balení.
+15.2|Cenu za loď a den vezmi jako 1 díl. Kolik dílů klub vybral?|Utratil 2 × 4 dílů. Kolik je to procent z 10 × 5?
+15.3|Našetřil 92 % z 10 000 korun.|Stejná částka je 80 % letošní ceny. Vypočti 100 % a porovnej s loňskou cenou.
+16.1|Poměr odvěsen je pořád 5 : 12, takže se liší o 7 dílů.|Zjisti, kolik je jeden díl, a pak delší odvěsnu. Ta začíná na 12 cm a v každém kroku roste o 2 cm.
+16.2|Delší odvěsna má po 60 krocích 12 cm a ještě 60 × 2 cm.|Kratší odvěsna je 5/12 delší.
+16.3|Kratší odvěsna má mít méně než 300 cm. Jakou délku má v tu chvíli delší?|Delší musí být menší než 300 děleno 5 krát 12. Pak zjisti, kolikrát se přičetly 2 cm.

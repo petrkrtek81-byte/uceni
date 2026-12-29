@@ -45,6 +45,7 @@ const INK_PROMPT = `PURPUROVOU barvou je ve výřezu to, co člověk sám napsal
 - Když je chyb víc, popiš tu první, od které se pokazil zbytek.
 - Když je všechno dobře, začni řádkem „**Zatím dobře:** …“ a řekni, co je správně. Když řešení není dokončené, poraď další krok. Když je úloha celá správně, jednou větou řekni pravidlo, které za tím je, a skonči. Řádek „Zkus teď“ v tom případě vynech.
 - Když psaní nejde přečíst, řekni to jednou větou a poraď k úloze i tak.
+- U rýsování stačí náčrt od ruky, na milimetry a rovné čáry nehleď. Řeš jen, jestli je postup a poloha přibližně správně.
 - Opravenou hodnotu ani správnou odpověď nepiš. Pak pokračuj radou, jak to udělat líp.`;
 const KEY_PROMPT = `Přiložené PDF (nebo jeho strany) je oficiální klíč správných řešení. Je jen pro tebe, abys radil správně: podle něj zvol pravidlo, vzorec i postup. O klíči se nezmiňuj a nic z něj neprozraď, ani kdyby odpověď byla napsaná správně jen zčásti.
 Úplně první řádek odpovědi je skrytá poznámka v hranatých závorkách, kterou člověk neuvidí. Pro každou úlohu ve výřezu v ní opiš, co je v klíči, co je napsané, a porovnej to. Přesně v tomhle tvaru:
@@ -116,6 +117,10 @@ export function buildExplainTurn(input: {
   regionText: string;
   pageText: string;
   hasInk: boolean;
+  /** Co je k úloze zapsané v záznamovém archu. */
+  archAnswer?: string;
+  /** Obrázek políčka z archu (JPEG v base64), když je v něm psaní tužkou. */
+  archImage?: string | null;
   /** Klíč správných řešení (PDF v base64), aby rada nebyla mylná. */
   answerKey: string | null;
   style: ExplainStyle;
@@ -125,8 +130,12 @@ export function buildExplainTurn(input: {
     "Na obrázku je část testu, kterou si člověk označil. " +
       (input.isKey ? "Vysvětli právě ji." : "Poraď právě s ní, ale neřeš ji."),
     input.answerKey && KEY_PROMPT,
-    !input.isKey && (input.hasInk ? INK_PROMPT : NO_INK_PROMPT),
+    !input.isKey && (input.hasInk || input.archAnswer || input.archImage ? INK_PROMPT : NO_INK_PROMPT),
+    input.archAnswer &&
+      `V záznamovém archu má člověk k téhle úloze odpověď: „${input.archAnswer}“. Platí stejně jako psaní purpurovou barvou; porovnej ji s klíčem a chybu hledej hlavně v ní. Když je u úlohy i výpočet, najdi v něm krok, kde se to pokazilo.`,
     (input.isKey ? STYLE_PROMPT : HINT_STYLE)[input.style],
+    input.archImage &&
+      "Druhý obrázek je políčko téhle úlohy v záznamovém archu. I tam je psaní purpurovou barvou; když je v něm postup nebo náčrt, najdi chybu hlavně v něm.",
     input.regionText &&
       `Text z označeného výřezu (vzorce mohou být rozbité, věř obrázku):\n${input.regionText}`,
     input.pageText && `Text okolní stránky jen pro souvislosti:\n${input.pageText}`,
@@ -137,6 +146,9 @@ export function buildExplainTurn(input: {
     role: "user",
     parts: [
       { inline_data: { mime_type: input.mimeType, data: input.imageBase64 } },
+      ...(input.archImage
+        ? [{ inline_data: { mime_type: "image/jpeg", data: input.archImage } }]
+        : []),
       ...(input.answerKey
         ? [{ inline_data: { mime_type: "application/pdf", data: input.answerKey } }]
         : []),

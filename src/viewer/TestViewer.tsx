@@ -20,32 +20,63 @@ import { DoneCheck } from "../components/Icons";
 import { TestStrip } from "../components/TestStrip";
 import { findTest, fullTitle, type CermatTest } from "../lib/catalog";
 import { INK_COLORS, PEN_SIZES, type InkColor, type InkStroke } from "../lib/ink";
-import { capturePage, captureRegion, docBase64, hasAnswers, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
-import { TEST_MAX, checkTest, markState, sumPoints, type TestResult } from "../lib/check";
+import { CHECK_INK, captureRegion, docBase64, hasAnswers, hasInkIn, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
+import {
+  TEST_MAX,
+  checkTest,
+  markState,
+  sumPoints,
+  type CheckedItem,
+  type TestResult,
+} from "../lib/check";
 import { AiError } from "../lib/aiCore";
 import { hasAi, settingsStore, useSettings } from "../lib/settings";
+import { noteTime } from "../lib/eta";
+import { findHints, hintsFor, loadHints, numberTop, taskRect, taskTop } from "../lib/hints";
+import {
+  EMPTY_ARCH,
+  archResult,
+  findSimilar,
+  grade,
+  isChoice,
+  isStarted,
+  loadKey,
+  needsCopy,
+  tagText,
+  topOf,
+  type AnswerKey,
+  type ArchData,
+} from "../lib/arch";
 import { readJson, writeJson } from "../lib/store";
 import {
   addHelped,
+  getArch,
+  getDoneIds,
   getHelped,
+  getResult,
   isDone,
   loadInk,
   namespaceStore,
   pullInk,
   pushInk,
+  saveArch,
   saveInkLocal,
   saveResult,
   setDone,
   setHelped,
   setLastTest,
+  useArches,
   useDoneMap,
   useHelped,
   useResults,
   userStore,
 } from "../lib/testStore";
+import { archInkId, cropInk, fieldsOf, strokesOf } from "../lib/paperArch";
 import { ViewerEngine, type EngineConfig, type EngineState, type Tool } from "./engine";
+import { ArchSheet } from "./ArchSheet";
+import { PaperArch } from "./PaperArch";
 import { ExplainSheet } from "./ExplainSheet";
-import { ResultsSheet, type CheckState } from "./ResultsSheet";
+import { PracticeSheet, ResultsSheet, type CheckState, type TaskActions } from "./ResultsSheet";
 
 const PEN_KEY = "uceni_pen_v1";
 const INITIAL: EngineState = {
@@ -136,11 +167,23 @@ const DoneButton: React.FC<{
   );
 };
 
-export const TestViewer: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSettings }) => {
+export const TestViewer: React.FC<{
+  onOpenSettings: () => void;
+  /** AI nemá klíč: otevře Nastavení rovnou u návodu. */
+  onNeedKey: () => void;
+}> = ({ onOpenSettings, onNeedKey }) => {
   const { testId } = useParams();
   const [params, setParams] = useSearchParams();
   const test = findTest(testId);
   const isKey = params.get("list") === "klic" && Boolean(test?.klic);
+  const back = findTest(params.get("zpet") ?? undefined);
+  const task = params.get("uloha");
+  const practice = useMemo(() => (task && back ? { top: task, back } : null), [task, back]);
+
+  const toggleKey = useCallback(
+    (k: boolean) => setParams(k ? { list: "klic" } : {}, { replace: true }),
+    [setParams],
+  );
 
   if (!test) {
     return (
@@ -156,8 +199,11 @@ export const TestViewer: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSet
     <Viewer
       test={test}
       isKey={isKey}
-      onToggleKey={(k) => setParams(k ? { list: "klic" } : {}, { replace: true })}
+      practice={practice}
+      showResults={params.get("vysledek") === "1"}
+      onToggleKey={toggleKey}
       onOpenSettings={onOpenSettings}
+      onNeedKey={onNeedKey}
     />
   );
 };
@@ -165,9 +211,14 @@ export const TestViewer: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSet
 const Viewer: React.FC<{
   test: CermatTest;
   isKey: boolean;
+  /** Procvičuje se jen jedna úloha tohohle testu a pak se jde zpátky do `back`. */
+  practice: { top: string; back: CermatTest } | null;
+  /** Návrat z náhradní úlohy rovnou na výsledky. */
+  showResults: boolean;
   onToggleKey: (key: boolean) => void;
   onOpenSettings: () => void;
-}> = ({ test, isKey, onToggleKey, onOpenSettings }) => {
+  onNeedKey: () => void;
+}> = ({ test, isKey, practice, showResults, onToggleKey, onOpenSettings, onNeedKey }) => {
   const navigate = useNavigate();
   const settings = useSettings();
   const namespace = namespaceStore.use();
@@ -191,6 +242,10 @@ const Viewer: React.FC<{
   const [saveFailed, setSaveFailed] = useState(false);
   const [state, setState] = useState<EngineState>(INITIAL);
   const [explain, setExplain] = useState<Rect | null>(null);
+  /** Odpověď z archu, u které má AI ukázat chybu. */
+  const [archAnswer, setArchAnswer] = useState<string | undefined>();
+  /** Číslo té úlohy, aby šlo AI ukázat i psaní z archu. */
+  const archItem = useRef<string | null>(null);
   const [showPalette, setShowPalette] = useState(false);
 
   const [tool, setTool] = useState<Tool>("hand");
@@ -223,7 +278,9 @@ const Viewer: React.FC<{
     [],
   );
 
-  useEffect(() => setLastTest(test.id), [test.id]);
+  useEffect(() => {
+    if (!practice) setLastTest(test.id);
+  }, [test.id, practice]);
   useEffect(() => {
     writeJson(PEN_KEY, pen);
   }, [pen]);
@@ -238,6 +295,7 @@ const Viewer: React.FC<{
     setStatus("loading");
     setState(INITIAL);
     setExplain(null);
+    setArchAnswer(undefined);
     touched.current = false;
     cleared.current = 0;
 
@@ -346,6 +404,8 @@ const Viewer: React.FC<{
 
   const closeExplain = () => {
     setExplain(null);
+    setArchAnswer(undefined);
+    archItem.current = null;
     engine.current?.clearSelection();
   };
 
@@ -358,8 +418,26 @@ const Viewer: React.FC<{
         ? docBase64(test.klic, AbortSignal.timeout(15_000)).catch(() => null)
         : null,
     ]);
-    return { ...snippet, answerKey };
+    return { ...snippet, answerKey, archImage: await archPicture(test, archItem.current, CHECK_INK).then(
+        (c) => c?.toDataURL("image/jpeg", 0.9).split(",")[1] ?? null,
+      ) };
   }, [explain, isKey, test]);
+
+  // Hotové rady se stáhnou s testem, po označení se pak ukážou hned.
+  const [hints, setHints] = useState<Awaited<ReturnType<typeof loadHints>>>([]);
+  useEffect(() => {
+    const ctl = new AbortController();
+    setHints([]);
+    loadHints(test.id, ctl.signal).then(setHints, () => {});
+    return () => ctl.abort();
+  }, [test.id]);
+  const about = useMemo(() => {
+    if (isKey || !explain || !loaded.current) return { found: [], hasInk: false };
+    return {
+      found: findHints(hints, loaded.current, explain),
+      hasInk: hasInkIn(explain, engine.current?.getStrokes() ?? []),
+    };
+  }, [isKey, explain, hints]);
 
   // ------------------------------------------------------ kontrola testu
   const stored = useResults()[test.id]?.value ?? null;
@@ -376,7 +454,7 @@ const Viewer: React.FC<{
   /** Každý výběr se zapíše jednou, i když rada přichází po kouskách. */
   const noted = useRef<Rect | null>(null);
   const noteHelp = () => {
-    if (isKey || !explain || noted.current === explain) return;
+    if (isKey || practice || !explain || noted.current === explain) return;
     noted.current = explain;
     addHelped(test.id, explain);
   };
@@ -411,7 +489,8 @@ const Viewer: React.FC<{
     }
     const ctl = new AbortController();
     checking.current = ctl;
-    setCheck({ phase: "running", checked: 0 });
+    const startedAt = Date.now();
+    setCheck({ phase: "running", checked: 0, startedAt });
     try {
       const res = await checkTest({
         test,
@@ -420,9 +499,10 @@ const Viewer: React.FC<{
         strokes,
         helped: getHelped(test.id),
         signal: ctl.signal,
-        onProgress: (n) => !ctl.signal.aborted && setCheck({ phase: "running", checked: n }),
+        onProgress: (n) => !ctl.signal.aborted && setCheck({ phase: "running", checked: n, startedAt }),
       });
       if (ctl.signal.aborted) return;
+      noteTime("kontrola", startedAt);
       setFresh(saveResult(test.id, res) ? null : res);
       setCheck({ phase: "idle" });
       setResultsOpen(true);
@@ -437,6 +517,161 @@ const Viewer: React.FC<{
       if (checking.current === ctl) checking.current = null;
     }
   };
+  // ------------------------------------------------------ záznamový arch
+  const [answers, setAnswers] = useState<AnswerKey | null>(null);
+  useEffect(() => {
+    const ctl = new AbortController();
+    setAnswers(null);
+    loadKey(test.id, ctl.signal).then(setAnswers, () => {});
+    return () => ctl.abort();
+  }, [test.id, attempt]);
+  const storedArch = useArches()[test.id]?.value ?? EMPTY_ARCH;
+  /** Náhradní úloha se zapisuje stranou, ať cizí arch zůstane čistý. */
+  const [trial, setTrial] = useState<ArchData>(EMPTY_ARCH);
+  const arch = practice ? trial : storedArch;
+  const [archAt, setArchAt] = useState<{ start: string | null } | null>(null);
+  /** Oficiální arch nejde načíst (třeba bez internetu). */
+  const [plainArch, setPlainArch] = useState(false);
+  const [trialResult, setTrialResult] = useState<CheckedItem[] | null>(null);
+  useEffect(() => {
+    setTrial(EMPTY_ARCH);
+    setTrialResult(null);
+    setArchAt(null);
+    setPlainArch(false);
+  }, [test.id, practice, namespace]);
+  /** Psaní ve chvíli otevření archu; test se pod ním nemění. */
+  const archTest = useMemo(() => {
+    const pdf = loaded.current;
+    return archAt && pdf ? { doc: pdf, strokes: engine.current?.getStrokes() ?? [], hints } : null;
+  }, [archAt, hints]);
+
+  const writeArch = (next: ArchData): boolean => {
+    if (!practice) return saveArch(test.id, next);
+    setTrial(next);
+    return true;
+  };
+  const writeAnswer = (id: string, value: string) => {
+    const now = practice ? trial : getArch(test.id);
+    const s = { ...now.s };
+    // Nová odpověď ruší dřívější vlastní posouzení.
+    delete s[id];
+    delete s[topOf(id)];
+    return writeArch({ ...now, a: { ...now.a, [id]: value }, s });
+  };
+
+  useEffect(() => {
+    const eng = engine.current;
+    const pdf = loaded.current;
+    if (readyDoc !== docId || !eng || !pdf) return;
+    const tags: Array<{ id: string; y: number; text: string }> = [];
+    const place = (id: string, items: AnswerKey["u"]) => {
+      const task = hints.find((h) => h.id === id) ?? hints.find((h) => h.id === topOf(id));
+      if (!task || tags.some((t) => t.id === id)) return;
+      const text = items.some((i) => isStarted(arch, i.id))
+        ? items
+            .map((i) => (i.t === "rys" ? "✓" : tagText(i, arch)))
+            .join(items.length > 4 ? "" : " ")
+        : "";
+      tags.push({ id, y: numberTop(task, pdf), text });
+    };
+    if (answers && !isKey) {
+      for (const item of answers.u) {
+        const top = topOf(item.id);
+        if (practice && top !== practice.top) continue;
+        const group = answers.u.filter((i) => topOf(i.id) === top);
+        if (group.every(isChoice)) place(top, group);
+        else place(item.id, [item]);
+      }
+    }
+    eng.setTags(tags, (id) => setArchAt({ start: id }));
+  }, [readyDoc, docId, isKey, answers, hints, arch, practice]);
+
+  // Náhradní úloha se otevře rovnou na svém místě.
+  useEffect(() => {
+    const pdf = loaded.current;
+    if (!practice || readyDoc !== docId || !pdf) return;
+    const task = hints.find((h) => h.id === practice.top);
+    if (task) engine.current?.goTo(taskTop(task, pdf));
+  }, [practice, readyDoc, docId, hints]);
+
+  /** Která rada patří ke které úloze (podle označených míst). */
+  const helpedIn = (rects: Rect[]) => {
+    const pdf = loaded.current;
+    const ids = pdf ? rects.map((r) => findHints(hints, pdf, r).map((f) => f.id)) : [];
+    return (id: string) => {
+      const n = ids.findIndex((l) => l.some((f) => f === id || f === topOf(id) || topOf(f) === id));
+      return n < 0 ? undefined : n + 1;
+    };
+  };
+  const checkArch = (rects = getHelped(test.id)) => {
+    if (!answers) return;
+    const res = archResult(grade(test.subject, answers, getArch(test.id), helpedIn(rects)), rects);
+    setFresh(saveResult(test.id, res) ? null : res);
+    setCheck({ phase: "idle" });
+    setArchAt(null);
+    setResultsOpen(true);
+  };
+  const gradeTrial = (data: ArchData) =>
+    answers
+      ? grade(test.subject, answers, data, () => undefined).filter((i) => topOf(i.id) === practice?.top)
+      : [];
+
+  const archDone = () => {
+    if (!practice) return checkArch();
+    setArchAt(null);
+    setTrialResult(gradeTrial(trial));
+  };
+
+  /** Otevře stejný druh úlohy v jiném testu; návrat vede zpátky na výsledky. */
+  const openSimilar = async (id: string, home: CermatTest) => {
+    const item = answers?.u.find((i) => i.id === id || topOf(i.id) === id);
+    if (!item) return;
+    const done = getDoneIds();
+    const next = await findSimilar(
+      test.subject,
+      test.id,
+      item,
+      (t) => t === home.id || done.has(t),
+    ).catch(() => null);
+    if (next) navigate(`/test/${next.testId}?uloha=${next.top}&zpet=${home.id}`, { replace: Boolean(practice) });
+  };
+  const goBack = () =>
+    practice ? navigate(`/test/${practice.back.id}?vysledek=1`, { replace: true }) : navigate("/");
+
+  const actions: TaskActions = {
+    hints: (id) => hintsFor(hints, id),
+    keyDoc: test.klic,
+    keyPlace: (id) => answers?.u.find((i) => i.id === id)?.k,
+    ownInk: (id) => (practice ? Promise.resolve(null) : archPicture(test, id)),
+    isClaimed: (id) => arch.s[id] !== undefined,
+    onClaim: (id, points) => {
+      const s = { ...arch.s };
+      if (points === null) delete s[id];
+      else s[id] = points;
+      const next = { ...arch, s };
+      writeArch(next);
+      if (practice) setTrialResult(gradeTrial(next));
+      else checkArch(result?.helped ?? []);
+    },
+    onSimilar: (id) => void openSimilar(id, practice?.back ?? test),
+    onShowMistake: (item) => {
+      const rect = loaded.current && taskRect(hints, loaded.current, item.id);
+      if (!rect) return;
+      setResultsOpen(false);
+      setTrialResult(null);
+      engine.current?.clearSelection();
+      setArchAnswer(item.answer);
+      archItem.current = item.id;
+      setExplain(rect);
+    },
+  };
+
+  useEffect(() => {
+    if (!showResults || readyDoc !== docId) return;
+    if (getResult(test.id)) setResultsOpen(true);
+    onToggleKey(false);
+  }, [showResults, readyDoc, docId, test.id, onToggleKey]);
+
   const aiReady = hasAi(settings);
   // Po doplnění klíče v Nastavení nabídne kontrolu místo chyby.
   useEffect(() => {
@@ -448,16 +683,19 @@ const Viewer: React.FC<{
     );
   }, [aiReady]);
 
-  /** Otevře výsledky; když ještě nejsou, rovnou spustí kontrolu. */
+  const archFilled = Boolean(answers) && answers!.u.some((i) => isStarted(storedArch, i.id));
+  /** Otevře výsledky; když ještě nejsou, zkontroluje arch nebo nabídne, jak začít. */
   const openResults = () => {
-    setResultsOpen(true);
-    if (result) setCheck((c) => (c.phase === "running" ? c : { phase: "idle" }));
-    else void runCheck();
+    if (check.phase === "running" || result) {
+      setCheck((c) => (c.phase === "running" ? c : { phase: "idle" }));
+      setResultsOpen(true);
+    } else if (archFilled && !answers!.u.some((i) => needsCopy(storedArch, i))) checkArch();
+    else if (archFilled) setArchAt({ start: null });
+    else {
+      setCheck({ phase: "choose" });
+      setResultsOpen(true);
+    }
   };
-  const pageImage = useCallback(
-    async (n: number) => (loaded.current ? capturePage(loaded.current, n) : null),
-    [],
-  );
   const resultLabel =
     check.phase === "running"
       ? "Kontroluji test…"
@@ -480,10 +718,10 @@ const Viewer: React.FC<{
 
       <div className="v-top" ref={topBar}>
         <div className="v-bar">
-          <button type="button" className="circle glass" onClick={() => navigate("/")} aria-label="Zpět na testy">
+          <button type="button" className="circle glass" onClick={goBack} aria-label={practice ? "Zpět na výsledky" : "Zpět na testy"}>
             <ChevronLeft size={24} />
           </button>
-          {test.klic && (
+          {test.klic && !practice && (
             <div className="segmented glass" role="group" aria-label="Co zobrazit">
               <button type="button" aria-pressed={!isKey} onClick={() => onToggleKey(false)}>
                 Zadání
@@ -494,16 +732,35 @@ const Viewer: React.FC<{
             </div>
           )}
           <div className="v-title">{fullTitle(test)}</div>
-          <DoneButton
-            test={test}
-            resultLabel={resultLabel}
-            onResults={!isKey && status === "ready" ? openResults : undefined}
-          />
+          {!practice && (
+            <DoneButton
+              test={test}
+              resultLabel={resultLabel}
+              onResults={!isKey && status === "ready" ? openResults : undefined}
+            />
+          )}
           <button type="button" className="circle glass" onClick={onOpenSettings} aria-label="Nastavení">
             <Gear size={21} />
           </button>
         </div>
-        <TestStrip activeId={test.id} />
+        {practice ? (
+          <div className="practice-bar">
+            <button type="button" className="btn glass" onClick={goBack}>
+              <ChevronLeft size={20} />
+              Zpět na {fullTitle(practice.back)}
+            </button>
+            <button
+              type="button"
+              className="btn primary"
+              disabled={!answers}
+              onClick={() => setArchAt({ start: practice.top })}
+            >
+              Zapsat úlohu {practice.top}
+            </button>
+          </div>
+        ) : (
+          <TestStrip activeId={test.id} />
+        )}
       </div>
 
       {status === "loading" && (
@@ -516,23 +773,76 @@ const Viewer: React.FC<{
 
       {footerEl &&
         !isKey &&
+        !practice &&
         createPortal(
-          <button type="button" className="btn primary" onClick={openResults}>
-            {resultLabel}
-          </button>,
+          <>
+            {answers && (
+              <button type="button" className="btn" onClick={() => setArchAt({ start: null })}>
+                Záznamový arch
+              </button>
+            )}
+            <button type="button" className="btn primary" onClick={openResults}>
+              {resultLabel}
+            </button>
+          </>,
           footerEl,
         )}
       {resultsOpen && (
         <ResultsSheet
           title={fullTitle(test)}
-          subject={test.subject}
           state={check}
           result={result}
           unsaved={Boolean(fresh)}
-          pageImage={pageImage}
+          actions={actions}
           onCheck={() => void runCheck()}
+          onCheckArch={archFilled ? () => checkArch() : undefined}
+          onOpenArch={() => {
+            setResultsOpen(false);
+            setArchAt({ start: null });
+          }}
           onClose={() => setResultsOpen(false)}
-          onOpenSettings={onOpenSettings}
+          onNeedKey={onNeedKey}
+        />
+      )}
+
+      {practice && trialResult && (
+        <PracticeSheet
+          top={practice.top}
+          items={trialResult}
+          actions={actions}
+          onAnother={() => actions.onSimilar?.(practice.top)}
+          onBack={goBack}
+          onClose={() => setTrialResult(null)}
+        />
+      )}
+      {archAt && answers && test.arch && !plainArch && (
+        <PaperArch
+          key={`${test.id}|${namespace}|${practice?.top}`}
+          subject={test.subject}
+          doc={test.arch}
+          inkId={practice ? null : archInkId(test.id)}
+          answers={answers}
+          arch={arch}
+          start={archAt.start}
+          only={practice?.top}
+          test={archTest}
+          onChange={writeArch}
+          onBack={() => setArchAt(null)}
+          onCheck={archDone}
+          onNeedKey={onNeedKey}
+          onFail={() => setPlainArch(true)}
+        />
+      )}
+      {archAt && answers && (!test.arch || plainArch) && (
+        <ArchSheet
+          title={fullTitle(test)}
+          answers={answers}
+          arch={arch}
+          start={archAt.start}
+          only={practice?.top}
+          onChange={writeAnswer}
+          onBack={() => setArchAt(null)}
+          onCheck={archDone}
         />
       )}
 
@@ -683,17 +993,44 @@ const Viewer: React.FC<{
 
       {explain && (
         <ExplainSheet
+          found={about.found}
+          hasInk={about.hasInk}
+          archAnswer={archAnswer}
           capture={capture}
           testTitle={fullTitle(test)}
           isKey={isKey}
           onHelped={noteHelp}
           onClose={closeExplain}
-          onOpenSettings={onOpenSettings}
+          onNeedKey={onNeedKey}
         />
       )}
     </div>
   );
 };
+
+/** Políčko úlohy z archu i s psaním tužkou, nebo null, když v něm nic není. */
+async function archPicture(
+  test: CermatTest,
+  id: string | null,
+  color?: string,
+): Promise<HTMLCanvasElement | null> {
+  if (!id || !test.arch || !getArch(test.id).w?.[id]) return null;
+  let doc: LoadedDoc | null = null;
+  try {
+    const [key, strokes] = await Promise.all([loadKey(test.id), loadInk(archInkId(test.id))]);
+    if (!key) return null;
+    doc = await loadDoc(test.arch, AbortSignal.timeout(15_000));
+    const fields = fieldsOf(key.u, doc);
+    const own = strokesOf(id, fields, strokes);
+    const field = fields.get(id)?.rect;
+    if (!field || own.length === 0) return null;
+    return await cropInk(doc, field, own, color, true);
+  } catch {
+    return null; // bez obrázku se pracuje jen s přepisem
+  } finally {
+    void doc?.pdf.loadingTask.destroy();
+  }
+}
 
 const MissingPdf: React.FC<{
   doc: CermatTest["zadani"];

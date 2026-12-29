@@ -30,30 +30,38 @@ const Page: React.FC<{ title: string; children: React.ReactNode }> = ({ title, c
 export const PrivacyPage: React.FC = () => (
   <Page title="Soukromí a cookies">
     <p>
-      Žádné reklamy, žádné měření návštěvnosti, žádný prodej údajů. Ukládá se jen to, co aplikace
-      potřebuje, aby fungovala.
+      Žádné měření návštěvnosti, žádný prodej údajů. Ukládá se jen to, co aplikace potřebuje, aby
+      fungovala.
     </p>
 
     <h2>Cookies a úložiště</h2>
     <p>
-      Aplikace nepoužívá cookies. Do úložiště prohlížeče si ukládá psaní, hotové testy, výsledky,
-      stažené testy, nastavení, klíče pro AI a přihlášení. Bez toho by nefungovala, proto se na
+      Aplikace nepoužívá cookies. Do úložiště prohlížeče si ukládá psaní, odpovědi v záznamovém
+      archu, hotové testy, výsledky, stažené testy, nastavení, klíče pro AI a přihlášení. Bez toho by nefungovala, proto se na
       souhlas neptá. Smazat to jde v Nastavení, v části Data v zařízení.
     </p>
 
     <h2>Když máš účet</h2>
     <p>
-      Do databáze se uloží jméno nebo e-mail, heslo v nečitelné podobě, psaní v testech, hotové
-      testy, výsledky a klíče pro AI. Slouží to jen k tomu, aby se data přenesla na další zařízení.
+      Do databáze se uloží jméno nebo e-mail, heslo v nečitelné podobě, psaní v testech a v archu, odpovědi
+      v záznamovém archu, hotové testy, výsledky a klíče pro AI. Slouží to jen k tomu, aby se data přenesla na další zařízení.
       K datům se dostane jen přihlášený majitel účtu a technicky i správce databáze. Databázi
       provozuje <Out href="https://supabase.com/privacy">Supabase</Out> na serverech v Irsku.
     </p>
     <p>Bez účtu zůstávají tahle data jen v zařízení.</p>
 
+    <h2>Reklama</h2>
+    <p>
+      Při čekání na AI se může ukázat označená reklama. Je to jen text nebo obrázek s odkazem,
+      všem stejný, bez cookies a sledování. Zadavatel se o tobě něco dozví, až když na odkaz klepneš a
+      otevřeš jeho stránku.
+    </p>
+
     <h2>Když použiješ AI</h2>
     <p>
-      Teprve když si řekneš o radu nebo kontrolu, pošle se obrázek testu i s tím, co je v něm
-      napsané, zvolené AI. Jde to přímo z prohlížeče s vloženým klíčem. Když jedné bezplatné AI
+      Hotové rady k úlohám jsou součástí aplikace a nic nikam neposílají.{" "}
+      Teprve když si řekneš o rozbor chyby, kontrolu testu nebo máš v archu odpovědi psané tužkou,
+      pošle se zvolené AI obrázek testu nebo políček archu i s tím, co je v nich napsané. Jde to přímo z prohlížeče s vloženým klíčem. Když jedné bezplatné AI
       dojde limit a je vložený klíč i k druhé, pošle se to druhé.
     </p>
     <ul>
