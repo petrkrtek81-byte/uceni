@@ -2,7 +2,7 @@ import React from "react";
 import { ChevronLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
-const CONTACT = "https://github.com/petrkrtek81-byte/uceni/issues";
+const CONTACT = "fild0us682@gmail.com";
 
 const Out: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a href={href} target="_blank" rel="noreferrer">
@@ -85,7 +85,7 @@ export const PrivacyPage: React.FC = () => (
     <h2>Jak dlouho a jak to smazat</h2>
     <p>
       Data zůstávají, dokud je nesmažeš. Data z účtu smažeš v Nastavení tlačítkem Smazat data
-      z účtu. O zrušení celého účtu, výpis nebo opravu údajů napiš správci.
+      z účtu. O zrušení celého účtu, výpis nebo opravu údajů napiš na e-mail níže.
     </p>
 
     <h2>Děti</h2>
@@ -93,8 +93,7 @@ export const PrivacyPage: React.FC = () => (
 
     <h2>Kontakt a práva</h2>
     <p>
-      Aplikaci provozuje soukromá osoba, na GitHubu petrkrtek81-byte. Napsat jde přes{" "}
-      <Out href={CONTACT}>stránku projektu</Out>. Je veřejná, osobní údaje do zprávy nepiš.
+      Aplikaci provozuje Filip Urban. Napiš na <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
     </p>
     <p>
       Údaje účtu se zpracovávají, aby účet mohl fungovat. Máš právo na přístup k nim, opravu, výmaz,
