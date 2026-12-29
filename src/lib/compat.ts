@@ -90,6 +90,9 @@ function shape(s: Schema): string {
   return { INTEGER: "celé číslo", NUMBER: "číslo", BOOLEAN: "true | false" }[s.type] ?? '"text"';
 }
 
+/** Bezplatným modelům občas do češtiny proklouzne čínské slovo. */
+const ONLY_CZECH = "Každé slovo odpovědi piš česky. Nikdy nepoužij čínské znaky.";
+
 const jsonPrompt = (schema: object) =>
   `Odpověz jen jedním platným JSON objektem, bez dalšího textu. Vyplň všechna pole, v tomhle pořadí a přesně s těmito názvy:\n${shape(schema as Schema)}`;
 
@@ -128,7 +131,7 @@ export async function generateCompat(
   const { name, api, body } = SERVICES[id];
   const { system, schema } = options;
   const messages = [
-    { role: "system", content: [system, schema && jsonPrompt(schema)].filter(Boolean).join("\n\n") },
+    { role: "system", content: [system, ONLY_CZECH, schema && jsonPrompt(schema)].filter(Boolean).join("\n\n") },
     ...(await Promise.all(turns.map(toMessage))),
   ];
   outer?.throwIfAborted();
