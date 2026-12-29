@@ -18,6 +18,7 @@ import {
   type ConnectionStatus,
 } from "../lib/supabase";
 import { AccountForm } from "./AccountForm";
+import { KeyGuide } from "./KeyGuide";
 import { resetLocal, syncStore, userStore, type SyncState } from "../lib/testStore";
 
 const CONNECTION_TEXT: Record<ConnectionStatus, string> = {
@@ -324,6 +325,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                 Ověřit a uložit
               </button>
             </div>
+            <KeyGuide open={!s.geminiKey} />
             <label htmlFor="ai-model">Model</label>
             <select id="ai-model" value={s.geminiModel} onChange={(e) => updateSettings({ geminiModel: e.target.value })}>
               {[...new Set([DEFAULT_MODEL, s.geminiModel, ...models])].map((m) => (

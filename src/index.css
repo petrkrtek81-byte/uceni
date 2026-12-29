@@ -1233,6 +1233,54 @@
 .settings-body > .help {
   margin: 0 16px 10px;
 }
+.guide {
+  margin-top: 6px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 600;
+  list-style: none;
+}
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+.guide summary svg {
+  color: var(--text-2);
+  transition: rotate 0.2s;
+}
+.guide[open] summary svg {
+  rotate: 180deg;
+}
+.guide ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 0 12px 24px;
+  list-style: decimal;
+}
+.guide li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.guide .btn {
+  display: flex;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 8px;
+}
+.guide p {
+  padding-bottom: 12px;
+  color: var(--text-2);
+}
 .btn-row {
   display: flex;
   flex-wrap: wrap;

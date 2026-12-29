@@ -133,7 +133,7 @@ export const ExplainSheet: React.FC<Props> = ({
         {missingKey ? (
           <p>
             Pro radu od AI je potřeba Gemini API klíč. V Nastavení se přihlas k účtu, který ho má
-            uložený, nebo vlož vlastní.
+            uložený, nebo vlož vlastní. Je tam i návod, jak ho získat zdarma.
           </p>
         ) : error ? (
           <p>{error.message}</p>
