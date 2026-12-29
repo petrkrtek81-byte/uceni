@@ -275,6 +275,50 @@
   }
 }
 
+/* -------------------------------------------------------- úvodní obrazovka */
+
+.welcome {
+  display: grid;
+  min-height: 100dvh;
+  padding: calc(20px + var(--safe-t)) 16px calc(20px + var(--safe-b));
+  place-items: center;
+}
+.welcome-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 100%);
+  padding: 32px 24px 24px;
+  border-radius: 34px;
+}
+.welcome-card > img {
+  align-self: center;
+  border-radius: 20px;
+}
+.welcome-card h1 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+.welcome-card > p {
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--text-2);
+}
+.welcome-card > .btn:not(.back) {
+  width: 100%;
+  min-height: 50px;
+}
+.welcome-card > .back {
+  align-self: flex-start;
+  margin: -12px 0 0 -8px;
+}
+.btn.plain {
+  background: none;
+  box-shadow: none;
+}
+
 /* ------------------------------------------------------- horní lišta testů */
 
 .strip {
@@ -1134,11 +1178,13 @@
   font-size: 15px;
   color: var(--text-2);
 }
-.group .help {
+.group .help,
+.settings-body > .help {
   font-size: 15px;
   color: var(--text-2);
 }
 /* 16 px a víc: menší písmo v poli by na iPadu přiblížilo celou stránku */
+.welcome input,
 .settings input:not([type="radio"], [type="checkbox"]),
 .settings select {
   width: 100%;
@@ -1170,6 +1216,9 @@
   position: absolute;
   top: 1px;
   right: 2px;
+}
+.settings-body > .help {
+  margin: 0 16px 10px;
 }
 .btn-row {
   display: flex;

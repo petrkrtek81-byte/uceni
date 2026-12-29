@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, X } from "lucide-react";
-import { accountName, loginEmail, saveAccountKey } from "../lib/account";
+import { accountName, saveAccountKey } from "../lib/account";
 import { STYLE_LABEL, listModels } from "../lib/gemini";
 import {
   DEFAULT_MODEL,
@@ -17,6 +17,7 @@ import {
   validateSupabaseConfig,
   type ConnectionStatus,
 } from "../lib/supabase";
+import { AccountForm } from "./AccountForm";
 import { resetLocal, syncStore, userStore, type SyncState } from "../lib/testStore";
 
 const CONNECTION_TEXT: Record<ConnectionStatus, string> = {
@@ -104,10 +105,6 @@ const Toggle: React.FC<{
 const Account: React.FC = () => {
   const user = userStore.use();
   const sync = syncStore.use();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
 
   if (user) {
     return (
@@ -127,63 +124,13 @@ const Account: React.FC = () => {
     );
   }
 
-  const submit = async (register: boolean) => {
-    if (!email.trim() || password.length < 6) {
-      setNote("Vyplň jméno nebo e-mail a heslo (aspoň 6 znaků).");
-      return;
-    }
-    if (register && !email.includes("@")) {
-      setNote("Pro nový účet je potřeba e-mail.");
-      return;
-    }
-    setBusy(true);
-    setNote(null);
-    try {
-      const creds = { email: loginEmail(email), password };
-      const { data, error } = register
-        ? await supabase.auth.signUp(creds)
-        : await supabase.auth.signInWithPassword(creds);
-      if (error) {
-        if (/invalid login/i.test(error.message)) setNote("Jméno nebo heslo nesedí.");
-        else if (/already registered/i.test(error.message)) setNote("Tenhle účet už existuje, přihlas se.");
-        else if (/not confirmed/i.test(error.message)) setNote("Nejdřív potvrď odkaz v e-mailu.");
-        else if (!error.status) setNote(CONNECTION_TEXT.unreachable);
-        else setNote(`Nepovedlo se to: ${error.message}`);
-      } else if (!data.session) {
-        setNote("Účet je vytvořený. Potvrď ho odkazem, který přišel e-mailem.");
-      }
-    } catch {
-      setNote(CONNECTION_TEXT.unreachable);
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
-    <form
-      className="group pad"
-      onSubmit={(e) => {
-        e.preventDefault();
-        void submit(false);
-      }}
-    >
+    <>
       <p className="help">
         Bez účtu se vše ukládá v tomhle zařízení. S účtem se hotové testy, psaní i Gemini klíč přenesou i jinam.
       </p>
-      <label htmlFor="acc-mail">Jméno nebo e-mail</label>
-      <input id="acc-mail" type="text" autoComplete="username" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} />
-      <label htmlFor="acc-pass">Heslo</label>
-      <input id="acc-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      {note && <p role="status">{note}</p>}
-      <div className="btn-row">
-        <button type="submit" className="btn primary" disabled={busy}>
-          Přihlásit
-        </button>
-        <button type="button" className="btn" disabled={busy} onClick={() => void submit(true)}>
-          Vytvořit účet
-        </button>
-      </div>
-    </form>
+      <AccountForm />
+    </>
   );
 };
 

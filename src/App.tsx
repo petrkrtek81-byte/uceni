@@ -2,7 +2,8 @@ import React, { Suspense, lazy, useEffect, useState } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LibraryPage } from "./components/LibraryPage";
 import { SettingsSheet } from "./components/SettingsSheet";
-import { initSync } from "./lib/testStore";
+import { Welcome } from "./components/Welcome";
+import { entryStore, initSync } from "./lib/testStore";
 
 const TestViewer = lazy(() =>
   import("./viewer/TestViewer").then((m) => ({ default: m.TestViewer })),
@@ -40,10 +41,16 @@ const Loading = () => (
 export const App: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = () => setSettingsOpen(true);
+  const entered = entryStore.use();
 
   useEffect(blockPageZoom, []);
   useEffect(initSync, []);
+  // Po odhlášení se Nastavení zavře, ať po dalším vstupu nevyskočí.
+  useEffect(() => {
+    if (!entered) setSettingsOpen(false);
+  }, [entered]);
 
+  if (!entered) return <Welcome />;
   return (
     <HashRouter>
       <Suspense fallback={<Loading />}>

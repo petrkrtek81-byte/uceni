@@ -40,6 +40,24 @@ export const syncStore = createStore<SyncState>("local");
 export const namespaceStore = createStore(ns);
 const doneStore = createStore<DoneMap>(readJson<DoneMap>(doneKey(ns), {}));
 
+const ENTRY_KEY = "uceni_entry";
+const guestStore = createStore(readJson<string>(ENTRY_KEY, "") === "guest");
+/** Volba „bez přihlášení“ platí v zařízení, dokud se někdo nepřihlásí a neodhlásí. */
+export const entryStore = {
+  use: () => {
+    const guest = guestStore.use();
+    return namespaceStore.use() !== "guest" || guest;
+  },
+  enterAsGuest() {
+    writeJson(ENTRY_KEY, "guest");
+    guestStore.set(true);
+  },
+  reset() {
+    writeJson(ENTRY_KEY, "");
+    guestStore.set(false);
+  },
+};
+
 export const useDoneMap = doneStore.use;
 export const isDone = (map: DoneMap, id: string) => map[id]?.done === true;
 
@@ -368,6 +386,7 @@ export function initSync() {
     if (user) switchNamespace(user.id);
     // Bez internetu může relace dočasně chybět; data účtu skryjeme až po odhlášení.
     else if (event === "SIGNED_OUT") {
+      if (ns !== "guest") entryStore.reset();
       switchNamespace("guest");
       dropAccountKey();
     }

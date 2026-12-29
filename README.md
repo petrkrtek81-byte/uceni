@@ -33,7 +33,7 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 - **Data** jsou vždy nejdřív v zařízení (Hotovo v localStorage, kresby a stažená PDF v IndexedDB). Po přihlášení se Hotovo a kresby synchronizují do Supabase, vyhrává novější změna.
 - **Kontrola testu** pošle Gemini obrázky stran i s vlastním psaním a oficiální klíč. Body sčítá aplikace. Úlohy, ke kterým AI radila, se nepočítají a po kontrole jsou žluté (dobře) nebo červené (špatně). Výsledky a místa s radou se synchronizují přes tabulku `test_annotations` jako řádky `<test>--vysledek` a `<test>--rady`.
 - **Gemini klíč** se zadává v Nastavení. Bez přihlášení zůstává jen v zařízení, po přihlášení se uloží k účtu jako řádek `ucet--gemini` v `test_annotations`, který přečte jen vlastník. Do repozitáře nepatří.
-- **Přihlášení jménem:** účet bez e-mailu má v Supabase adresu `<jméno>@uceni.invalid`. Zakládá ho správce projektu, z aplikace jde vytvořit jen účet s e-mailem.
+- **Přihlášení jménem:** účet bez e-mailu má v Supabase adresu `<jméno>@uceni.invalid`. Z aplikace jde vytvořit, jen když je v Supabase vypnuté potvrzování e-mailu (**Authentication → Sign In / Providers → Email → Confirm email**); jinak registrace chce e-mail.
 
 ## Nový test
 
