@@ -874,8 +874,21 @@
   max-height: 140px;
   align-self: flex-start;
   border-radius: 14px;
+}
+/* Rada i náhled výřezu jsou papír jako test: bílý s černým textem. */
+.viewer:has([data-paper="white"]) .sheet-body {
+  --text: #111114;
+  --text-2: #5c5c63;
+  --accent: #946c00;
+  margin: 4px 14px 0;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--text);
+  color-scheme: light;
+}
+.viewer:has([data-paper="dark"]) .thinking img {
   filter: invert(1) hue-rotate(180deg);
-  opacity: 0.75;
 }
 .thinking span {
   animation: breathe 1.6s ease-in-out infinite;
