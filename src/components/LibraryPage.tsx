@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { IpadTip } from "./IpadTip";
+import { LegalLinks } from "./Legal";
+import { Notices } from "./CookieNote";
 import { Dumbbell, Settings as Gear } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SUBJECT_LABEL, TESTS, findTest, type CermatTest } from "../lib/catalog";
@@ -149,8 +150,9 @@ export const LibraryPage: React.FC<{ onOpenSettings: () => void }> = ({ onOpenSe
             </div>
           </section>
         )}
+        <LegalLinks />
       </main>
-      <IpadTip />
+      <Notices />
     </div>
   );
 };

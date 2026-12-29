@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { entryStore } from "../lib/testStore";
-import { IpadTip } from "./IpadTip";
+import { LegalLinks } from "./Legal";
+import { Notices } from "./CookieNote";
 import { AccountForm, type AccountMode } from "./AccountForm";
 
 /** První obrazovka na zařízení a po odhlášení: účet, nebo bez něj. */
@@ -36,7 +37,8 @@ export const Welcome: React.FC = () => {
           </>
         )}
       </div>
-      <IpadTip />
+      <Notices />
+      <LegalLinks />
     </main>
   );
 };

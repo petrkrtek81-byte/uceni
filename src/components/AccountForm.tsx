@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { signIn, signUp } from "../lib/account";
 
 const TEXT = {
@@ -54,6 +55,12 @@ export const AccountForm: React.FC<{ initial?: AccountMode }> = ({ initial = "lo
         onChange={(e) => setPassword(e.target.value)}
       />
       {note && <p role="status">{note}</p>}
+      {mode === "register" && (
+        <p className="help">
+          Registrací přijímáš <Link to="/podminky">podmínky</Link>. Co se ukládá, popisuje stránka{" "}
+          <Link to="/soukromi">Soukromí a cookies</Link>. Do 15 let je potřeba souhlas rodiče.
+        </p>
+      )}
       <div className="btn-row">
         <button type="submit" className="btn primary" disabled={busy}>
           {TEXT[mode].submit}

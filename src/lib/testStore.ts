@@ -416,7 +416,7 @@ export function initSync() {
 export const getLastTest = () => readJson<string | null>(LAST_KEY, null);
 export const setLastTest = (id: string) => void writeJson(LAST_KEY, id);
 
-/** Smaže data v tomto zařízení. Data uložená v účtu v Supabase zůstávají. */
+/** Smaže data jen v tomhle zařízení. */
 export async function resetLocal(what: "done" | "results" | "ink" | "pdf" | "all") {
   if (what === "done" || what === "all") saveDone({});
   if (what === "results" || what === "all") results.reset();

@@ -71,8 +71,7 @@ const OpenRouter = () => (
       {PASTE}
     </ol>
     <p>
-      Kartu nezadávej, aplikace používá jen bezplatné modely. Bývají slabší než Gemini a víc se
-      pletou. Jejich provozovatelé si mohou poslané obrázky ukládat.
+      Kartu nezadávej, aplikace používá jen bezplatné modely. Jejich provozovatelé si mohou poslané obrázky uložit.
     </p>
     <p>Klíč je jako heslo, nikomu ho neposílej.</p>
   </>

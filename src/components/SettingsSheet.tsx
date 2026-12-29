@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, Eye, EyeOff, X } from "lucide-react";
-import { accountName, saveAccountKeys } from "../lib/account";
+import { accountName, deleteAccountData, saveAccountKeys } from "../lib/account";
 import { checkClaudeKey } from "../lib/claude";
 import { checkCompatKey } from "../lib/compat";
 import { PROVIDERS } from "../lib/providers";
@@ -23,6 +23,7 @@ import {
   type ConnectionStatus,
 } from "../lib/supabase";
 import { AccountForm } from "./AccountForm";
+import { LegalLinks } from "./Legal";
 import { KeyGuide } from "./KeyGuide";
 import { resetLocal, syncStore, userStore, type SyncState } from "../lib/testStore";
 
@@ -108,24 +109,24 @@ const Toggle: React.FC<{
   </label>
 );
 
-const providerOption = (value: Provider) => ({
-  value,
-  title: PROVIDERS[value].name,
-  hint: PROVIDERS[value].hint,
-});
-
-/** Výchozí je Gemini, další AI jsou schované pod tlačítkem Ostatní. */
-const ProviderChoice: React.FC<{ value: Provider; onChange: (v: Provider) => void }> = ({ value, onChange }) => {
-  const [more, setMore] = useState(value !== "gemini");
+/** Bezplatné AI jsou vidět hned, placené jsou schované pod tlačítkem Ostatní. */
+const ProviderChoice: React.FC<{ onChange: (v: Provider) => void }> = ({ onChange }) => {
+  const { provider, keys } = useSettings();
+  const [more, setMore] = useState(false);
   // Volba se může načíst z účtu i s otevřeným Nastavením.
-  const all = more || value !== "gemini";
+  const all = more || provider === "deepseek" || provider === "claude";
+  const shown: Provider[] = ["openrouter", "gemini", ...(all ? (["deepseek", "claude"] as const) : [])];
   return (
     <>
       <Choice<Provider>
         label="Která AI radí a kontroluje"
-        value={value}
+        value={provider}
         onChange={onChange}
-        options={(all ? (["gemini", "openrouter", "deepseek", "claude"] as const) : (["gemini"] as const)).map(providerOption)}
+        options={shown.map((value) => ({
+          value,
+          title: PROVIDERS[value].name,
+          hint: PROVIDERS[value].hint + (keys[value] ? " · klíč je vložený" : ""),
+        }))}
       />
       {!all && (
         <button type="button" className="set-row more" onClick={() => setMore(true)}>
@@ -222,13 +223,14 @@ const Database: React.FC = () => {
   );
 };
 
-type Reset = "done" | "results" | "ink" | "pdf" | "all";
+type Reset = "done" | "results" | "ink" | "pdf" | "all" | "account";
 const RESETS: Array<{ what: Reset; title: string; ask: string }> = [
   { what: "done", title: "Smazat označení Hotovo", ask: "Zmizí všechny zelené fajfky v tomhle zařízení." },
   { what: "results", title: "Smazat výsledky kontrol", ask: "Zmizí body a vyhodnocení všech testů v tomhle zařízení." },
   { what: "ink", title: "Smazat všechno psaní", ask: "Zmizí psaní ve všech testech v tomhle zařízení." },
   { what: "pdf", title: "Smazat stažené testy", ask: "Testy se při otevření stáhnou znovu." },
   { what: "all", title: "Smazat všechna data", ask: "Zmizí všechno včetně klíčů, nastavení a přihlášení v tomhle zařízení." },
+  { what: "account", title: "Smazat data z účtu", ask: "Z účtu i z tohohle zařízení zmizí psaní, výsledky, hotové testy i klíče. Vrátit to nepůjde." },
 ];
 
 const Data: React.FC = () => {
@@ -238,8 +240,9 @@ const Data: React.FC = () => {
 
   const run = async (what: Reset) => {
     try {
-      if (what === "all" && user) await supabase.auth.signOut({ scope: "local" });
-      await resetLocal(what);
+      if (what === "account" && user) await deleteAccountData(user);
+      if ((what === "all" || what === "account") && user) await supabase.auth.signOut({ scope: "local" });
+      await resetLocal(what === "account" ? "all" : what);
       window.location.reload();
     } catch {
       setFailed(true);
@@ -248,12 +251,12 @@ const Data: React.FC = () => {
 
   return (
     <div className="group">
-      {RESETS.map((r) =>
+      {RESETS.filter((r) => user || r.what !== "account").map((r) =>
         asking === r.what ? (
           <div className="set-row wrap" key={r.what}>
             <span className="row-main">
               <span>{r.ask}</span>
-              {user && r.what !== "pdf" && (
+              {user && r.what !== "pdf" && r.what !== "account" && (
                 <span className="row-sub">Co už je uložené v účtu, se po přihlášení vrátí.</span>
               )}
               {failed && <span role="alert">Smazání se nepovedlo.</span>}
@@ -344,8 +347,11 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         <div className="settings-body">
           <h3>Rady od AI</h3>
           <div className="group">
-            <ProviderChoice value={s.provider} onChange={chooseProvider} />
+            <ProviderChoice onChange={chooseProvider} />
           </div>
+          <p className="help">
+            Nejlepší je vložit klíč k OpenRouteru i Gemini. Když jednomu dojde limit, použije se druhý.
+          </p>
           <form
             className="group pad"
             onSubmit={(e) => {
@@ -432,6 +438,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
 
           <h3>Data v zařízení</h3>
           <Data />
+          <LegalLinks />
         </div>
       </div>
     </dialog>

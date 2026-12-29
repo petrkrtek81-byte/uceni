@@ -11,7 +11,7 @@ import {
 } from "../lib/gemini";
 import { AiError, type ChatTurn } from "../lib/aiCore";
 import type { Snippet } from "../lib/pdf";
-import { activeKey, useSettings } from "../lib/settings";
+import { hasAi, useSettings } from "../lib/settings";
 
 interface Props {
   /** Připraví výřez až při otevření karty. */
@@ -34,7 +34,7 @@ export const ExplainSheet: React.FC<Props> = ({
 }) => {
   const settings = useSettings();
   const { explainStyle } = settings;
-  const aiKey = activeKey(settings);
+  const aiReady = hasAi(settings);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ message: string; needsKey: boolean } | null>(null);
@@ -102,9 +102,9 @@ export const ExplainSheet: React.FC<Props> = ({
 
   // Nový výřez, doplněný klíč i změna stylu v Nastavení spustí vysvětlení znovu.
   useEffect(() => {
-    if (aiKey) void start();
+    if (aiReady) void start();
     return () => controller.current?.abort();
-  }, [start, aiKey]);
+  }, [start, aiReady]);
 
   const follow = (level: ExplainLevel) =>
     run(() => {
@@ -118,7 +118,7 @@ export const ExplainSheet: React.FC<Props> = ({
   // Zopakuje poslední otázku; když se nepovedl ani výřez, začne od začátku.
   const retry = () => (turns.current.length ? run(() => {}) : start());
 
-  const missingKey = !aiKey;
+  const missingKey = !aiReady;
   const ready = !busy && !error && Boolean(text);
 
   return (

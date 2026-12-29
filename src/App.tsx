@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { LibraryPage } from "./components/LibraryPage";
+import { PrivacyPage, TermsPage } from "./components/Legal";
 import { SettingsSheet } from "./components/SettingsSheet";
 import { Welcome } from "./components/Welcome";
 import { entryStore, initSync } from "./lib/testStore";
@@ -38,13 +39,11 @@ const Loading = () => (
   </div>
 );
 
-export const App: React.FC = () => {
+const Main: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = () => setSettingsOpen(true);
   const entered = entryStore.use();
 
-  useEffect(blockPageZoom, []);
-  useEffect(initSync, []);
   // Po odhlášení se Nastavení zavře, ať po dalším vstupu nevyskočí.
   useEffect(() => {
     if (!entered) setSettingsOpen(false);
@@ -52,7 +51,7 @@ export const App: React.FC = () => {
 
   if (!entered) return <Welcome />;
   return (
-    <HashRouter>
+    <>
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<LibraryPage onOpenSettings={openSettings} />} />
@@ -62,6 +61,21 @@ export const App: React.FC = () => {
         </Routes>
       </Suspense>
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
+    </>
+  );
+};
+
+export const App: React.FC = () => {
+  useEffect(blockPageZoom, []);
+  useEffect(initSync, []);
+  return (
+    <HashRouter>
+      <Routes>
+        {/* Dostupné i bez vstupu do aplikace. */}
+        <Route path="/soukromi" element={<PrivacyPage />} />
+        <Route path="/podminky" element={<TermsPage />} />
+        <Route path="*" element={<Main />} />
+      </Routes>
     </HashRouter>
   );
 };

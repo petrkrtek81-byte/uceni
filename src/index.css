@@ -344,6 +344,9 @@
   translate: none;
   width: min(420px, 100%);
 }
+.ipad-tip > .btn {
+  margin-right: 6px;
+}
 .ipad-tip > svg {
   flex: none;
   color: var(--accent);
@@ -358,6 +361,55 @@
   font-weight: 600;
 }
 .ipad-tip span {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* ---------------------------------------------------- soukromí a podmínky */
+
+.legal {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(20px + var(--safe-t)) 20px calc(48px + var(--safe-b));
+  line-height: 1.55;
+}
+.legal h1 {
+  margin: 20px 0 4px;
+  font-size: 32px;
+  font-weight: 700;
+}
+.legal h2 {
+  margin: 28px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.legal p + p,
+.legal ul + p,
+.legal ul {
+  margin-top: 10px;
+}
+.legal ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.legal li + li {
+  margin-top: 8px;
+}
+.legal a,
+.help a,
+.ipad-tip a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.legal-links a {
+  padding: 12px;
   font-size: 15px;
   color: var(--text-2);
 }

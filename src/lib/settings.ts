@@ -33,7 +33,7 @@ const KEY = "uceni_settings_v1";
 export const DEFAULT_MODEL = "gemini-flash-latest";
 
 const DEFAULTS: Settings = {
-  provider: "gemini",
+  provider: "openrouter",
   keys: {},
   keyFromAccount: false,
   deviceAi: null,
@@ -48,6 +48,10 @@ const DEFAULTS: Settings = {
   supabaseKey: "",
 };
 
+/** Kdo si AI ještě nevybral, dostane tu, ke které má klíč. */
+export const firstProvider = (keys: AiAccess["keys"] = {}): Provider =>
+  (["openrouter", "gemini", "deepseek", "claude"] as const).find((p) => keys[p]) ?? "openrouter";
+
 function load(): Settings {
   const { geminiKey, deviceKey, ...saved } = readJson<
     Partial<Settings> & { geminiKey?: string; deviceKey?: string }
@@ -56,6 +60,7 @@ function load(): Settings {
   // Dřív byl jen Gemini klíč.
   if (geminiKey) saved.keys = { gemini: geminiKey, ...saved.keys };
   if (deviceKey) saved.deviceAi ??= { provider: "gemini", keys: { gemini: deviceKey } };
+  saved.provider ??= firstProvider(saved.keys);
   return { ...DEFAULTS, ...saved, version: DEFAULTS.version };
 }
 
@@ -66,6 +71,16 @@ export function updateSettings(patch: Partial<Settings>): boolean {
   settingsStore.set(next);
   return writeJson(KEY, next);
 }
+
+const FREE: Provider[] = ["openrouter", "gemini"];
+
+/** Které AI použít a v jakém pořadí. Bezplatné se navzájem zastoupí. */
+export function aiRoutes({ provider, keys }: AiAccess): Array<{ provider: Provider; key: string }> {
+  const order = FREE.includes(provider) ? [provider, ...FREE.filter((p) => p !== provider)] : [provider];
+  return order.flatMap((p) => (keys[p] ? [{ provider: p, key: keys[p] }] : []));
+}
+
+export const hasAi = (s: AiAccess) => aiRoutes(s).length > 0;
 
 /** Klíč pro AI, která je právě zvolená. */
 export const activeKey = (s: AiAccess) => s.keys[s.provider] ?? "";

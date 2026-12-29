@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { directTutor, type TutorPayload } from "./gemini";
-import { activeKey, settingsStore } from "./settings";
+import { hasAi, settingsStore } from "./settings";
 
 const FALLBACK_URL = "https://ijtbcgpazluealgdvkyb.supabase.co";
 const FALLBACK_ANON_KEY = "sb_publishable_npjOmcyzGaVly1OhRWzapg_xELyVv09";
@@ -73,7 +73,7 @@ export interface TutorResponse {
 
 /** AI pro sekci Trénink: vlastní klíč z Nastavení, jinak Edge Function. */
 export async function callGeminiTutor(payload: TutorPayload): Promise<TutorResponse> {
-  if (activeKey(settingsStore.get())) return directTutor(payload);
+  if (hasAi(settingsStore.get())) return directTutor(payload);
 
   const { data, error } = await supabase.functions.invoke("gemini-tutor", { body: payload });
   if (error) {

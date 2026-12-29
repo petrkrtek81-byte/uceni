@@ -28,12 +28,14 @@ const SERVICES = {
     name: "OpenRouter",
     api: "https://openrouter.ai/api/v1",
     check: "/key",
-    noCredit: "Bezplatný limit OpenRouteru je vyčerpaný. Zkus to zítra, nebo zvol jinou AI.",
-    tooMany: "Bezplatný limit OpenRouteru je vyčerpaný. Zkus to za chvíli, nebo zítra.",
-    // Bezplatné modely, které čtou obrázky; další v pořadí je náhrada.
-    body: () => ({
-      models: ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "openrouter/free"],
-      reasoning: { effort: "medium" },
+    noCredit: "Dnešní limit OpenRouteru je vyčerpaný. Zkus to zítra, nebo zvol jinou AI.",
+    tooMany: "Bezplatné modely OpenRouteru jsou teď vytížené. Zkus to za chvíli.",
+    // Bezplatné modely, které čtou obrázky; další v pořadí je náhrada. V testech
+    // radil česky a bez chyb Particle 1, ostatní často neodpovídaly.
+    // Celý test kontroluje asi 3 minuty i s krátkým přemýšlením.
+    body: ({ schema }: GenerateOptions) => ({
+      models: ["particle-ai/particle-1:free", "nvidia/nemotron-3.5-super-vl:free", "openrouter/free"],
+      reasoning: { effort: schema ? "low" : "medium" },
     }),
   },
 };
@@ -94,7 +96,7 @@ const jsonPrompt = (schema: object) =>
 function describeError(id: CompatProvider, status: number, body: string): AiError {
   const { name, noCredit, tooMany } = SERVICES[id];
   if (status === 401) return new AiError(`${name} klíč neplatí. Zkontroluj ho v Nastavení.`, false, true);
-  if (status === 402) return new AiError(noCredit, false);
+  if (status === 402 || (status === 429 && /per-day/.test(body))) return new AiError(noCredit, false);
   if (status === 429) return new AiError(tooMany, false);
   if (id === "openrouter" && status === 404) {
     return new AiError(

@@ -9,7 +9,7 @@ import {
 } from "./aiCore";
 import { generateClaude } from "./claude";
 import { generateCompat } from "./compat";
-import { DEFAULT_MODEL, activeKey, settingsStore, type ExplainStyle } from "./settings";
+import { DEFAULT_MODEL, aiRoutes, settingsStore, type ExplainStyle } from "./settings";
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -244,16 +244,31 @@ export async function generate(
   signal?: AbortSignal,
   options: GenerateOptions = {},
 ): Promise<{ text: string; model: string }> {
-  const { geminiModel, provider } = settingsStore.get();
-  const key = activeKey(settingsStore.get());
-  if (!key) throw new AiError("Chybí API klíč pro AI.", false, true);
-  if (provider !== "gemini") {
-    const full = { system: BASE_SYSTEM, ...options };
-    return provider === "claude"
-      ? generateClaude(key, turns, onText, signal, full)
-      : generateCompat(provider, key, turns, onText, signal, full);
+  let first: unknown = new AiError("Chybí API klíč pro AI.", false, true);
+  for (const [i, { provider, key }] of aiRoutes(settingsStore.get()).entries()) {
+    try {
+      if (provider === "gemini") return await generateGemini(key, turns, onText, signal, options);
+      const full = { system: BASE_SYSTEM, ...options };
+      return provider === "claude"
+        ? await generateClaude(key, turns, onText, signal, full)
+        : await generateCompat(provider, key, turns, onText, signal, full);
+    } catch (err) {
+      if (i === 0) first = err;
+      // Došlý limit nebo výpadek: zkusí se druhá bezplatná AI, když má klíč.
+      if (signal?.aborted || !(err instanceof AiError)) throw err;
+    }
   }
+  throw first;
+}
 
+async function generateGemini(
+  key: string,
+  turns: ChatTurn[],
+  onText: (full: string) => void,
+  signal: AbortSignal | undefined,
+  options: GenerateOptions,
+): Promise<{ text: string; model: string }> {
+  const { geminiModel } = settingsStore.get();
   let first: unknown;
   const chosen = geminiModel === DEFAULT_MODEL ? [] : [geminiModel];
   for (const model of new Set([...chosen, ...(options.models ?? FALLBACK_MODELS)])) {

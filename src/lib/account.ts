@@ -1,6 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { isProvider } from "./providers";
-import { settingsStore, updateSettings, type AiAccess } from "./settings";
+import { firstProvider, settingsStore, updateSettings, type AiAccess } from "./settings";
 import { supabase, supabaseAnonKey, supabaseUrl } from "./supabase";
 
 /** Účty se jménem místo e-mailu; doména `.invalid` nikdy nikomu nepatří. */
@@ -97,7 +97,7 @@ export function dropAccountKeys() {
   const s = settingsStore.get();
   if (!s.keyFromAccount) return;
   updateSettings({
-    ...(s.deviceAi ?? { provider: "gemini", keys: {} }),
+    ...(s.deviceAi ?? { provider: firstProvider(), keys: {} }),
     keyFromAccount: false,
     deviceAi: null,
   });
@@ -123,8 +123,25 @@ export async function loadAccountKeys(user: User) {
     if (isProvider(id) && typeof value === "string" && value) keys[id] = value;
   }
   if (hasKey(keys)) {
-    applyAccountKeys({ keys, provider: isProvider(row?.provider) ? row.provider : "gemini" });
+    applyAccountKeys({ keys, provider: isProvider(row?.provider) ? row.provider : firstProvider(keys) });
   } else dropAccountKeys();
+}
+
+const USER_TABLES = [
+  "test_annotations",
+  "test_progress",
+  "user_attempts",
+  "user_progress",
+  "topic_stats",
+  "study_sessions",
+];
+
+/** Smaže z databáze všechno kromě samotného přihlášení. */
+export async function deleteAccountData(user: User) {
+  for (const table of USER_TABLES) {
+    const { error } = await supabase.from(table).delete().eq("user_id", user.id);
+    if (error) throw error;
+  }
 }
 
 /** Změní klíče nebo volbu AI v účtu. Vrací, jestli se to povedlo. */

@@ -32,7 +32,8 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 - **Zoom** mění jen transformaci kontejneru uvnitř testu, stránka webu se nepřibližuje. Tahy se ukládají v souřadnicích dokumentu (šířka stránky = 1000), proto sedí při každém přiblížení.
 - **Data** jsou vždy nejdřív v zařízení (Hotovo v localStorage, kresby a stažená PDF v IndexedDB). Po přihlášení se Hotovo a kresby synchronizují do Supabase, vyhrává novější změna.
 - **Kontrola testu** pošle zvolené AI obrázky stran i s vlastním psaním a oficiální klíč. Body sčítá aplikace. Úlohy, ke kterým AI radila, se nepočítají a po kontrole jsou žluté (dobře) nebo červené (špatně). Výsledky a místa s radou se synchronizují přes tabulku `test_annotations` jako řádky `<test>--vysledek` a `<test>--rady`.
-- **AI:** výchozí je Gemini (`src/lib/gemini.ts`), v Nastavení pod „Ostatní“ jde zvolit OpenRouter, DeepSeek (`src/lib/compat.ts`) a Claude (`src/lib/claude.ts`). OpenRouter a DeepSeek nečtou PDF, klíč správných řešení dostávají jako obrázky a text.
+- **AI:** výchozí je bezplatný OpenRouter, vedle něj Gemini (`src/lib/gemini.ts`); když jednomu dojde limit, zastoupí ho druhý. Pod „Ostatní“ jsou placené DeepSeek (`src/lib/compat.ts` spolu s OpenRouterem) a Claude (`src/lib/claude.ts`). OpenRouter a DeepSeek nečtou PDF, klíč správných řešení dostávají jako obrázky a text.
+- **Soukromí:** stránky `#/soukromi` a `#/podminky` jsou v `src/components/Legal.tsx`. Při změně ukládání dat nebo AI je uprav.
 - **Klíče pro AI** se zadávají v Nastavení. Bez přihlášení zůstávají jen v zařízení, po přihlášení se uloží k účtu jako řádek `ucet--gemini` v `test_annotations`, který přečte jen vlastník. Do repozitáře nepatří.
 - **Přihlášení jménem:** účet bez e-mailu má v Supabase adresu `<jméno>@uceni.invalid`. Z aplikace jde vytvořit, jen když je v Supabase vypnuté potvrzování e-mailu (**Authentication → Sign In / Providers → Email → Confirm email**); jinak registrace chce e-mail.
 

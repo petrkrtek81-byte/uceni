@@ -11,25 +11,25 @@ interface ProviderInfo {
 export const PROVIDERS: Record<Provider, ProviderInfo> = {
   gemini: {
     name: "Gemini",
-    hint: "Od Googlu, zdarma s denním limitem",
+    hint: "Zdarma od Googlu, limit pro každý model zvlášť",
     placeholder: "Vlož klíč z Google AI Studia",
     sentTo: "službě Google Gemini",
   },
   openrouter: {
     name: "OpenRouter",
-    hint: "Zdarma, 50 dotazů denně, slabší modely",
+    hint: "Zdarma, 50 dotazů denně",
     placeholder: "Vlož klíč, začíná na sk-or-",
     sentTo: "službě OpenRouter a provozovatelům jejích bezplatných modelů",
   },
   deepseek: {
     name: "DeepSeek",
-    hint: "Placený z dobitého kreditu, levný",
+    hint: "Placený, nejlevnější",
     placeholder: "Vlož klíč, začíná na sk-",
     sentTo: "čínské službě DeepSeek",
   },
   claude: {
     name: "Claude",
-    hint: "Od Anthropicu, placený, dražší",
+    hint: "Placený, dražší",
     placeholder: "Vlož klíč, začíná na sk-ant-",
     sentTo: "službě Claude od Anthropicu",
   },
