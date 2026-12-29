@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
-import { settingsStore, updateSettings } from "./settings";
+import { isProvider } from "./providers";
+import { settingsStore, updateSettings, type AiAccess } from "./settings";
 import { supabase, supabaseAnonKey, supabaseUrl } from "./supabase";
 
 /** Účty se jménem místo e-mailu; doména `.invalid` nikdy nikomu nepatří. */
@@ -76,56 +77,75 @@ export async function signUp(input: string, password: string): Promise<string | 
 }
 
 /**
- * Gemini klíč účtu je řádek ve stejné tabulce jako kresby. Přečte ho jen
+ * Klíče pro AI jsou řádek ve stejné tabulce jako kresby. Přečte ho jen
  * vlastník účtu (RLS) a není potřeba žádná další migrace.
  */
 const KEY_DOC = "ucet--gemini";
 
-function applyAccountKey(key: string) {
+function applyAccountKeys({ provider, keys }: AiAccess) {
   const s = settingsStore.get();
   return updateSettings({
-    geminiKey: key,
+    provider,
+    keys,
     keyFromAccount: true,
-    deviceKey: s.keyFromAccount ? s.deviceKey : s.geminiKey,
+    ...(!s.keyFromAccount && { deviceAi: { provider: s.provider, keys: s.keys } }),
   });
 }
 
-/** Vrátí zařízení jeho vlastní klíč; klíč z účtu v něm nezůstane. */
-export function dropAccountKey() {
+/** Vrátí zařízení jeho vlastní klíče; klíče z účtu v něm nezůstanou. */
+export function dropAccountKeys() {
   const s = settingsStore.get();
-  if (s.keyFromAccount) {
-    updateSettings({ geminiKey: s.deviceKey, keyFromAccount: false, deviceKey: "" });
-  }
+  if (!s.keyFromAccount) return;
+  updateSettings({
+    ...(s.deviceAi ?? { provider: "gemini", keys: {} }),
+    keyFromAccount: false,
+    deviceAi: null,
+  });
 }
 
-export async function loadAccountKey(user: User) {
+const hasKey = (keys: AiAccess["keys"]) => Object.values(keys).some(Boolean);
+
+export async function loadAccountKeys(user: User) {
   const { data, error } = await supabase
     .from("test_annotations")
     .select("strokes")
     .eq("user_id", user.id)
     .eq("doc_id", KEY_DOC)
     .maybeSingle();
-  if (error) return; // bez spojení platí naposledy načtený klíč
+  if (error) return; // bez spojení platí naposledy načtené klíče
   const { data: now } = await supabase.auth.getSession();
   if (now.session?.user.id !== user.id) return; // mezitím odhlášeno
-  const key = (data?.strokes as Array<{ key?: unknown }> | undefined)?.[0]?.key;
-  if (typeof key === "string" && key) applyAccountKey(key);
-  else dropAccountKey();
+  const row = (data?.strokes as Array<Record<string, unknown>> | undefined)?.[0];
+  const keys: AiAccess["keys"] = {};
+  // Gemini je v řádku pod jménem „key“, protože tam byl první.
+  for (const [name, value] of Object.entries(row ?? {})) {
+    const id = name === "key" ? "gemini" : name;
+    if (isProvider(id) && typeof value === "string" && value) keys[id] = value;
+  }
+  if (hasKey(keys)) {
+    applyAccountKeys({ keys, provider: isProvider(row?.provider) ? row.provider : "gemini" });
+  } else dropAccountKeys();
 }
 
-/** Uloží klíč k účtu, prázdný ho smaže. Vrací, jestli je v účtu. */
-export async function saveAccountKey(user: User, key: string): Promise<boolean> {
+/** Změní klíče nebo volbu AI v účtu. Vrací, jestli se to povedlo. */
+export async function saveAccountKeys(user: User, patch: Partial<AiAccess>): Promise<boolean> {
+  const s = settingsStore.get();
+  const provider = patch.provider ?? s.provider;
+  // Klíče vložené v zařízení před přihlášením se do účtu samy nepřidají.
+  const keys = { ...(s.keyFromAccount && s.keys), ...patch.keys };
+  const { gemini = "", ...others } = keys;
+  const any = hasKey(keys);
   const { error } = await supabase.from("test_annotations").upsert(
     {
       user_id: user.id,
       doc_id: KEY_DOC,
-      strokes: key ? [{ key }] : [],
+      strokes: any ? [{ key: gemini, ...others, provider }] : [],
       updated_at: new Date().toISOString(),
     },
     { onConflict: "user_id,doc_id" },
   );
   if (error) return false;
-  if (key) return applyAccountKey(key);
-  dropAccountKey();
+  if (any) return applyAccountKeys({ provider, keys });
+  dropAccountKeys();
   return true;
 }

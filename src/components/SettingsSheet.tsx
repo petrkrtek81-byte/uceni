@@ -1,14 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Eye, EyeOff, X } from "lucide-react";
-import { accountName, saveAccountKey } from "../lib/account";
+import { ChevronDown, Eye, EyeOff, X } from "lucide-react";
+import { accountName, saveAccountKeys } from "../lib/account";
+import { checkClaudeKey } from "../lib/claude";
+import { checkCompatKey } from "../lib/compat";
+import { PROVIDERS } from "../lib/providers";
 import { STYLE_LABEL, listModels } from "../lib/gemini";
 import {
   DEFAULT_MODEL,
+  activeKey,
   updateSettings,
   useSettings,
   type ExplainStyle,
   type FingerMode,
   type Paper,
+  type Provider,
 } from "../lib/settings";
 import {
   DEFAULT_SUPABASE_URL,
@@ -103,6 +108,35 @@ const Toggle: React.FC<{
   </label>
 );
 
+const providerOption = (value: Provider) => ({
+  value,
+  title: PROVIDERS[value].name,
+  hint: PROVIDERS[value].hint,
+});
+
+/** Výchozí je Gemini, další AI jsou schované pod tlačítkem Ostatní. */
+const ProviderChoice: React.FC<{ value: Provider; onChange: (v: Provider) => void }> = ({ value, onChange }) => {
+  const [more, setMore] = useState(value !== "gemini");
+  // Volba se může načíst z účtu i s otevřeným Nastavením.
+  const all = more || value !== "gemini";
+  return (
+    <>
+      <Choice<Provider>
+        label="Která AI radí a kontroluje"
+        value={value}
+        onChange={onChange}
+        options={(all ? (["gemini", "openrouter", "deepseek", "claude"] as const) : (["gemini"] as const)).map(providerOption)}
+      />
+      {!all && (
+        <button type="button" className="set-row more" onClick={() => setMore(true)}>
+          Ostatní
+          <ChevronDown size={18} aria-hidden />
+        </button>
+      )}
+    </>
+  );
+};
+
 const Account: React.FC = () => {
   const user = userStore.use();
   const sync = syncStore.use();
@@ -128,7 +162,7 @@ const Account: React.FC = () => {
   return (
     <>
       <p className="help">
-        Bez účtu se vše ukládá v tomhle zařízení. S účtem se hotové testy, psaní i Gemini klíč přenesou i jinam.
+        Bez účtu se vše ukládá v tomhle zařízení. S účtem se hotové testy, psaní i klíč pro AI přenesou i jinam.
       </p>
       <AccountForm />
     </>
@@ -247,7 +281,9 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   const s = useSettings();
   const user = userStore.use();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [key, setKey] = useState(s.geminiKey);
+  const saved = activeKey(s);
+  const ai = PROVIDERS[s.provider];
+  const [key, setKey] = useState(saved);
   const [models, setModels] = useState<string[]>([]);
   const [aiNote, setAiNote] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -257,31 +293,32 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   }, []);
 
   // Klíč z účtu se může načíst nebo po odhlášení zmizet i s otevřeným Nastavením.
-  useEffect(() => setKey(s.geminiKey), [s.geminiKey]);
+  useEffect(() => setKey(saved), [saved, s.provider]);
+
+  const chooseProvider = (provider: Provider) => {
+    setAiNote(null);
+    updateSettings({ provider });
+    if (user && s.keyFromAccount) void saveAccountKeys(user, { provider });
+  };
 
   const saveKey = async () => {
-    if (!key) {
-      if (user && !(await saveAccountKey(user, ""))) {
-        setAiNote("Klíč v účtu se nepodařilo smazat. Zkus to znovu s internetem.");
-        return;
-      }
-      updateSettings({ geminiKey: "", keyFromAccount: false, deviceKey: "" });
-      setAiNote("Klíč je smazaný.");
-      return;
-    }
+    const { provider } = s;
+    const keys = { [provider]: key };
+    const where = user ? "v účtu" : "v tomhle zařízení";
     setChecking(true);
-    setAiNote("Ověřuji klíč…");
     try {
-      setModels(await listModels(key));
-      if (user && (await saveAccountKey(user, key))) {
-        setAiNote("Klíč funguje a je uložený v účtu.");
-        return;
+      let note = "Klíč je smazaný.";
+      if (key) {
+        setAiNote("Ověřuji klíč…");
+        note = `Klíč funguje a je uložený ${where}.`;
+        if (provider === "gemini") setModels(await listModels(key));
+        else if (provider === "claude") await checkClaudeKey(key);
+        else if (!(await checkCompatKey(provider, key))) {
+          note = `Klíč je uložený ${where}, ale chybí na něm kredit. Dobij ho na stránce ${ai.name}.`;
+        }
       }
-      setAiNote(
-        updateSettings({ geminiKey: key, keyFromAccount: false })
-          ? "Klíč funguje a je uložený v tomhle zařízení."
-          : "Klíč funguje, ale prohlížeč ho nedovolil uložit.",
-      );
+      if (user ? await saveAccountKeys(user, { provider, keys }) : updateSettings({ keys: { ...s.keys, ...keys } })) setAiNote(note);
+      else setAiNote("Klíč se nepodařilo uložit. Zkus to znovu s internetem.");
     } catch (err) {
       setAiNote(err instanceof Error ? err.message : "Klíč se nepodařilo ověřit.");
     } finally {
@@ -306,6 +343,9 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         </header>
         <div className="settings-body">
           <h3>Rady od AI</h3>
+          <div className="group">
+            <ProviderChoice value={s.provider} onChange={chooseProvider} />
+          </div>
           <form
             className="group pad"
             onSubmit={(e) => {
@@ -313,19 +353,20 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               void saveKey();
             }}
           >
-            <label htmlFor="ai-key">Gemini API klíč</label>
-            <Secret id="ai-key" value={key} placeholder="Vlož klíč z Google AI Studia" onChange={setKey} />
+            <label htmlFor="ai-key">{ai.name} API klíč</label>
+            <Secret id="ai-key" value={key} placeholder={ai.placeholder} onChange={setKey} />
             <p className="help">{user
                 ? "Ukládá se do tvého účtu a po přihlášení funguje i jinde. "
                 : "Zůstává jen v tomhle zařízení. Když se přihlásíš, může být uložený v účtu. "}
-              Označená část testu se posílá do služby Google Gemini.</p>
+              Označené části a kontrolované testy se posílají {ai.sentTo}.</p>
             {aiNote && <p role="status">{aiNote}</p>}
             <div className="btn-row">
-              <button type="submit" className="btn primary" disabled={checking || (!key && !s.geminiKey)}>
+              <button type="submit" className="btn primary" disabled={checking || (!key && !saved)}>
                 Ověřit a uložit
               </button>
             </div>
-            <KeyGuide open={!s.geminiKey} />
+            <KeyGuide key={s.provider} provider={s.provider} open={!saved} />
+            {s.provider === "gemini" && (<>
             <label htmlFor="ai-model">Model</label>
             <select id="ai-model" value={s.geminiModel} onChange={(e) => updateSettings({ geminiModel: e.target.value })}>
               {[...new Set([DEFAULT_MODEL, s.geminiModel, ...models])].map((m) => (
@@ -334,6 +375,7 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                 </option>
               ))}
             </select>
+            </>)}
           </form>
           <div className="group">
             <Choice<ExplainStyle>

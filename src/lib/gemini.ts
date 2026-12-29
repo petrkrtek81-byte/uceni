@@ -1,4 +1,15 @@
-import { DEFAULT_MODEL, settingsStore, type ExplainStyle } from "./settings";
+import {
+  AiError,
+  readEvents,
+  withSilence,
+  type ChatTurn,
+  type GenerateOptions,
+  type Part,
+  type Schema,
+} from "./aiCore";
+import { generateClaude } from "./claude";
+import { generateCompat } from "./compat";
+import { DEFAULT_MODEL, activeKey, settingsStore, type ExplainStyle } from "./settings";
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -14,19 +25,6 @@ const FALLBACK_MODELS = [
   "gemini-3.5-flash",
   "gemini-pro-latest",
 ];
-/** Přetížený model umí mlčet i několik minut; po téhle době se zkusí další. */
-const SILENCE_MS = 75_000;
-
-export interface Part {
-  text?: string;
-  inline_data?: { mime_type: string; data: string };
-}
-
-export interface ChatTurn {
-  role: "user" | "model";
-  parts: Part[];
-}
-
 export type ExplainLevel = "simpler" | "deeper";
 
 const BASE_SYSTEM = `Jsi trpělivý a laskavý doučovatel, který pomáhá s testy CERMAT (jednotná přijímací zkouška na střední školu). Mluvíš česky a tykáš.
@@ -48,7 +46,7 @@ const INK_PROMPT = `PURPUROVOU barvou je ve výřezu to, co člověk sám napsal
 - Když je všechno dobře, začni řádkem „**Zatím dobře:** …“ a řekni, co je správně. Když řešení není dokončené, poraď další krok. Když je úloha celá správně, jednou větou řekni pravidlo, které za tím je, a skonči. Řádek „Zkus teď“ v tom případě vynech.
 - Když psaní nejde přečíst, řekni to jednou větou a poraď k úloze i tak.
 - Opravenou hodnotu ani správnou odpověď nepiš. Pak pokračuj radou, jak to udělat líp.`;
-const KEY_PROMPT = `Přiložené PDF je oficiální klíč správných řešení. Je jen pro tebe, abys radil správně: podle něj zvol pravidlo, vzorec i postup. O klíči se nezmiňuj a nic z něj neprozraď, ani kdyby odpověď byla napsaná správně jen zčásti.
+const KEY_PROMPT = `Přiložené PDF (nebo jeho strany) je oficiální klíč správných řešení. Je jen pro tebe, abys radil správně: podle něj zvol pravidlo, vzorec i postup. O klíči se nezmiňuj a nic z něj neprozraď, ani kdyby odpověď byla napsaná správně jen zčásti.
 Úplně první řádek odpovědi je skrytá poznámka v hranatých závorkách, kterou člověk neuvidí. Pro každou úlohu ve výřezu v ní opiš, co je v klíči, co je napsané, a porovnej to. Přesně v tomhle tvaru:
 [[úloha 4: klíč D; napsáno C; ŠPATNĚ | úloha 5: klíč 12 cm; napsáno 12; DOBŘE | úloha 6: klíč x = 3; napsáno nic; PRÁZDNÉ]]
 Zbytek odpovědi se touhle poznámkou řídí. U DOBŘE nikdy nepiš, že je tam chyba.`;
@@ -60,7 +58,6 @@ export function visibleReply(text: string): string {
   const end = s.indexOf("]]");
   return end < 0 ? "" : s.slice(end + 2).replace(/^[*`\s]+(?=\n)|^\s+/, "");
 }
-
 
 const NO_INK_PROMPT = `Ve výřezu není nic napsané. Nezmiňuj to a rovnou poraď, jak na úlohu.`;
 
@@ -155,52 +152,31 @@ export function buildLevelTurn(level: ExplainLevel, isKey: boolean): ChatTurn {
 /** V klíči je řešení vytištěné, tam se vysvětluje celé. */
 export const explainSystem = (isKey: boolean) => (isKey ? BASE_SYSTEM : HINT_SYSTEM);
 
-export class GeminiError extends Error {
-  constructor(
-    message: string,
-    readonly retryModel: boolean,
-    readonly needsKey = false,
-  ) {
-    super(message);
-  }
-}
-
-function describeError(status: number, body: string): GeminiError {
+function describeError(status: number, body: string): AiError {
   if (/API_KEY_INVALID|API key not valid|API key expired/i.test(body) || status === 401) {
-    return new GeminiError("Gemini klíč neplatí. Zkontroluj ho v Nastavení.", false, true);
+    return new AiError("Gemini klíč neplatí. Zkontroluj ho v Nastavení.", false, true);
   }
   if (status === 403) {
-    return new GeminiError("Tenhle Gemini klíč nemá povolený přístup.", false, true);
+    return new AiError("Tenhle Gemini klíč nemá povolený přístup.", false, true);
   }
   if (status === 429 && /PerDay/.test(body)) {
-    return new GeminiError(
-      "Dnešní bezplatný limit Gemini je vyčerpaný. Zítra to půjde znovu.",
+    return new AiError(
+      "Dnešní bezplatný limit Gemini je vyčerpaný. Zítra to půjde znovu, nebo v Nastavení zvol jinou AI.",
       true,
     );
   }
   if (status === 429) {
-    return new GeminiError("Vyčerpaný limit Gemini. Zkus to za chvíli znovu.", true);
+    return new AiError("Vyčerpaný limit Gemini. Zkus to za chvíli znovu.", true);
   }
-  if (status === 404) return new GeminiError("Zvolený model Gemini není dostupný.", true);
-  if (status >= 500) return new GeminiError("Gemini je teď přetížené. Zkus to znovu.", true);
+  if (status === 404) return new AiError("Zvolený model Gemini není dostupný.", true);
+  if (status >= 500) return new AiError("Gemini je teď přetížené. Zkus to znovu.", true);
   let detail = "";
   try {
     detail = JSON.parse(body)?.error?.message ?? "";
   } catch {
     // tělo není JSON
   }
-  return new GeminiError(`Gemini vrátilo chybu ${status}. ${detail}`.trim(), false);
-}
-
-export interface GenerateOptions {
-  system?: string;
-  /** Schéma odpovědi; Gemini pak vrátí jen JSON. */
-  schema?: object;
-  maxTokens?: number;
-  /** Kratší přemýšlení; u starších modelů, které ho neznají, se vynechá. */
-  quick?: boolean;
-  /** Pořadí modelů místo výchozího; vlastní volba z Nastavení má přednost. */
-  models?: string[];
+  return new AiError(`Gemini vrátilo chybu ${status}. ${detail}`.trim(), false);
 }
 
 async function streamModel(
@@ -211,26 +187,7 @@ async function streamModel(
   signal: AbortSignal | undefined,
   { system = BASE_SYSTEM, schema, maxTokens = 8192, quick }: GenerateOptions,
 ): Promise<string> {
-  const silence = new AbortController();
-  const busy = () => new GeminiError("Gemini je teď přetížené. Zkus to za chvíli znovu.", true);
-  let timer = window.setTimeout(() => silence.abort(), SILENCE_MS);
-  const alive = () => {
-    clearTimeout(timer);
-    timer = window.setTimeout(() => silence.abort(), SILENCE_MS);
-  };
-  const forward = () => silence.abort();
-  signal?.addEventListener("abort", forward);
-  try {
-    return await request();
-  } catch (err) {
-    if (silence.signal.aborted && !signal?.aborted) throw busy();
-    throw err;
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener("abort", forward);
-  }
-
-  async function request(): Promise<string> {
+  return withSilence("Gemini", signal, async (active, alive) => {
     let res: Response;
     try {
       res = await fetch(
@@ -249,29 +206,19 @@ async function streamModel(
               ...(schema && { responseMimeType: "application/json", responseSchema: schema }),
             },
           }),
-          signal: silence.signal,
+          signal: active,
         },
       );
     } catch (err) {
-      if (silence.signal.aborted) throw err;
-      throw new GeminiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
+      if (active.aborted) throw err;
+      throw new AiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
     }
     if (!res.ok || !res.body) throw describeError(res.status, await res.text());
 
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
     let full = "";
     let blocked = false;
-
-    const consume = (line: string) => {
-      if (!line.startsWith("data:")) return;
-      let data;
-      try {
-        data = JSON.parse(line.slice(5));
-      } catch {
-        return;
-      }
+    await readEvents(res.body, (data) => {
+      alive();
       if (data?.promptFeedback?.blockReason) blocked = true;
       const parts: Array<{ text?: string; thought?: boolean }> =
         data?.candidates?.[0]?.content?.parts ?? [];
@@ -280,25 +227,15 @@ async function streamModel(
         full += chunk;
         onText(full);
       }
-    };
-
-    for (;;) {
-      const { done, value } = await reader.read();
-      alive();
-      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
-      const lines = buffer.split(/\r?\n/);
-      buffer = done ? "" : (lines.pop() ?? "");
-      lines.forEach(consume);
-      if (done) break;
-    }
+    });
 
     if (!full.trim()) {
       throw blocked
-        ? new GeminiError("Gemini odmítlo tenhle výřez zpracovat. Zkus označit jinou část.", false)
-        : new GeminiError("Gemini nic neodpovědělo. Zkus to znovu.", true);
+        ? new AiError("Gemini odmítlo tenhle výřez zpracovat. Zkus označit jinou část.", false)
+        : new AiError("Gemini nic neodpovědělo. Zkus to znovu.", true);
     }
     return full.trim();
-  }
+  });
 }
 
 export async function generate(
@@ -307,36 +244,65 @@ export async function generate(
   signal?: AbortSignal,
   options: GenerateOptions = {},
 ): Promise<{ text: string; model: string }> {
-  const { geminiKey, geminiModel } = settingsStore.get();
-  if (!geminiKey) throw new GeminiError("Chybí Gemini API klíč.", false, true);
+  const { geminiModel, provider } = settingsStore.get();
+  const key = activeKey(settingsStore.get());
+  if (!key) throw new AiError("Chybí API klíč pro AI.", false, true);
+  if (provider !== "gemini") {
+    const full = { system: BASE_SYSTEM, ...options };
+    return provider === "claude"
+      ? generateClaude(key, turns, onText, signal, full)
+      : generateCompat(provider, key, turns, onText, signal, full);
+  }
 
   let first: unknown;
   const chosen = geminiModel === DEFAULT_MODEL ? [] : [geminiModel];
   for (const model of new Set([...chosen, ...(options.models ?? FALLBACK_MODELS)])) {
     try {
-      return { text: await streamModel(model, geminiKey, turns, onText, signal, options), model };
+      return { text: await streamModel(model, key, turns, onText, signal, options), model };
     } catch (err) {
       first ??= err;
-      if (signal?.aborted || !(err instanceof GeminiError) || !err.retryModel) throw err;
+      if (signal?.aborted || !(err instanceof AiError) || !err.retryModel) throw err;
     }
   }
   throw first;
+}
+
+/** Srovná typy podle schématu; některé AI ho nehlídají a pole umí i vynechat. */
+function conform(value: unknown, s: Schema): unknown {
+  if (value == null && s.nullable) return null;
+  if (s.properties) {
+    if (typeof value !== "object" || value === null) {
+      if (s.nullable) return null;
+      throw new Error("chybí objekt");
+    }
+    const from = value as Record<string, unknown>;
+    return Object.fromEntries(
+      Object.entries(s.properties).map(([k, v]) => [k, conform(from[k], v)]),
+    );
+  }
+  if (s.items) {
+    const { items } = s;
+    return Array.isArray(value) ? value.map((v) => conform(v, items)) : [];
+  }
+  if (s.type === "BOOLEAN") return value === true || value === "true";
+  if (s.type === "STRING") return value == null ? "" : String(value);
+  return Number(value ?? 0);
 }
 
 /**
  * AI v JSONu občas nezdvojí zpětné lomítko LaTeXu: "\frac" by se pak přečetlo
  * jako znak nové stránky a "rac". Tady se taková lomítka opraví.
  */
-export function parseJsonReply<T>(text: string): T {
+export function parseJsonReply<T>(text: string, schema: object): T {
   const latex =
     /\\\\|\\(?=(?:frac|bar|beta|bot|big|binom|boxed|neq|nabla|rightarrow|right|rho|text|times|tan|theta|tau|to|triangle|u[^0-9a-fA-F])|[^"\\/bfnrtu])/g;
   const fixed = text
     .replace(/^```(?:json)?\s*|\s*```$/g, "")
     .replace(latex, (m) => (m === "\\\\" ? m : "\\\\"));
   try {
-    return JSON.parse(fixed) as T;
+    return conform(JSON.parse(fixed), schema as Schema) as T;
   } catch {
-    throw new GeminiError("Odpověď Gemini přišla neúplná. Zkus to znovu.", false);
+    throw new AiError("Odpověď AI přišla neúplná. Zkus to znovu.", false);
   }
 }
 
@@ -346,7 +312,7 @@ export async function listModels(key: string): Promise<string[]> {
   try {
     res = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": key } });
   } catch {
-    throw new GeminiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
+    throw new AiError("Nejde se připojit ke Gemini. Zkontroluj internet.", false);
   }
   if (!res.ok) throw describeError(res.status, await res.text());
   const data = await res.json();

@@ -2,17 +2,16 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCcw, X } from "lucide-react";
 import { RichText } from "../components/MathText";
 import {
-  GeminiError,
   buildExplainTurn,
   buildLevelTurn,
   explainSystem,
   generate,
   visibleReply,
-  type ChatTurn,
   type ExplainLevel,
 } from "../lib/gemini";
+import { AiError, type ChatTurn } from "../lib/aiCore";
 import type { Snippet } from "../lib/pdf";
-import { useSettings } from "../lib/settings";
+import { activeKey, useSettings } from "../lib/settings";
 
 interface Props {
   /** Připraví výřez až při otevření karty. */
@@ -33,7 +32,9 @@ export const ExplainSheet: React.FC<Props> = ({
   onClose,
   onOpenSettings,
 }) => {
-  const { geminiKey, explainStyle } = useSettings();
+  const settings = useSettings();
+  const { explainStyle } = settings;
+  const aiKey = activeKey(settings);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ message: string; needsKey: boolean } | null>(null);
@@ -79,7 +80,7 @@ export const ExplainSheet: React.FC<Props> = ({
         if (ctl.signal.aborted) return;
         setError({
           message: err instanceof Error ? err.message : "Vysvětlení se nepovedlo načíst.",
-          needsKey: err instanceof GeminiError && err.needsKey,
+          needsKey: err instanceof AiError && err.needsKey,
         });
       } finally {
         if (!ctl.signal.aborted) setBusy(false);
@@ -101,9 +102,9 @@ export const ExplainSheet: React.FC<Props> = ({
 
   // Nový výřez, doplněný klíč i změna stylu v Nastavení spustí vysvětlení znovu.
   useEffect(() => {
-    if (geminiKey) void start();
+    if (aiKey) void start();
     return () => controller.current?.abort();
-  }, [start, geminiKey]);
+  }, [start, aiKey]);
 
   const follow = (level: ExplainLevel) =>
     run(() => {
@@ -117,7 +118,7 @@ export const ExplainSheet: React.FC<Props> = ({
   // Zopakuje poslední otázku; když se nepovedl ani výřez, začne od začátku.
   const retry = () => (turns.current.length ? run(() => {}) : start());
 
-  const missingKey = !geminiKey;
+  const missingKey = !aiKey;
   const ready = !busy && !error && Boolean(text);
 
   return (
@@ -132,7 +133,7 @@ export const ExplainSheet: React.FC<Props> = ({
       <div className="sheet-body" ref={body} aria-live="polite" aria-busy={busy}>
         {missingKey ? (
           <p>
-            Pro radu od AI je potřeba Gemini API klíč. V Nastavení se přihlas k účtu, který ho má
+            Pro radu od AI je potřeba API klíč. V Nastavení se přihlas k účtu, který ho má
             uložený, nebo vlož vlastní. Je tam i návod, jak ho získat zdarma.
           </p>
         ) : error ? (

@@ -128,17 +128,21 @@ export async function importPdf(doc: TestDoc, file: File) {
   await idbSet("pdf", doc.path, buf);
 }
 
-export async function loadDoc(doc: TestDoc, signal: AbortSignal): Promise<LoadedDoc> {
-  const bytes = await fetchBytes(doc, signal);
+function openPdf(data: Uint8Array) {
   const assets = new URL(`${import.meta.env.BASE_URL}pdfjs/`, document.baseURI).href;
-  const task = pdfjs.getDocument({
-    data: new Uint8Array(bytes.slice(0)),
+  return pdfjs.getDocument({
+    data,
     cMapUrl: `${assets}cmaps/`,
     cMapPacked: true,
     standardFontDataUrl: `${assets}standard_fonts/`,
     wasmUrl: `${assets}wasm/`,
     iccUrl: `${assets}iccs/`,
   });
+}
+
+export async function loadDoc(doc: TestDoc, signal: AbortSignal): Promise<LoadedDoc> {
+  const bytes = await fetchBytes(doc, signal);
+  const task = openPdf(new Uint8Array(bytes.slice(0)));
   const pdf = await task.promise;
   const pages: PageBox[] = [];
   let y = 0;
@@ -346,6 +350,36 @@ export async function capturePage(
 export function hasAnswers(doc: LoadedDoc, strokes: InkStroke[]): boolean {
   const first = doc.pages.find((p) => p.index > 0);
   return strokes.some((s) => s.pts[1] >= (first?.y ?? 0));
+}
+
+/** Strany PDF jako obrázky a text, pro AI, která PDF nečte. */
+export async function pdfPages(base64: string): Promise<Array<{ image: string; text: string }>> {
+  const data = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const task = openPdf(data);
+  try {
+    const pdf = await task.promise;
+    const out: Array<{ image: string; text: string }> = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const size = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: 1300 / Math.max(size.width, size.height) });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      await page.render({ canvas, viewport }).promise;
+      const image = canvas.toDataURL("image/jpeg", 0.88).split(",")[1];
+      canvas.width = canvas.height = 0; // Safari uvolní paměť hned
+      const content = await page.getTextContent();
+      const text = content.items
+        .map((it) => ("str" in it ? it.str + (it.hasEOL ? "\n" : " ") : ""))
+        .join("")
+        .replace(/[ \t]+/g, " ");
+      out.push({ image, text });
+    }
+    return out;
+  } finally {
+    void task.destroy();
+  }
 }
 
 export async function docBase64(doc: TestDoc, signal: AbortSignal): Promise<string> {

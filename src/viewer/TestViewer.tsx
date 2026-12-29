@@ -22,8 +22,8 @@ import { findTest, fullTitle, type CermatTest } from "../lib/catalog";
 import { INK_COLORS, PEN_SIZES, type InkColor, type InkStroke } from "../lib/ink";
 import { capturePage, captureRegion, docBase64, hasAnswers, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
 import { TEST_MAX, checkTest, markState, sumPoints, type TestResult } from "../lib/check";
-import { GeminiError } from "../lib/gemini";
-import { settingsStore, useSettings } from "../lib/settings";
+import { AiError } from "../lib/aiCore";
+import { activeKey, settingsStore, useSettings } from "../lib/settings";
 import { readJson, writeJson } from "../lib/store";
 import {
   addHelped,
@@ -400,8 +400,8 @@ const Viewer: React.FC<{
     const eng = engine.current;
     const pdf = loaded.current;
     if (!eng || !pdf || checking.current) return;
-    if (!settingsStore.get().geminiKey) {
-      setCheck({ phase: "error", message: "Pro kontrolu je potřeba Gemini API klíč.", needsKey: true });
+    if (!activeKey(settingsStore.get())) {
+      setCheck({ phase: "error", message: "Pro kontrolu je potřeba API klíč pro AI.", needsKey: true });
       return;
     }
     const strokes = eng.getStrokes();
@@ -431,21 +431,22 @@ const Viewer: React.FC<{
       setCheck({
         phase: "error",
         message: err instanceof Error ? err.message : "Kontrola se nepovedla.",
-        needsKey: err instanceof GeminiError && err.needsKey,
+        needsKey: err instanceof AiError && err.needsKey,
       });
     } finally {
       if (checking.current === ctl) checking.current = null;
     }
   };
+  const aiKey = activeKey(settings);
   // Po doplnění klíče v Nastavení nabídne kontrolu místo chyby.
   useEffect(() => {
-    if (!settings.geminiKey) return;
+    if (!aiKey) return;
     setCheck((c) =>
       c.phase === "error" && c.needsKey
         ? { phase: "error", message: "Klíč je uložený, kontrola může začít.", needsKey: false }
         : c,
     );
-  }, [settings.geminiKey]);
+  }, [aiKey]);
 
   /** Otevře výsledky; když ještě nejsou, rovnou spustí kontrolu. */
   const openResults = () => {

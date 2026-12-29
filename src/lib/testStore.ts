@@ -4,7 +4,7 @@ import type { TestResult } from "./check";
 import type { InkStroke } from "./ink";
 import type { Rect } from "./pdf";
 import { createStore, readJson, writeJson } from "./store";
-import { dropAccountKey, loadAccountKey } from "./account";
+import { dropAccountKeys, loadAccountKeys } from "./account";
 import { supabase } from "./supabase";
 
 /**
@@ -388,7 +388,7 @@ export function initSync() {
     else if (event === "SIGNED_OUT") {
       if (ns !== "guest") entryStore.reset();
       switchNamespace("guest");
-      dropAccountKey();
+      dropAccountKeys();
     }
     if (user?.id === userStore.get()?.id) return;
     userStore.set(user);
@@ -396,7 +396,7 @@ export function initSync() {
     // Volání klienta uvnitř callbacku by se zablokovalo, proto až po něm.
     if (user) {
       setTimeout(() => {
-        void loadAccountKey(user);
+        void loadAccountKeys(user);
         void syncDone();
       }, 0);
     }

@@ -2,15 +2,19 @@ import { createStore, readJson, writeJson } from "./store";
 
 export type ExplainStyle = "mama" | "strucne" | "podrobne";
 export type FingerMode = "auto" | "pen-only" | "draw";
+export type Provider = "gemini" | "openrouter" | "deepseek" | "claude";
+/** Zvolená AI a klíče ke všem, které má člověk vyplněné. */
+export interface AiAccess {
+  provider: Provider;
+  keys: Partial<Record<Provider, string>>;
+}
 export type Paper = "dark" | "white";
 
-export interface Settings {
-  /** Klíč, který se právě používá: z účtu, jinak vložený v zařízení. */
-  geminiKey: string;
-  /** Je `geminiKey` z přihlášeného účtu? Po odhlášení ze zařízení zmizí. */
+export interface Settings extends AiAccess {
+  /** Jsou klíče z přihlášeného účtu? Po odhlášení ze zařízení zmizí. */
   keyFromAccount: boolean;
-  /** Vlastní klíč zařízení, odložený po dobu přihlášení. */
-  deviceKey: string;
+  /** Vlastní klíče a volba zařízení, odložené po dobu přihlášení. */
+  deviceAi: AiAccess | null;
   geminiModel: string;
   explainStyle: ExplainStyle;
   /** Vysvětlit hned po označení, bez potvrzovacího tlačítka. */
@@ -29,9 +33,10 @@ const KEY = "uceni_settings_v1";
 export const DEFAULT_MODEL = "gemini-flash-latest";
 
 const DEFAULTS: Settings = {
-  geminiKey: "",
+  provider: "gemini",
+  keys: {},
   keyFromAccount: false,
-  deviceKey: "",
+  deviceAi: null,
   geminiModel: DEFAULT_MODEL,
   explainStyle: "mama",
   autoExplain: false,
@@ -44,8 +49,13 @@ const DEFAULTS: Settings = {
 };
 
 function load(): Settings {
-  const saved = readJson<Partial<Settings>>(KEY, {});
+  const { geminiKey, deviceKey, ...saved } = readJson<
+    Partial<Settings> & { geminiKey?: string; deviceKey?: string }
+  >(KEY, {});
   if (!saved.version) delete saved.paper;
+  // Dřív byl jen Gemini klíč.
+  if (geminiKey) saved.keys = { gemini: geminiKey, ...saved.keys };
+  if (deviceKey) saved.deviceAi ??= { provider: "gemini", keys: { gemini: deviceKey } };
   return { ...DEFAULTS, ...saved, version: DEFAULTS.version };
 }
 
@@ -56,5 +66,8 @@ export function updateSettings(patch: Partial<Settings>): boolean {
   settingsStore.set(next);
   return writeJson(KEY, next);
 }
+
+/** Klíč pro AI, která je právě zvolená. */
+export const activeKey = (s: AiAccess) => s.keys[s.provider] ?? "";
 
 export const useSettings = settingsStore.use;

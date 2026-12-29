@@ -13,6 +13,7 @@
     "tests:fetch": "node scripts/fetch-tests.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@supabase/supabase-js": "^2.49.1",
     "katex": "^0.16.21",
     "lucide-react": "^0.475.0",

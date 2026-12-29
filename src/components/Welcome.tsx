@@ -23,7 +23,7 @@ export const Welcome: React.FC = () => {
           <>
             <img src="./icon-180.png" alt="" width={84} height={84} />
             <h1>Testy CERMAT</h1>
-            <p>S účtem se psaní, výsledky i Gemini klíč přenesou na každé zařízení.</p>
+            <p>S účtem se psaní, výsledky i klíč pro AI přenesou na každé zařízení.</p>
             <button type="button" className="btn primary" onClick={() => setMode("login")}>
               Přihlásit se
             </button>

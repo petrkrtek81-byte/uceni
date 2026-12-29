@@ -1346,6 +1346,11 @@
 .set-row + .set-row {
   box-shadow: 0 -0.5px 0 var(--fill-2);
 }
+.set-row.more {
+  justify-content: space-between;
+  box-shadow: 0 -0.5px 0 var(--fill-2);
+  color: var(--text-2);
+}
 .danger-text {
   color: var(--red);
 }

@@ -1,6 +1,7 @@
 import type { Subject } from "../types";
 import type { CermatTest } from "./catalog";
-import { generate, parseJsonReply, type Part } from "./gemini";
+import type { Part } from "./aiCore";
+import { generate, parseJsonReply } from "./gemini";
 import type { InkStroke } from "./ink";
 import { DEFAULT_MODEL } from "./settings";
 import { capturePage, docBase64, type LoadedDoc, type Rect } from "./pdf";
@@ -160,7 +161,7 @@ function normalize(raw: RawItem, marks: number): CheckedItem {
   const points = answered ? Math.min(max, Math.max(0, Math.round(raw.body) || 0)) : 0;
   let status: ItemStatus = "wrong";
   if (raw.stav === "prazdne") status = "empty";
-  else if (raw.stav === "nejde_posoudit") status = "unclear";
+  else if (!answered) status = "unclear";
   else if (points === max) status = "correct";
   else if (points > 0) status = "partial";
   return {
@@ -222,7 +223,7 @@ export async function checkTest(input: {
       models: CHECK_MODELS,
     },
   );
-  const raw = parseJsonReply<{ ulohy: RawItem[]; shrnuti: string }>(reply.text);
+  const raw = parseJsonReply<{ ulohy: RawItem[]; shrnuti: string }>(reply.text, checkSchema(test.subject));
   const seen = new Set<string>();
   const items = raw.ulohy
     .map((it) => normalize(it, helped.length))
@@ -346,7 +347,7 @@ export async function makePractice(
     maxTokens: 24000,
     quick: true,
   });
-  const task = parseJsonReply<Practice>(reply.text);
+  const task = parseJsonReply<Practice>(reply.text, PRACTICE_SCHEMA);
   // Bez správné odpovědi mezi možnostmi by úloha nešla vyřešit; pak se odpověď píše.
   if (!task.moznosti.includes(task.spravna)) task.moznosti = [];
   return task;
@@ -356,6 +357,8 @@ export interface Verdict {
   ok: boolean;
   text: string;
 }
+
+const VERDICT_SCHEMA = object({ vysvetleni: text, spravne: flag });
 
 const plain = (s: string) =>
   s
@@ -386,10 +389,10 @@ export async function checkPractice(
     signal,
     {
       system: `Posuzuješ odpověď žáka na cvičnou úlohu. Mluvíš česky a tykáš, bez tvarů prozrazujících rod (ne „spočítal jsi“). Uznej i jiný zápis téže odpovědi, chybějící jednotku nebo drobný překlep, který nemění význam. „vysvetleni“: u správné odpovědi jedna věta proč to platí, u špatné dvě až tři krátké věty jako pro mámu, v čem je chyba. Matematiku piš v LaTeXu mezi $...$; zpětná lomítka v JSONu zdvojuj.`,
-      schema: object({ vysvetleni: text, spravne: flag }),
+      schema: VERDICT_SCHEMA,
       quick: true,
     },
   );
-  const v = parseJsonReply<{ vysvetleni: string; spravne: boolean }>(reply.text);
+  const v = parseJsonReply<{ vysvetleni: string; spravne: boolean }>(reply.text, VERDICT_SCHEMA);
   return { ok: v.spravne, text: v.vysvetleni };
 }

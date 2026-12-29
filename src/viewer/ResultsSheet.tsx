@@ -287,8 +287,8 @@ const Report: React.FC<Props & { result: TestResult; onPractice: (it: CheckedIte
         Zkontrolovat znovu
       </button>
       <p className="help">
-        Kontroluje Gemini podle oficiálního klíče CERMATu a může se splést, hlavně u nečitelného
-        písma. Strany testu i s psaním se mu při kontrole posílají.
+        Kontroluje AI zvolená v Nastavení podle oficiálního klíče CERMATu a může se splést, hlavně
+        u nečitelného písma. Strany testu i s psaním se jí při kontrole posílají.
       </p>
     </div>
   );
