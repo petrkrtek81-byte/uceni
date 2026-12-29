@@ -4,7 +4,8 @@ const API = "https://generativelanguage.googleapis.com/v1beta";
 
 /**
  * Když zvolený model není dostupný nebo je vyčerpaná kvóta, zkusí se další.
- * Bezplatný klíč má denní limit pro každý model zvlášť.
+ * Bezplatný klíč má denní limit pro každý model zvlášť. Modely „lite“ tu
+ * schválně nejsou: v testech si vymýšlely pravopisná pravidla.
  */
 const FALLBACK_MODELS = [
   DEFAULT_MODEL,
@@ -12,7 +13,6 @@ const FALLBACK_MODELS = [
   "gemini-3.7-flash",
   "gemini-3.5-flash",
   "gemini-pro-latest",
-  "gemini-flash-lite-latest",
 ];
 /** Přetížený model umí mlčet i několik minut; po téhle době se zkusí další. */
 const SILENCE_MS = 75_000;
@@ -40,22 +40,45 @@ Pravidla:
 - Pokud je ve výřezu rukopis (psaní tužkou), je to vlastní pokus o řešení. Když je v něm chyba, laskavě ukaž kde.
 - Pokud ve výřezu chybí část zadání nutná k vyřešení, zkus ji najít v přiloženém textu stránky. Když tam není, řekni, co má člověk označit navíc.`;
 
+/** Když je ve výběru vlastní psaní, rada začne rozborem toho, co je napsané. */
+const INK_PROMPT = `PURPUROVOU barvou je ve výřezu to, co člověk sám napsal, zakroužkoval nebo zaškrtl. Začni tím:
+- Najdi si úlohu v klíči a porovnej s ním, co je napsané. Napsané čti pečlivě a nic si nedomýšlej. Co se shoduje s klíčem, je dobře a nikdy to neoznač za chybu.
+- Když je tam chyba, začni odpověď řádkem „**Kde je chyba:** …“. Konkrétně řekni, co je napsané, který krok nebo úvaha je špatně a proč to tak nejde. U označené možnosti řekni, že nesedí a jaká úvaha k ní nejspíš vedla, ale ne, která je správná.
+- Když je chyb víc, popiš tu první, od které se pokazil zbytek.
+- Když je všechno dobře, začni řádkem „**Zatím dobře:** …“ a řekni, co je správně. Když řešení není dokončené, poraď další krok. Když je úloha celá správně, jednou větou řekni pravidlo, které za tím je, a skonči. Řádek „Zkus teď“ v tom případě vynech.
+- Když psaní nejde přečíst, řekni to jednou větou a poraď k úloze i tak.
+- Opravenou hodnotu ani správnou odpověď nepiš. Pak pokračuj radou, jak to udělat líp.`;
+const KEY_PROMPT = `Přiložené PDF je oficiální klíč správných řešení. Je jen pro tebe, abys radil správně: podle něj zvol pravidlo, vzorec i postup. O klíči se nezmiňuj a nic z něj neprozraď, ani kdyby odpověď byla napsaná správně jen zčásti.
+Úplně první řádek odpovědi je skrytá poznámka v hranatých závorkách, kterou člověk neuvidí. Pro každou úlohu ve výřezu v ní opiš, co je v klíči, co je napsané, a porovnej to. Přesně v tomhle tvaru:
+[[úloha 4: klíč D; napsáno C; ŠPATNĚ | úloha 5: klíč 12 cm; napsáno 12; DOBŘE | úloha 6: klíč x = 3; napsáno nic; PRÁZDNÉ]]
+Zbytek odpovědi se touhle poznámkou řídí. U DOBŘE nikdy nepiš, že je tam chyba.`;
+
+/** Odstraní skrytou poznámku; dokud nedorazí celá, nevrátí nic. */
+export function visibleReply(text: string): string {
+  const s = text.trimStart();
+  if (!/^[*`]{0,3}\[/.test(s)) return text;
+  const end = s.indexOf("]]");
+  return end < 0 ? "" : s.slice(end + 2).replace(/^[*`\s]+(?=\n)|^\s+/, "");
+}
+
+
+const NO_INK_PROMPT = `Ve výřezu není nic napsané. Nezmiňuj to a rovnou poraď, jak na úlohu.`;
+
 /** U zadání AI jen radí. Řešení neprozradí ani na přímou otázku. */
 const HINT_SYSTEM = `Jsi trpělivý a laskavý doučovatel, který pomáhá s testy CERMAT (jednotná přijímací zkouška na střední školu). Mluvíš česky a tykáš.
-Člověk právě píše test a úlohu chce vyřešit vlastní hlavou. Nevíš, jestli je to kluk nebo holka, proto se vyhni tvarům, které prozrazují rod („abys zjistil“). Tvoje práce je poradit, jak na to, ne ji vyřešit.
+Člověk právě píše test a úlohu chce vyřešit vlastní hlavou. Nevíš, jestli je to kluk nebo holka, proto se vyhni tvarům, které prozrazují rod: ne „abys zjistil“ nebo „zakroužkoval jsi“, ale „a zjistíš“, „máš zakroužkováno“. Tvoje práce je poradit, jak na to, ne ji vyřešit.
 Nikdy neprozraď:
 - výsledek ani mezivýsledky s čísly z úlohy, ani v náznaku („vyjde ti celé číslo mezi 5 a 7“),
 - které písmeno, ANO/NE nebo slovo je správně, ani které možnosti jde vyloučit,
 - hotovou rovnici nebo hotový výraz s čísly z úlohy. Řekni slovy, co s čím porovnat nebo spočítat.
 Úlohy s výběrem (A–E, ANO/NE, přiřazování, řazení, hledání chyby):
-- Označenou nebo napsanou odpověď vůbec nekomentuj. Neříkej, že je dobře ani špatně, ani že je „cesta dobrá“. Tím by byl výsledek prozrazený.
-- Neříkej, ve kterém slově je chyba, co v textu je nebo není, ani co ze zadání platí. Vysvětli pravidlo a řekni, jak si možnosti ověřit jednu po druhé.
+- Neříkej, která možnost je správně, ve kterém slově je chyba, co v textu je nebo není, ani co ze zadání platí. Vysvětli pravidlo a řekni, jak si možnosti ověřit jednu po druhé.
 Pravidla:
 - Začni rovnou věcí. Žádné úvodní fráze, pochvaly ani opakování zadání slovo od slova.
 - Piš obyčejnými slovy a v krátkých větách. Když se odbornému slovu nejde vyhnout, hned ho vysvětli.
 - Když pomůže příklad, vymysli úplně jiný, s jinými čísly nebo slovy než v úloze. Ten vyřešit můžeš. Každý příklad si ověř; když si pravidlem nejsi jistý, příklad vynech. Lepší žádný než chybný.
-- Když je ve výřezu víc úloh nebo podúloh, poraď ke každé jednou větou, bez rozhodnutí o správnosti.
-- Pokud je u POČETNÍ úlohy ve výřezu rukopis (psaní tužkou), je to vlastní pokus. Řekni, jestli je cesta dobrá, a když ne, ve kterém kroku se má člověk vrátit. Opravenou hodnotu nepiš.
+- Když je ve výřezu víc úloh nebo podúloh, poraď ke každé jednou větou.
+- Na nic se neptej a nečekej na odpověď. Žádné otázky na člověka, žádné „napiš mi“ ani „chceš, abych…“. Rovnou poraď.
 - Matematické výrazy piš v LaTeXu mezi $...$. Nepoužívej tabulky ani nadpisy s #. Klíčové věci zvýrazni **tučně**.
 - Pokud ve výřezu chybí část zadání, zkus ji najít v přiloženém textu stránky. Když tam není, řekni, co označit navíc.
 - Než odpověď odešleš, projdi ji a smaž všechno, z čeho by šel výsledek rovnou opsat.`;
@@ -73,8 +96,8 @@ const STYLE_PROMPT: Record<ExplainStyle, string> = {
 };
 
 const HINT_STYLE: Record<ExplainStyle, string> = {
-  mama: `Styl „jako pro mámu“: raď člověku, který školu viděl naposledy před třiceti lety a trochu se toho bojí. Stavba: jednou větou o co v úloze jde, pak hlavní myšlenka (klidně s přirovnáním z běžného života), nakonec řádek „**Zkus teď:** …“ s prvním krokem slovy. Celkem nejvýš asi 90 slov.`,
-  strucne: `Styl „stručně“: jedna věta s hlavní myšlenkou a řádek „**Zkus teď:** …“ s prvním krokem slovy. Nejvýš 40 slov.`,
+  mama: `Styl „jako pro mámu“: raď člověku, který školu viděl naposledy před třiceti lety a trochu se toho bojí. Stavba: jednou větou o co v úloze jde, pak hlavní myšlenka (klidně s přirovnáním z běžného života), nakonec řádek „**Zkus teď:** …“ s prvním krokem slovy. Celkem nejvýš asi 90 slov, rozbor chyby se do toho nepočítá.`,
+  strucne: `Styl „stručně“: jedna věta s hlavní myšlenkou a řádek „**Zkus teď:** …“ s prvním krokem slovy. Nejvýš 40 slov, rozbor chyby se do toho nepočítá.`,
   podrobne: `Styl „krok za krokem“: popiš slovy postup ve 2 až 5 číslovaných krocích, u každého proč se dělá, bez dosazených čísel z úlohy a bez výsledků. Nakonec řádek „**Zkus teď:** …“. Nejvýš asi 160 slov.`,
 };
 
@@ -95,12 +118,17 @@ export function buildExplainTurn(input: {
   isKey: boolean;
   regionText: string;
   pageText: string;
+  hasInk: boolean;
+  /** Klíč správných řešení (PDF v base64), aby rada nebyla mylná. */
+  answerKey: string | null;
   style: ExplainStyle;
 }): ChatTurn {
   const text = [
     `Test: ${input.testTitle}${input.isKey ? " (klíč správných řešení)" : ""}.`,
     "Na obrázku je část testu, kterou si člověk označil. " +
       (input.isKey ? "Vysvětli právě ji." : "Poraď právě s ní, ale neřeš ji."),
+    input.answerKey && KEY_PROMPT,
+    !input.isKey && (input.hasInk ? INK_PROMPT : NO_INK_PROMPT),
     (input.isKey ? STYLE_PROMPT : HINT_STYLE)[input.style],
     input.regionText &&
       `Text z označeného výřezu (vzorce mohou být rozbité, věř obrázku):\n${input.regionText}`,
@@ -110,7 +138,13 @@ export function buildExplainTurn(input: {
     .join("\n\n");
   return {
     role: "user",
-    parts: [{ inline_data: { mime_type: input.mimeType, data: input.imageBase64 } }, { text }],
+    parts: [
+      { inline_data: { mime_type: input.mimeType, data: input.imageBase64 } },
+      ...(input.answerKey
+        ? [{ inline_data: { mime_type: "application/pdf", data: input.answerKey } }]
+        : []),
+      { text },
+    ],
   };
 }
 

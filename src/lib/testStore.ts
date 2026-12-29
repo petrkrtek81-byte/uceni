@@ -4,6 +4,7 @@ import type { TestResult } from "./check";
 import type { InkStroke } from "./ink";
 import type { Rect } from "./pdf";
 import { createStore, readJson, writeJson } from "./store";
+import { dropAccountKey, loadAccountKey } from "./account";
 import { supabase } from "./supabase";
 
 /**
@@ -366,12 +367,20 @@ export function initSync() {
     const user = session?.user ?? null;
     if (user) switchNamespace(user.id);
     // Bez internetu může relace dočasně chybět; data účtu skryjeme až po odhlášení.
-    else if (event === "SIGNED_OUT") switchNamespace("guest");
+    else if (event === "SIGNED_OUT") {
+      switchNamespace("guest");
+      dropAccountKey();
+    }
     if (user?.id === userStore.get()?.id) return;
     userStore.set(user);
     syncStore.set("local");
     // Volání klienta uvnitř callbacku by se zablokovalo, proto až po něm.
-    if (user) setTimeout(() => void syncDone(), 0);
+    if (user) {
+      setTimeout(() => {
+        void loadAccountKey(user);
+        void syncDone();
+      }, 0);
+    }
   });
   const retry = () => {
     if (document.visibilityState === "visible") void syncDone();

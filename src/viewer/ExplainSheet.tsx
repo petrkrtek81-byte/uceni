@@ -7,6 +7,7 @@ import {
   buildLevelTurn,
   explainSystem,
   generate,
+  visibleReply,
   type ChatTurn,
   type ExplainLevel,
 } from "../lib/gemini";
@@ -15,7 +16,7 @@ import { useSettings } from "../lib/settings";
 
 interface Props {
   /** Připraví výřez až při otevření karty. */
-  capture: () => Promise<Snippet>;
+  capture: () => Promise<Snippet & { answerKey: string | null }>;
   testTitle: string;
   isKey: boolean;
   /** Přišla rada k zadání; úloha se pak nepočítá do bodů. */
@@ -62,15 +63,18 @@ export const ExplainSheet: React.FC<Props> = ({
           turns.current,
           (t) => {
             if (ctl.signal.aborted) return;
-            setText(t);
-            helped.current();
+            const shown = visibleReply(t);
+          setText(shown);
+            if (shown) helped.current();
           },
           ctl.signal,
           { system: explainSystem(isKey) },
         );
         if (ctl.signal.aborted) return;
         answer.current = res.text;
-        setText(res.text);
+        const shown = visibleReply(res.text);
+      if (!shown) throw new Error("Odpověď přišla neúplná. Zkus to znovu.");
+      setText(shown);
       } catch (err) {
         if (ctl.signal.aborted) return;
         setError({
@@ -128,8 +132,8 @@ export const ExplainSheet: React.FC<Props> = ({
       <div className="sheet-body" ref={body} aria-live="polite" aria-busy={busy}>
         {missingKey ? (
           <p>
-            Pro radu od AI je potřeba Gemini API klíč. Vlož ho v Nastavení, uloží se jen v tomhle
-            zařízení.
+            Pro radu od AI je potřeba Gemini API klíč. V Nastavení se přihlas k účtu, který ho má
+            uložený, nebo vlož vlastní.
           </p>
         ) : error ? (
           <p>{error.message}</p>

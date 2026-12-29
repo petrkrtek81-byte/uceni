@@ -20,7 +20,7 @@ import { DoneCheck } from "../components/Icons";
 import { TestStrip } from "../components/TestStrip";
 import { findTest, fullTitle, type CermatTest } from "../lib/catalog";
 import { INK_COLORS, PEN_SIZES, type InkColor, type InkStroke } from "../lib/ink";
-import { capturePage, captureRegion, hasAnswers, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
+import { capturePage, captureRegion, docBase64, hasAnswers, importPdf, loadDoc, type LoadedDoc, type Rect } from "../lib/pdf";
 import { TEST_MAX, checkTest, markState, sumPoints, type TestResult } from "../lib/check";
 import { GeminiError } from "../lib/gemini";
 import { settingsStore, useSettings } from "../lib/settings";
@@ -351,8 +351,15 @@ const Viewer: React.FC<{
 
   const capture = useCallback(async () => {
     if (!explain || !loaded.current || !engine.current) throw new Error("Test ještě není načtený.");
-    return captureRegion(loaded.current, explain, engine.current.getStrokes());
-  }, [explain]);
+    const [snippet, answerKey] = await Promise.all([
+      captureRegion(loaded.current, explain, engine.current.getStrokes()),
+      // Bez klíče (třeba offline) poradí AI i tak, jen se může spíš splést.
+      !isKey && test.klic
+        ? docBase64(test.klic, AbortSignal.timeout(15_000)).catch(() => null)
+        : null,
+    ]);
+    return { ...snippet, answerKey };
+  }, [explain, isKey, test]);
 
   // ------------------------------------------------------ kontrola testu
   const stored = useResults()[test.id]?.value ?? null;

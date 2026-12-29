@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, X } from "lucide-react";
+import { accountName, loginEmail, saveAccountKey } from "../lib/account";
 import { STYLE_LABEL, listModels } from "../lib/gemini";
 import {
   DEFAULT_MODEL,
@@ -113,7 +114,7 @@ const Account: React.FC = () => {
       <div className="group">
         <div className="set-row">
           <span className="row-main">
-            <span>{user.email}</span>
+            <span>{accountName(user)}</span>
             <span className="row-sub" role="status">
               {SYNC_TEXT[sync]}
             </span>
@@ -128,18 +129,22 @@ const Account: React.FC = () => {
 
   const submit = async (register: boolean) => {
     if (!email.trim() || password.length < 6) {
-      setNote("Vyplň e-mail a heslo (aspoň 6 znaků).");
+      setNote("Vyplň jméno nebo e-mail a heslo (aspoň 6 znaků).");
+      return;
+    }
+    if (register && !email.includes("@")) {
+      setNote("Pro nový účet je potřeba e-mail.");
       return;
     }
     setBusy(true);
     setNote(null);
     try {
-      const creds = { email: email.trim(), password };
+      const creds = { email: loginEmail(email), password };
       const { data, error } = register
         ? await supabase.auth.signUp(creds)
         : await supabase.auth.signInWithPassword(creds);
       if (error) {
-        if (/invalid login/i.test(error.message)) setNote("E-mail nebo heslo nesedí.");
+        if (/invalid login/i.test(error.message)) setNote("Jméno nebo heslo nesedí.");
         else if (/already registered/i.test(error.message)) setNote("Tenhle účet už existuje, přihlas se.");
         else if (/not confirmed/i.test(error.message)) setNote("Nejdřív potvrď odkaz v e-mailu.");
         else if (!error.status) setNote(CONNECTION_TEXT.unreachable);
@@ -163,10 +168,10 @@ const Account: React.FC = () => {
       }}
     >
       <p className="help">
-        Bez účtu se vše ukládá v tomhle zařízení. S účtem se hotové testy a psaní přenesou i jinam.
+        Bez účtu se vše ukládá v tomhle zařízení. S účtem se hotové testy, psaní i Gemini klíč přenesou i jinam.
       </p>
-      <label htmlFor="acc-mail">E-mail</label>
-      <input id="acc-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <label htmlFor="acc-mail">Jméno nebo e-mail</label>
+      <input id="acc-mail" type="text" autoComplete="username" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} />
       <label htmlFor="acc-pass">Heslo</label>
       <input id="acc-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
       {note && <p role="status">{note}</p>}
@@ -292,6 +297,7 @@ const Data: React.FC = () => {
 
 export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const s = useSettings();
+  const user = userStore.use();
   const dialog = useRef<HTMLDialogElement>(null);
   const [key, setKey] = useState(s.geminiKey);
   const [models, setModels] = useState<string[]>([]);
@@ -302,9 +308,16 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     dialog.current?.showModal();
   }, []);
 
+  // Klíč z účtu se může načíst nebo po odhlášení zmizet i s otevřeným Nastavením.
+  useEffect(() => setKey(s.geminiKey), [s.geminiKey]);
+
   const saveKey = async () => {
     if (!key) {
-      updateSettings({ geminiKey: "" });
+      if (user && !(await saveAccountKey(user, ""))) {
+        setAiNote("Klíč v účtu se nepodařilo smazat. Zkus to znovu s internetem.");
+        return;
+      }
+      updateSettings({ geminiKey: "", keyFromAccount: false, deviceKey: "" });
       setAiNote("Klíč je smazaný.");
       return;
     }
@@ -312,8 +325,12 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     setAiNote("Ověřuji klíč…");
     try {
       setModels(await listModels(key));
+      if (user && (await saveAccountKey(user, key))) {
+        setAiNote("Klíč funguje a je uložený v účtu.");
+        return;
+      }
       setAiNote(
-        updateSettings({ geminiKey: key })
+        updateSettings({ geminiKey: key, keyFromAccount: false })
           ? "Klíč funguje a je uložený v tomhle zařízení."
           : "Klíč funguje, ale prohlížeč ho nedovolil uložit.",
       );
@@ -350,7 +367,10 @@ export const SettingsSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           >
             <label htmlFor="ai-key">Gemini API klíč</label>
             <Secret id="ai-key" value={key} placeholder="Vlož klíč z Google AI Studia" onChange={setKey} />
-            <p className="help">Zůstává jen v tomhle zařízení. Označená část testu se posílá do služby Google Gemini.</p>
+            <p className="help">{user
+                ? "Ukládá se do tvého účtu a po přihlášení funguje i jinde. "
+                : "Zůstává jen v tomhle zařízení. Když se přihlásíš, může být uložený v účtu. "}
+              Označená část testu se posílá do služby Google Gemini.</p>
             {aiNote && <p role="status">{aiNote}</p>}
             <div className="btn-row">
               <button type="submit" className="btn primary" disabled={checking || (!key && !s.geminiKey)}>

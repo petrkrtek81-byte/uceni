@@ -252,9 +252,11 @@ export interface Snippet {
   mimeType: string;
   regionText: string;
   pageText: string;
+  /** Je ve výběru vlastní psaní? */
+  hasInk: boolean;
 }
 
-/** Výřez pro AI: vždy černá na bílé, včetně vlastního psaní, plus text z PDF. */
+/** Výřez pro AI: vždy černá na bílé, vlastní psaní purpurově, plus text z PDF. */
 export async function captureRegion(
   doc: LoadedDoc,
   rect: Rect,
@@ -264,7 +266,17 @@ export async function captureRegion(
   const canvas = await renderRegion(doc, rect, ppu, "white").promise;
   const ctx = canvas.getContext("2d")!;
   ctx.setTransform(ppu, 0, 0, ppu, -rect.x * ppu, -rect.y * ppu);
-  drawStrokes(ctx, strokes, "white", rect);
+  drawStrokes(ctx, strokes, "white", rect, true, CHECK_INK);
+  const hasInk = strokes.some((s) =>
+    s.pts.some(
+      (x, i) =>
+        i % 3 === 0 &&
+        x >= rect.x &&
+        x <= rect.x + rect.w &&
+        s.pts[i + 1] >= rect.y &&
+        s.pts[i + 1] <= rect.y + rect.h,
+    ),
+  );
 
   const inside: string[] = [];
   const around: string[] = [];
@@ -292,10 +304,11 @@ export async function captureRegion(
     mimeType: "image/jpeg",
     regionText: tidy(inside, 3000),
     pageText: tidy(around, 6000),
+    hasInk,
   };
 }
 
-/** Barva psaní na stránkách pro kontrolu; v testech se nikde netiskne. */
+/** Barva psaní na obrázcích pro AI; v testech se nikde netiskne. */
 const CHECK_INK = "#d4008f";
 const CHECK_FRAME = "#0050ff";
 
