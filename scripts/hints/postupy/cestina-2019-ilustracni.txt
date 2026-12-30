@@ -1,0 +1,55 @@
+1|Slaměný a kameník mají jen jedno n.|Okolnosti byly čím dál nejasnější, od slova nejasný, jen jedno j.|Dvojjazyčný má dvě j: dvoj + jazyčný. Odpověď D.
+2|Poutníci se ptali, „kudy zde do městečka cesta jde“.|Pastýř ležel, ale nespal. Písek hodil Petr. O žíznivých ovcích text nemluví.|Odpověď D.
+3.1|Vzor žena: rod ženský na -a, dvě slabiky.|Pastýř – pást – pastva.|Odpověď je pastva.
+3.2|Vzor hrad: mužský neživotný, dvě slabiky.|Slovo – slovník.|Odpověď je např. slovník.
+3.3|Vzor jarní: přídavné jméno na -í, dvě slabiky.|Louka – luční.|Odpověď je luční.
+4.1|Báseň vypráví příběh: přišli, ptali se, potrestali.|Má děj, je to epika.|Odpověď ANO.
+4.2|První sloka: jdouce – louce.|Poslední sloka: chlapisku – písku. Stejně je to i v ostatních.|Odpověď ANO.
+4.3|Zkontroluj konce veršů: čas, jde, jen, prst, vši.|V každé sloce aspoň jeden je.|Odpověď ANO.
+4.4|Přirovnání má slovo jako.|„Hojná jako zrnka písku.“|Odpověď ANO.
+5|Citově zabarvené slovo ukazuje pocit mluvčího.|Chlapisko je zveličelé, zvířátka jsou zdrobnělá.|Odpověď C.
+6|Projdi podstatná jména: po chlapisku (6.), zvířátka (1.), písku (2.), mají vši (4.).|Na otázku komu, čemu neodpovídá žádné.|Odpověď B.
+7|Projdi text a slova si zdůvodni.|Venčili koho, co? Psy, 4. pád. Stěží má s-.|Brýle se rozbily: rod ženský, -y. Rozumný dává rozumnější.|Odpověď: psy, stěží, rozbily, rozumnější.
+8.1|Nejstarší kruh je z roku 3100 př. n. l.|To je asi pět tisíc let.|Odpověď NE.
+8.2|Známky choroby má „velké množství“ ostatků.|Všechny to tedy nejsou.|Odpověď NE.
+8.3|Bylo to naopak: otřesy způsobily, že kameny padaly.|Příčina a následek jsou prohozené.|Odpověď NE.
+8.4|Vědci jeho názory „většinou nepovažují za seriózní“.|Většinou je víc než jeden.|Odpověď NE.
+9|Hledáš tvrzení, které neplatí.|„Nejvyšší vrstva kněží“ = nejvýznamnější, ne nejdelší na výšku.|Odpověď A.
+10|„Vybudovali ji druidi“, tedy keltští kněží.|Prokázalo se ale, že stavba byla hotová o 1000 let dřív, než Keltové přišli.|Odpověď B.
+11|Dvojhláska je ou, au nebo eu v jedné slabice.|Restaurován: au. V teorii a používání dvojhláska není.|Odpověď C.
+12|Přísudek jmenný se sponou má je a k němu jméno.|„Je museli zasadit“: je tu znamená ty kameny, zájmeno. Přísudek je slovesný.|Odpověď B.
+13.1|Přívlastek změň na větu se slovem který.|Kruh vytvořený z kamenů: kruh, který je vytvořen z kamenů.|Odpověď: Nejznámější částí Stonehenge je kruh, který je vytvořen z několikatunových stojících kamenů.
+13.2|Souřadné souvětí má aspoň dvě věty hlavní vedle sebe.|„Existují různé teorie, žádná z nich však nebyla potvrzena.“|Ostatní mají jen jednu větu hlavní. Odpověď: jedno.
+14.1|Začátek představí Jaromila a jeho maminku.|Chce ho dát rovnou do druhé třídy.|Patří sem část C.
+14.2|Část C končí tím, že začala jednat.|„Když získala povolení“, Jaromil šel mezi starší. Sklidil potlesk.|Patří sem část E.
+14.3|Část E končí potleskem publika.|„Záhy však zjistil, že za publikem číhá jiné.“ U zubaře mluví se spolužákem.|Patří sem část A.
+14.4|Část A končí rozhovorem v čekárně.|„Jeden pán naslouchá.“ Jaromil sní, že je ministr.|Patří sem část D.
+14.5|Část D končí představami ministra školství.|„Prázdniny by trvaly deset měsíců.“|Patří sem část B.
+15.1|Nebývalý má ý (být), zmíněné má jen jedno n na konci.|Čárka za vedlejší větou je správně.|Odpověď ANO.
+15.2|Vonný má dvě n (vůně, von + ný): z vonných.|V textu je „voných“.|Odpověď NE.
+15.3|Výskot a výskat mají ý.|Vedlejší věta je oddělená čárkami z obou stran.|Odpověď ANO.
+15.4|Myslivna má y, proslulý hrabě je správně.|Švábi se rozmnožili: životný, -i.|Odpověď ANO.
+16.1|Oxymóron: slova, která se navzájem vylučují.|Skromná pýcha: pyšný člověk skromný není.|Odpověď B.
+16.2|Apostrofa oslovuje věc v 5. pádě.|„Jazyku český, jsi krásný.“|Odpověď D.
+16.3|Synekdocha: část místo celku.|„Nebyla tam ani noha“ = nebyl tam žádný člověk.|Odpověď C.
+17.1|Kdo někoho chce získat, slibuje hezké věci.|Říká se: když ptáčka lapají, pěkně mu zpívají.|Odpověď: ptáčka.
+17.2|Kdo si nenechá poradit, tomu se pomoct nedá.|Říká se: komu není rady, tomu není pomoci.|Odpověď: rady, pomoci.
+18.1|Kobyla ržála, protože Pištík chodil po zadních.|Pištík učil ovce nové písni.|Odpověď ANO.
+18.2|Zvířata „chtěla začít protestovat“.|Ovce začaly bečet, takže k tomu nedošlo.|Odpověď NE.
+18.3|Napoleon bič držel, zdůrazňoval jím moc.|Že by jím ostatní poháněl, text neříká.|Odpověď NE.
+18.4|Ovce, prase, kůň, pes, kohout: pět druhů.|Jméno mají Pištík a Napoleon (prasata) a Lupina (kůň). To jsou dva druhy.|Odpověď ANO.
+19|Hledáš tvrzení, které neplatí.|„Ovce tam zůstaly“: kde? Opak je tady nebo tu.|Sem odpovídá na otázku kam. Odpověď A.
+20|Je: vidím je i on je. Bez: bez práce i keř bez. Kolem: šel kolem i s kolem.|Některým je vždycky jen zájmeno.|Odpověď D.
+21|Zkoušej „bude“: bude vrátit a bude zaslechnout nejde, obě jsou dokonavá.|Bude utíkat, bude pozorovat, bude následovat jde.|Odpověď B.
+22|„Přikázal, aby nocovaly venku“: přikázal co? Předmětná.|„Uviděla, proč kobyla vyvádí“: uviděla co? Předmětná.|Odpověď A.
+23|Rozděl na slabiky a hledej tu bez samohlásky.|Od-ve-dl (l), smr-ko-vé-ho (r), tr-pě-li-vě (r).|Odpověď: odvedl, smrkového, trpělivě.
+24.1|Přídavná jména: cizích, vyjadřujících, husí.|Všechna tři jsou podle vzoru jarní.|Odpověď F.
+24.2|Přídavná jména: ryzího, zvláštní.|Obě jsou měkká.|Odpověď C.
+24.3|Přídavná jména: kočičí, zraněné, olizující.|Zraněný je tvrdé, ostatní dvě měkká.|Odpověď E.
+24.4|Přídavná jména: bezcitní, šestiměsíční.|Bezcitný je tvrdé, šestiměsíční je měkké.|Odpověď B.
+25|V soutěži „překvapení diváci v sále sledovali jeho tvorbu“.|Že je jediný nebo že vymyslel název mouky, text neříká.|Odpověď C.
+26|Hledej oslovení čtenáře.|První: sledujete reklamy? Třetí: poodhalí vám. Čtvrtý: i vy se můžete ponořit.|Ve druhém odstavci žádné není. Odpověď C.
+27|Hledej jiné názvy pro Prahu.|„Památky české metropole“ a „příběh stověžatého města“.|Odpověď: česká metropole, stověžaté město.
+28|Spočítej přísudky: trvá, malují. Jsou dvě věty.|„Které trvá čtyřicet minut“ je vedlejší, „umělci malují“ hlavní.|Odpověď A.
+29|„Hudba známých skladatelů“ = to, co zní.|Kapela jsou lidé, kteří hrají.|Odpověď B.
+30|Vířit vodu má í: vířivky.|V textu je „výřivky“.|Odpověď D.

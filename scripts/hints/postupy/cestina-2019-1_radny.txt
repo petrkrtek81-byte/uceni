@@ -1,0 +1,54 @@
+1|Viklat se = kývat se, měkké i.|V textu je „vyklal“.|Ostatní věty jsou správně, odpověď D.
+2|„Gandalf, ten se všemi dovedl mluvit.“|Elf neumírá sám od sebe, v Khazad-dûm Gandalf bojoval a skrýší jen prošel.|Odpověď A.
+3|Kontrast: dvě věci stojí proti sobě.|Hojící = uzdravuje, smrtící = zabíjí.|Odpověď A.
+4.1|Text je rozdělený do veršů a má rýmy.|Je to báseň, ne próza.|Odpověď NE.
+4.2|Báseň o vymyšlené postavě z knihy patří do umělecké literatury.|Nic odborného ani zprávu nepodává.|Odpověď ANO.
+4.3|Verše se rýmují střídavě: byl – vytratil, krok – slov.|Sudý verš se rýmuje až s dalším sudým, ne s hned následujícím.|Odpověď NE.
+4.4|Vytleskej: Od již-ních hor v Se-ver-ní říš je osm.|Ostatní tři verše mají taky osm.|Odpověď ANO.
+5.1|Vzor mladý: přídavné jméno na -ý, tři slabiky.|Přítel – přátelský.|Odpověď je přátelský.
+5.2|Vzor stavení: rod střední na -í, tři slabiky.|Břeh – pobřeží.|Odpověď je např. pobřeží.
+6|Řekni si úsek běžným pořadím.|„O hůl se trnitou opíral“ by běžně bylo „opíral se o trnitou hůl“.|Ostatní mají běžné pořadí. Odpověď A.
+7|Skončit má s-.|Zticha má z-, stěží má s-.|Pořadí s – z – s, odpověď B.
+8.1|Nejmenší z 19 ostrovů má 1,04 km², ostatní víc.|19 · 1,04 = 19,76, celek je tedy větší než 19.|Odpověď ANO.
+8.2|Želv tam „žily statisíce“.|Statisíce je několik set tisíc, ne přesně sto.|Odpověď NE.
+8.3|Zobáky se vyvíjely dávno před Darwinem.|On si rozdílů jen všiml.|Odpověď NE.
+8.4|Po návratu mu trvalo „více než dvacet let“, než vše pochopil.|Přesně dvacet let před knihou to tedy nebylo.|Odpověď NE.
+9|Vzor růže: rod ženský na -e nebo -ie.|V populacích (populace), k evoluci (evoluce), teorii (teorie).|Odpověď: populacích, evoluci, teorii.
+10|„Rozdíly mají souvislost s podmínkami“ = jsou s nimi spojené.|Nález = nalezená věc, dostupný = dá se k němu dostat, drobný = malý.|Odpověď B.
+11|„Jsou jediným místem, kde na severní polokouli žijí tučňáci ve volné přírodě.“|Jiné takové místo tedy není.|Text to říká, nepopírá. Odpověď D.
+12|Rozvitý podmět má u sebe další slovo.|Jiné pěnkavy, jeho myšlenky, znaky zajišťující přežití: rozvité.|Organismy stojí samy. Odpověď C.
+13|„Rozdíly mezi želvami“: mezi kým? Je to předložka.|Během je tu předložka, přesvědčení podstatné jméno, ukusující přídavné jméno.|Odpověď C.
+14|Projdi text a slova si zdůvodni.|Učitel je vzor muž: s učiteli. Účinný dává neúčinné, dvě n.|My jsme ozdobili, má i jako zdobit. Samozřejmý dává samozřejmě.|Odpověď: učiteli, neúčinné, ozdobili, samozřejmě.
+15.1|Zájmeno zastupuje jméno nebo na něj ukazuje.|O ničem.|Jedno zájmeno, odpověď C.
+15.2|Zájmena: žádný, svou.|Jsou dvě.|Odpověď D.
+15.3|Zájmena: tuto, její, všichni.|Jsou tři.|Odpověď E.
+15.4|Zájmena: ten, jeho, nikdo, nás.|Jsou čtyři.|Odpověď B.
+16.1|Začátek vysvětlí, proč často shání taxi.|Autobus mu ujede.|Patří sem část B.
+16.2|Část B končí sháněním taxi.|„Pro tyhle případy je dobré mít svého taxikáře.“ Zavolá Otrubovi.|Patří sem část A.
+16.3|Část A končí tím, že taxík čeká.|„Řidič četl nějakou knihu.“ Má ilustrace.|Patří sem část E.
+16.4|Část E končí ilustracemi.|„Hezký obrázky to má.“ Řidič pak řekne „dvě děvčata a ta si myslila“.|Patří sem část D.
+16.5|Část D končí spisovným tvarem myslila.|„Tím mě dostal. Správnou koncovku už neuslyšíte.“|Patří sem část C.
+17.1|Při velké změně to odnesou i nevinní.|Říká se: když se kácí les, lítají třísky.|Odpověď: třísky.
+17.2|Přesvědčování nemá žádný účinek.|Říká se: jako hrách na stěnu házet.|Odpověď: hrách.
+18.1|Řehořík je „jeho mladší syn“.|Mladší může být jen vedle staršího, děti jsou aspoň dvě.|Odpověď ANO.
+18.2|Zprávy ukazovaly město bez zločinců.|„Ve skutečnosti zde zločinnost jen kvetla.“|Odpověď ANO.
+18.3|Bylo to naopak: majitel restaurace platil Samsovi.|Úplatky bral hygienik.|Odpověď NE.
+18.4|Vzkaz má „každých pár minut problesknout na zlomek vteřiny“.|O krátkých pořadech nic není.|Odpověď NE.
+19|Spočítej přísudky v každém větném celku.|Souvětí má dva přísudky, druhá věta jen jeden.|Souvětí ze dvou vět a věta jednoduchá, odpověď A.
+20|Ironie říká opak toho, co si mluvčí myslí.|„Víte dobře, jak nám na dodržování zákonů záleží“: radní zákony porušují.|Odpověď D.
+21|Odděl předpony. V úseku C ji má jen vy-rovnala.|A: vy-sněné, po-volení. B: roz-hodl, do-kázat. D: u-viděl, na-depsaný.|Odpověď C.
+22|Citově zabarvené slovo ukazuje pocit mluvčího.|Banda zlotřilých radních: hanlivě o skupině lidí.|Zklamal, kanalizace a prokousal jsou neutrální. Odpověď D.
+23|Je tam by: podmiňovací způsob. Děti samy přijdou: činný rod.|Bude přijít říct nejde: dokonavý vid.|Odpověď: podmiňovací, činný, dokonavý.
+24.1|Co poničila vichřice? Kabely, 4. pád, -y.|Vichřice se přehnala: předpona pře- je správně.|Odpověď ANO.
+24.2|Motocykly parkovaly: neživotné, -y. Davy se sešly: taky.|Cizích a příležitosti jsou správně.|Odpověď ANO.
+24.3|Objednat má předponu ob a kořen jedn: objednávám.|V textu je „obědnávám“.|Odpověď NE.
+24.4|Firmy i podnikatelé uvítali: je tam mužský životný, -i.|V textu je „uvítaly“.|Odpověď NE.
+25.1|Krátký vtipný text s pointou.|To je anekdota.|Odpověď E.
+25.2|Smutná báseň s tragickým koncem.|To je balada.|Odpověď C.
+25.3|Dlouhý příběh bez veršů s hlavním dějem a odbočkami.|To je román. Epos má verše.|Odpověď B.
+26.1|Kdo nebo co není výzvou? Hra.|Není výzvou je přísudek jmenný se sponou.|Podmět: hra, přísudek: není výzvou.
+26.2|Kdo nebo co byla zpochybněna? Existence.|Odborníků a hry nejsou v 1. pádě.|Podmět: existence, přísudek: byla zpochybněna.
+27|Domněnku poznáš podle slov jako pravděpodobně.|Socha „je pravděpodobně dílem umělkyně“.|Ostatní text uvádí jako fakt. Odpověď B.
+28|Hledáš tvrzení, které neplatí.|O varování před sochou s určitým rokem text nic neříká, varuje se před hrou a panikou.|Hra se šířila o dva roky po roce 2016, Modrá velryba byla 2017. Odpověď D.
+29|„Tak děsivé, že vystraší“: jak moc děsivé? Měrová.|„K názoru, že šlo o tah“: k jakému názoru? Přívlastková.|Odpověď B.
+30|„Ublíží jejich blízkým“ = rodině a přátelům.|Daleký opak rodiny není.|Odpověď C.

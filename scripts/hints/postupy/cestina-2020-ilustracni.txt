@@ -1,0 +1,56 @@
+1|Havran dává havraní, vzor jarní, jen jedno n.|V textu je „havranní“.|Ostatní věty jsou správně, odpověď A.
+2|Hledáš, co v textu není.|Umění má oslavenec rád, bitva se mu nelíbí a ptá se, proč dal tulipán pod obraz.|Že by byl zklamaný z jediného gratulanta, nepíše. Odpověď D.
+3|„Pověsil jsem si bitvu do pokoje.“ Bitva pověsit nejde.|Myslí tím obraz bitvy, jen ho pojmenoval podle toho, co na něm je.|Odpověď C.
+4.1|Text má verše a rýmy a vyjadřuje pocity.|Je to báseň, tedy umělecká literatura.|Odpověď NE.
+4.2|První sloka: a, a, je. To jsou tři verše.|Druhá sloka: a, jó, pak. Taky tři.|Je jich stejně, ne víc. Odpověď NE.
+4.3|Liché verše: Olda – Marolda.|Sudé verše: tulipán – Lipan.|Odpověď ANO.
+4.4|Vytleskej: Když vý-střel pad-ne je pět.|Ži-vo-tu ne-svěd-čí je šest.|Stejné tedy nejsou. Odpověď NE.
+5.1|Vzor žena: rod ženský na -a, dvě slabiky.|Hrozná – hrozit – hrozba.|Odpověď je např. hrozba.
+5.2|Vzor pán: mužský životný, dvě slabiky.|Svědčit – svědek.|Odpověď je např. svědek.
+5.3|Vzor hrad: mužský neživotný, tři slabiky.|Zem – pozemek.|Odpověď je např. pozemek.
+6|„Tulipán vadne“: kdo, co, 1. pád. „Neprospívá tulipánům“: komu, čemu, 3. pád.|Přinesl tulipán, postavil tulipán, nechal tulipán: koho, co, třikrát 4. pád.|Odpověď A.
+7|Napětí je od napnout: ě.|Objezd má předponu ob a kořen jezd: je. Oběť má ě.|Pořadí ě – je – ě, odpověď B.
+8.1|Skruž se ptá: „Vy jste ten duch, jehož příchod mně byl oznámen?“|Věděl to tedy předem.|Odpověď ANO.
+8.2|„Skruž vyděšeně zaúpěl: spadnu na zem.“|Strach dal duchovi najevo.|Odpověď ANO.
+8.3|Dětství tam trávil Skruž: „Tady jsem byl malý kluk!“|Připomněl mu to duch, ne naopak.|Odpověď NE.
+8.4|Skruž slyšel, „jak si všichni přejí veselé Vánoce“, tedy navzájem.|Jemu nikdo nepřál.|Odpověď NE.
+9.1|Rozkazovací způsob někoho vyzývá.|Duch říká: „Vstaň, půjdeš se mnou!“|Odpověď: vstaň.
+9.2|Hledej výzvu ve druhé části.|„Pojďme dál.“|Odpověď: pojďme.
+10|Hledáš tvrzení, které neplatí.|„Město zmizelo a s ním i tma“: s čím? S městem, ne se Skružem.|Odpověď C.
+11|„Lehký dotek“ = jemný, skoro necítit.|Ostré světlo = silné, tichý hlas = málo slyšet, špatné počasí = nepříznivé.|Odpověď D.
+12|Předložka stojí před podstatným jménem a určuje pád.|„Uprostřed polí“: uprostřed čeho? Polí.|„Rozhlédl se kolem“: kolem stojí samo, je to příslovce. Odpověď C.
+13|Neshodný přívlastek se s podstatným jménem neshoduje v pádě.|Jména koho? Lidí.|Růžové, jediná a zavřenýma jsou shodné. Odpověď A.
+14|Uplynout je od plynout, má y.|V textu je „uplinulo“.|Odpověď B.
+15.1|Začátek: bouře ustala a oni vylezli z člunů.|Zatím jen zjistí, že žijí.|Patří sem část B.
+15.2|Část B končí tím, že jsou promrzlí.|Lehnou si na břeh a dva jdou pro dříví.|Patří sem část E.
+15.3|Část E končí tím, že Fiona s Horácem odešli.|„Zatímco jsme čekali, až se ti dva vrátí.“|Patří sem část C.
+15.4|Část C končí zjišťováním, o co přišli.|„Byl to neradostný seznam.“ Na konci jsou konzervy.|Patří sem část A.
+15.5|Část A končí konzervami.|„Snad ještě budou k jídlu.“ Pak našli kufr.|Patří sem část F.
+15.6|Část F končí těžkým kufrem.|„Otevřeli jsme jeho kovové zámky“: zámky kufru.|Patří sem část D.
+16|Kdo, co se sešli? Proslulí vědci, 1. pád. Proslulý končí na ý, vzor mladý.|Probrali koho, co? Další postup, 4. pád. Další končí na í, vzor jarní.|Odpověď: proslulí 1. pád, vzor mladý, další 4. pád, vzor jarní.
+17.1|Kdo nalezl? Já, v textu to není: podmět nevyjádřený.|Nalezl jsem je přísudek slovesný.|Odpověď D.
+17.2|Nález má u sebe další slova: rozvitý podmět.|Byl zklamáním je přísudek jmenný se sponou.|Odpověď A.
+17.3|Co zaskočilo? Bouřky a krupobití: několikanásobný podmět.|Zaskočily je přísudek slovesný.|Odpověď F.
+17.4|Kamarádi ze třídy: rozvitý podmět.|Pomohli je přísudek slovesný.|Odpověď B.
+18|Projdi text a slova si zdůvodni.|Nouze je vzor růže: v nouzi. Známý dává nejznámější, bez n před m.|S penězi má měkké i. Strávit čas má s-.|Odpověď: nouzi, nejznámějších, penězi, strávené.
+19.1|7. století př. n. l. je před naším letopočtem.|To je víc než 2 600 let, ne sedm set.|Odpověď NE.
+19.2|„Někteří pěšky až z Athén, jiní po moři do přístavu.“|Druzí tedy přes Athény nešli.|Odpověď NE.
+19.3|Otázka byla napsaná na destičce.|Ve verších byla až odpověď.|Odpověď NE.
+19.4|Řekla jen, že padne velká říše, ale ne která.|Padla Kroisova.|Odpověď NE.
+20|Domněnku poznáš podle slov jako údajně nebo prý.|„Do transu se přiváděla údajně žvýkáním listů.“|Ostatní text uvádí jako fakt. Odpověď A.
+21|„Zničil vlastní království“ = své. Opak je cizí.|Odsud a odtud znamená skoro totéž, blízký a nedaleký taky.|Odpověď D.
+22|Spočítej přísudky. První: přicházely. Druhá: kladli.|V každé je jen jeden, čárky jsou tu jen u přívlastků a spojky jak – tak.|Obě jsou věty jednoduché, odpověď B.
+23.1|Pomnožné jméno má jen množné číslo.|„Z úst jí vycházely zvuky“: ta ústa, i když jsou jedna.|Odpověď: úst.
+23.2|Pomnožné jméno má jen množné číslo.|„Nahlédnout do dějin“: ty dějiny.|Odpověď: dějin.
+24.1|Stovky zamířily a trhy se konaly: -y je správně.|Ranních má dvě n (ráno).|Odpověď ANO.
+24.2|Kdo, co jsou součástí? Drahokamy, 1. pád neživotný, -y.|V textu je „drahokami“.|Odpověď NE.
+24.3|Se mnou má mn, jarní prázdniny jsou správně.|Přátelé odmítli: životný, -i. S nejlepšími přáteli taky.|Odpověď ANO.
+24.4|Sychravý má y.|V textu je „sichravému“.|Odpověď NE.
+25|Sýr „se řítí rychlostí až 112 kilometrů za hodinu“.|15 000 lidí se jen dívalo. Závodník dorazí druhý po sýru, mezi lidmi je první.|Odpověď D.
+26|„Přítomných diváků“ = těch, kteří tam byli.|Současný je dnešní, to se tu nehodí.|Ostatní dvojice vyměnit jde. Odpověď A.
+27|Soutěží se v kom, v čem? 6. pád.|Ve čtyřech kategoriích.|Odpověď D.
+28|Zlomenina má jen kořen lom.|Sto-letí, čtyř-kilový a každo-ročně jsou složené ze dvou slov.|Odpověď C.
+29|Převezli kam? Do nemocnice: příslovečné určení místa.|Koná se navzdory čemu? Přes zákaz: příslovečné určení přípustky.|Odpověď: do nemocnice je určení místa, přes zákaz je určení přípustky.
+30.1|Báseň vypráví, co se stalo: vyjeli, vešli, viděli.|Má děj, je epická.|Odpověď B.
+30.2|Báseň mluví o pocitech, děj nemá.|Je lyrická a psaná ve verších.|Odpověď A.
+30.3|Před každou řečí je jméno postavy: divadelní hra.|Nemá verše, je to próza s dialogem.|Odpověď E.
