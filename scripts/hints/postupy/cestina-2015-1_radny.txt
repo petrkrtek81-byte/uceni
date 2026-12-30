@@ -1,0 +1,52 @@
+1|Díval se na koho, co? Na sousedovy koně, 4. pád. Ukaž si na ty: ty koně, píše se y.|Ve větě je „sousedovi“, to je chyba.|Rodiče Martinovi a manželé Hložkovi (ti) jsou 1. pád, hokejistovi je 3. pád. Odpověď A.
+2|Podle slovníku: 2. pád Korey nebo Koreje, 3. a 6. pád Koreji, 4. pád Koreu, 7. pád Koreou nebo Korejí.|Kritika koho, čeho? Koreje, 2. pád. To sedí.|A) navštívit Koreu, B) v Koreji, D) vypomohli Koreji. Odpověď C.
+3|Strávit potravu má předponu s-.|Ve větě je „ztrávit“, to je chyba.|Zpustlý, zkroucený i zprostit jsou správně, odpověď D.
+4.1|Kdo má kašel? Já.|Podmět není napsaný, ale víš, kdo to je. Věta je dvojčlenná.|Odpověď ANO.
+4.2|Kdo, co bolí? Věta to neříká, jen kde.|Podmět chybí a nejde doplnit. Věta je jednočlenná.|Odpověď NE.
+4.3|Co třeští? Hlava.|Podmět tu je, věta je dvojčlenná.|Odpověď ANO.
+4.4|Kdo se necítí dobře? Já.|Podmět je nevyjádřený, ale víš, kdo to je. Věta je dvojčlenná.|Odpověď ANO.
+5.1|Zuzana zveličuje maličkosti.|Dělat z malého velké = dělat z komára velblouda.|Odpověď E.
+5.2|Karolína se předem vzdává.|Vzdát to = házet flintu do žita.|Odpověď A.
+5.3|Petr pořád čeká to nejhorší a straší ostatní.|To je malovat čerta na zeď.|Odpověď B.
+6|Smést z paluby = shodit dolů, předpona s-. Zmizela v hloubi moře: hloub je jako píseň, na konci i.|Jediný má jen jedno n. Zamířit je od mířit, měkké i.|Strnout hrůzou = ztuhnout, předpona s-.|Odpověď: smetla, hloubi, jediný, zamířil, strnul.
+7|V novinách se hledá nabídka zaměstnání nebo prodej auta.|Takový krátký text je inzerát.|Odpověď: inzerát.
+8|Gradace: děj nebo význam postupně sílí.|Poprvé žáci zvedli hlavy, podruhé se dokonce naklonili dopředu.|V ostatních úsecích se nic nestupňuje, odpověď C.
+9|Citoslovce je „ehm“, nespisovné je „štyry“ a cizího původu je třeba „praktické“.|Zdrobnělina (jako domeček, slovíčko) tam žádná není.|Neodpovídá tedy B, odpověď B.
+10|Obchodní dopis má být věcný a zdvořilý.|„S pozdravem“ je běžné zakončení.|Ostatní věty jsou moc osobní nebo urážlivé, odpověď A.
+11.1|Když se žáci vylekali, úsměv mu pohasl a uklidňoval je.|Vyděsit je tedy nechtěl, byl překvapený.|Odpověď NE.
+11.2|Zaměstnání, automobil a vysavač jsou jen příklady.|Profesor řekl „prostě jakýkoli“.|Odpověď NE.
+11.3|Slečna Mitnicková řekla jen, že se „Vaše šťastná“ nehodí.|Nic lepšího nenavrhla.|Odpověď NE.
+11.4|Spokojený byl, výsledky byly „zdařilejší“, než doufal.|Text slečny Kipnisové ale za nejlepší neoznačil, jen ho četla první.|Odpověď NE.
+12|Hledej slovesa, kde před kořenem stojí dvě předpony.|Ne-roz-zářily, po-u-kázal, za-u-važovala.|Odpověď: nerozzářily, poukázal, zauvažovala.
+13|A) „Salome, netanči“ je oslovení. B) „ďábel i beránek“ je kontrast.|C) „ústa jak upíru“ je přirovnání.|V šesté sloce se žádná věc nechová jako člověk, personifikace tam není. Odpověď D.
+14|Čtvrtá sloka: ubývá – usmívá, žít – použít, stát – štkát, napadlo – říkadlo, tvoří se – míse. Každý verš má dvojici.|A) v páté sloce jsou šestislabičné verše čtyři. B) bez slovesa jsou čtyři verše (třikrát Salome a „ústa jak upíru“).|C) deset veršů mají jen dvě sloky, první a čtvrtá. Odpověď D.
+15|„Všeho lze použít pro dobrý stát.“|Znamená to: když je cíl dobrý, smí se použít jakýkoli způsob.|To říká „účel světí prostředky“, odpověď B.
+16.1|Začátek představí postavu: „Byl jeden student…“|Dozvíš se, že telefonuje cizím lidem.|Patří sem část D.
+16.2|„Představoval se jako dozorčí úředník“ popisuje, jak to dělal.|Končí majitelem čísla „to a to“.|Patří sem část A.
+16.3|„Jmenoval se Eduard Kohoutek“: to je ten majitel.|Začíná rozhovor otázkou „Je doma pan Slepička?“|Patří sem část C.
+16.4|„Ó nikoliv!“ je odpověď na tu otázku.|Končí otázkou „Máte rád vajíčka?“|Patří sem část E.
+16.5|„Vejce nenávidím“ odpovídá na otázku o vajíčkách.|Student zavěsí a těší se na další pátek.|Patří sem část B.
+17.1|Kdo se bojí, je strašpytel: strach + pytel.|Pytel je vyjmenované slovo, píše se y. V textu je „strašpitel“.|Odpověď NE.
+17.2|Nevyzpytatelný je od zpytovat, píše se y.|Osiřel i raném (jedno n) jsou správně.|Odpověď ANO.
+17.3|Bytelný znamená pevný, je příbuzný se slovem být, píše se y.|V textu je „bitelnější“.|Odpověď NE.
+17.4|Bytná je příbuzná s bytem, vysmýčit s vyjmenovaným slovem smýkat.|Neoplývala je od plynout, všechno je správně.|Odpověď ANO.
+18|„Mohla přesáhnout i 50 tun“: i zdůrazňuje velké číslo, tedy až 50 tun.|„Odpovídala i anatomie“: přidává další věc, tedy také anatomie.|Však, ale a naopak by význam změnily, odpověď A.
+19|Složené slovo má dva kořeny.|Býl-o-žravci, čtyř-podlažních, druh-o-hor.|V úseku D žádné slovo ze dvou kořenů není, odpověď D.
+20|Druhohorní ještěři: jací? Přídavné jméno. Zobrazováni jak? Většinou: příslovce.|Neboť spojuje věty (= protože): spojka.|Aby je voda nadnášela: koho? Je zastupuje obry, je to zájmeno.|Odpověď: druhohorní – přídavné jméno, většinou – příslovce, neboť – spojka, je – zájmeno.
+21|Visutý most visí, píše se měkké i.|V úseku B je „vysutého“, to je chyba.|Spásání, zvyklé i obratle jsou správně, odpověď B.
+22|Text popisuje, jak sauropodi žili a vypadali, a říká, co vědci zjistili.|Nálezy jen zmíní, příběh o nich nevypráví.|Neodpovídá tedy B, odpověď B.
+23.1|V roce 1985 byly objeveny „neúplné“ pozůstatky.|O kompletní kostře text nemluví.|Odpověď NE.
+23.2|„Ocas měl kratší než ostatní sauropodi, ale hlavu měl stejně malou.“|Tvrzení říká totéž jinými slovy.|Odpověď ANO.
+23.3|Krk a očnice naopak podporovaly představu, že žili ve vodě.|Že žili na suché zemi, prokázaly zuby.|Odpověď NE.
+23.4|Text uvádí dva odhady: šest slonů, podle některých až deset.|Že by to pozdější výzkum jednoznačně prokázal, tam není.|Odpověď NE.
+24.1|Trpný rod: někdo je objevil, ony nic nedělaly.|Ve druhém odstavci: pozůstatky „byly objeveny“.|Odpověď: byly objeveny.
+24.2|Vzor píseň: ta nesnáz, bez té nesnáze, ženský rod na souhlásku.|Bez koho, čeho? Bez nesnází, 2. pád množného čísla.|Odpověď: nesnází.
+25.1|Ozývaly se odkud? Ze sklepa.|Otázka odkud ukazuje na místo.|Odpověď C.
+25.2|Poslouchal jak? Se zaujetím.|Otázka jak ukazuje na způsob.|Odpověď F.
+25.3|Nevyhrál proč? Kvůli malému sebevědomí.|Otázka proč ukazuje na příčinu.|Odpověď E.
+25.4|Procházely cenzurou kdy? Před zveřejněním.|Otázka kdy ukazuje na čas.|Odpověď B.
+26|Odpověď začíná „Samozřejmě ano“ a popisuje dva způsoby nákupu na splátky.|Otázka tedy zní, jestli to vůbec jde.|Na otázku D by „ano“ nesedělo, protože varianty jsou dvě. Odpověď A.
+27|Ve jménu Česká republika je velké jen první písmeno.|V části A je „České Republiky“, to je chyba.|Pyrenejský poloostrov, Krušné hory i Niagarské vodopády jsou správně, odpověď A.
+28|Ptej se kdo, co a najdi sloveso.|Popluje co? Titanic. Nápad dostal kdo? Student. Háček má co? Plán. Vyšla by co? Stavba.|Odpověď: Titanic, student, plán, stavba.
+29|Domněnka: autor si není jistý.|Prozradí to slovo „zřejmě“ v úseku C.|Ostatní úseky jsou jisté, odpověď C.
+30|A) chybí čárka za „projektu“. B) chybí čárka před „ale“.|D) „Pracovat s novým programem“ není věta, čárka tam nepatří.|V části C čárka odděluje vedlejší větu s „pokud“, to je správně. Odpověď C.
