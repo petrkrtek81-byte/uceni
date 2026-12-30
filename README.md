@@ -37,6 +37,7 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 - **Náhradní úloha** je úloha stejného druhu z jiného testu (`public/odpovedi/druhy.json`). Odpověď na ni se nikam neukládá.
 - **Kontrola psaní s AI** pošle zvolené AI obrázky stran i s vlastním psaním a oficiální klíč. Body sčítá aplikace. Úlohy, ke kterým AI radila, se nepočítají a po kontrole jsou žluté (dobře) nebo červené (špatně). Výsledky a místa s radou se synchronizují přes tabulku `test_annotations` jako řádky `<test>--vysledek` a `<test>--rady`.
 - **Rady bez AI:** po označení se podle polohy na stránce najde úloha a hned se ukáže připravená rada. Rady na míru jsou v `scripts/hints/matematika-*.txt`, ostatní úlohy mají radu podle typu otázky z `scripts/hints/pravidla.py`. Po úpravě spusť `python3 scripts/hints/build.py` (potřebuje `pdftotext`). AI se spouští až tlačítkem.
+- **Celé postupy bez AI:** tlačítko „Ukaž celý postup“ u rady a „Ukázat celý postup“ ve výsledcích. Jsou ke každé úloze všech testů v `scripts/hints/postupy/<test>.txt`, jeden řádek na úlohu: `id|krok|krok`. Každý krok končí tečkou. `build.py` ohlásí, když postup chybí nebo v něm není výsledek z klíče (slovní odpovědi v češtině nekontroluje).
 - **Reklama** se ukazuje jen při čekání na AI a je vypnutá, dokud je `public/reklama.json` prázdný seznam. Zapneš ji položkou `[{"text": "Text reklamy", "odkaz": "https://…", "obrazek": "reklama/obrazek.png"}]`; obrázek není povinný a musí ležet ve složce `public`.
 - **AI:** výchozí je bezplatný OpenRouter, vedle něj Gemini (`src/lib/gemini.ts`); když jednomu dojde limit, zastoupí ho druhý. Pod „Ostatní“ jsou placené DeepSeek (`src/lib/compat.ts` spolu s OpenRouterem) a Claude (`src/lib/claude.ts`). OpenRouter a DeepSeek nečtou PDF, klíč správných řešení dostávají jako obrázky a text.
 - **Soukromí:** stránky `#/soukromi` a `#/podminky` jsou v `src/components/Legal.tsx`. Při změně ukládání dat nebo AI je uprav.
@@ -45,7 +46,7 @@ PDF nejsou v repozitáři. Při nasazení je stáhne a uloží do cache workflow
 
 ## Nový test
 
-Přidej do `scripts/cermat_urls.json` záznam pro zadání a klíč, stáhni ho přes `npm run tests:fetch` a spusť `python3 scripts/hints/build.py`. V aplikaci se objeví a zařadí sám.
+Přidej do `scripts/cermat_urls.json` záznam pro zadání a klíč, stáhni ho přes `npm run tests:fetch`, napiš postupy do `scripts/hints/postupy/<test>.txt` a spusť `python3 scripts/hints/build.py`. V aplikaci se objeví a zařadí sám.
 
 ## Supabase
 
