@@ -1,0 +1,54 @@
+1|Sláma dává slaměný, s jedním n.|Ve větě D je „slaměnných“. Prkenný, kolenní a senný mají dvě n správně.|Odpověď D.
+2|Sluchová představa: něco je slyšet. „Chřástal zalká“ je zvuk ptáka.|Zraková představa: něco je vidět. „Měsíc jak hoří nad splavem“.|Vůně a šumění zrakové nejsou. Odpověď C.
+3|Označ konce veršů: jdou, polosvitem, zahradou, žitem. To je abab.|Ves, přerývaně, jez, skráně: abab. Splavem, zatřpytilo, sem, nezbloudilo: taky abab.|Všude je typ B, odpověď B.
+4|Báseň nevypráví příběh, jen popisuje noc a náladu. Je lyrická.|Téma je příroda, měsíc a hvězdy jsou jen její část.|Odpověď B.
+5.1|Kdo musí projednat? Radní.|Změny jsou předmět: projednat koho, co.|Podmět: radní, přísudek: musí projednat.
+5.2|Kdo by pomohl? Ty.|Tvar bys patří k přísudku.|Podmět: ty, přísudek: bys pomohla.
+6.1|Citově zabarvené slovo ukazuje pocit mluvčího.|Trouba (nadávka) a žvanit jsou zabarvené, prostřední slovo ne.|První a třetí, odpověď D.
+6.2|Psisko je zveličelé a citové pojmenování psa.|Tlama a sliny jsou u psa běžná slova.|Pouze první, odpověď A.
+6.3|Vztek je běžné slovo.|Fixlovat a ksichty jsou zabarvené.|Druhé a třetí, odpověď E.
+7.1|47 °C je nejvyšší teplota v létě („až“).|Průměr text neuvádí.|Odpověď NE.
+7.2|9,4 kilometru měří obvod skály u úpatí.|Stezka vede pár metrů od skály, má tedy jinou délku.|Odpověď NE.
+7.3|Pro Anangu bylo území posvátné vždy, ne až od roku 2019.|V roce 2019 přišel jen zákaz výstupu.|Odpověď NE.
+7.4|Uluru je původní název od domorodců.|Ayersova skála se jmenuje až od roku 1873.|Odpověď ANO.
+8|Text je o jedné skále, ne o historii celé Austrálie.|Druhá část uvádí přesná čísla, osobní pocity v ní nejsou.|Odpověď C.
+9|„Větší část Uluru je totiž schovaná“: to text říká jistě.|„Předpokládá se, že by mohla sahat“: to je jen domněnka.|Odpověď C.
+10|Zkoušej „bude“: bude nazvat nejde, sloveso je dokonavé.|Bude procházet, bude patřit, bude proudit jde.|Odpověď D.
+11|Antonyma jsou opaky.|Nevšední = neobvyklá, opak je běžná.|Nádech je tu odstín barvy, ne dýchání. Odpověď B.
+12|Předložka stojí před jménem a určuje jeho pád.|Kromě budovy, díky složení, podle vědců: vždy dvě slabiky.|Odpověď: kromě, díky, podle.
+13.1|Lemovány čím? Topoly, 7. pád, vzor hrad, tvrdé -y.|V textu je „topoli“.|Odpověď NE.
+13.2|Potkala koho, co? Tomášovy rodiče, 4. pád, -y.|S -i by to byl 1. pád: Tomášovi rodiče přišli.|Odpověď NE.
+13.3|Sdělit a skončení (konec) mají s-.|Přelíčení má i a í správně, novinářům taky.|Odpověď ANO.
+13.4|Hmyz má y, zpět se píše se z.|Všichni se odebrali: životný podmět, -i.|Odpověď ANO.
+14|Dvojhláska ou, au, eu se čte v jedné slabice. Zkus slovo rozdělit.|Za-uzený, zne-uctěný, samo-uk: samohlásky patří do různých částí slova.|Odpověď: zauzený, zneuctěný, samouk.
+15.1|Začátek představí turnaj a černého bojovníka.|Na konci vidí, že je jeho vůdce v úzkých.|Patří sem část B.
+15.2|Část B končí nebezpečím.|„Ihned pobídl koně a vyrazil na pomoc.“|Patří sem část D.
+15.3|Část D končí silnou ránou.|„Za tento výkon“ dostal pochvalu a odcválal.|Patří sem část A.
+15.4|Část A nechává rytíře s posledním soupeřem.|„Závěr turnaje již nebyl tak obtížný“ a rytíř vyhraje.|Patří sem část F.
+15.5|Část F končí vyhlášením vítěze.|Rowena mu jde dát věnec.|Patří sem část E.
+15.6|Část E končí tím, že rytíř něco zamumlal.|„Snad chtěl naznačit, že si nepřeje přilbu sejmout.“|Patří sem část C.
+16|Projdi text a slova si zdůvodni.|Bezobratlých (mladých) má ý. Spletly je siluetami keře: mužský neživotný, -y.|Změť, ve změti, bez n. Zpočátku se píše se z.|Odpověď: bezobratlých, spletly, změti, zpočátku.
+17|Text uvádí fakta o vládcích podsvětí u Finů, Germánů a Řeků. Příběh nevypráví.|Společné znaky naopak potvrzuje.|Odpověď C.
+18|Petr lituje něčeho, co už nejde vrátit.|Říká se: pozdě bycha honit.|Doplň honit.
+19.1|Zkoušku musela vést osoba s vnitřním zrakem.|„Tomuto úkolu, jenž jí byl svěřen“: jí = Ctihodné matce.|Odpověď ANO.
+19.2|Ráno se cítila nedůtklivá a připisovala to cestě.|Kdy na cestu vyrazila, text neříká.|Odpověď NE.
+19.3|Jedna strana krychle nebyla uzavřená, chyběla.|Černo bylo uvnitř, stěna natřená nebyla.|Odpověď NE.
+19.4|„Když ruku vytáhneš dřív, okusíš jed a hned zemřeš.“|Řekla mu to Ctihodná matka přímo.|Odpověď ANO.
+20|Odporovací poměr: druhá část stojí proti první. Poznáš ho podle ale, avšak.|„Krátce, ale nesmlouvavě.“|Tudíž je důsledek, nejen – ba stupňování. Odpověď A.
+21|Římsy: bez římsy (jedna) i ty římsy (víc).|Ložnice: ta ložnice (jedna) i ty ložnice (víc).|U obou číslo bez kontextu nepoznáš, odpověď B.
+22|Ctihodná matka je ta stařena, je to jedna osoba.|K ní přišla Jessica se synem Paulem.|Jsou to tři, odpověď A.
+23|„Rozkaz ho zasáhl jako bič“: zasáhl = dotkl se ho, působil na něj.|Zakročil znamená, že něco proti někomu udělal.|Synonyma tu nejsou, odpověď C.
+24|Rozkaz poznáš tak, že někdo někomu něco přikazuje: vlož, nehýbej se, udrž.|Takové sloveso najdeš jen ve větě z druhé části.|Odpověď D.
+25.1|Město založili v 6. století př. n. l., tedy nejpozději kolem roku 501 př. n. l.|501 + víc než 2 000 let je přes 2 500 let.|Odpověď ANO.
+25.2|Vyvrácená byla jen domněnka, že je to ananas.|Žluté ovoce tam položené je.|Odpověď NE.
+25.3|Dům „pravděpodobně“ sloužil jako pekárna.|Jisté to tedy není a s plackou to nikdo nespojuje.|Odpověď NE.
+25.4|Popel město zachoval, díky tomu se vědci mohli něco dozvědět.|Že museli zkoumat jeho tloušťku, text neříká.|Odpověď NE.
+26|„Ať už malba zachycuje pizzu, nebo něco jiného, jisté je…“|Ať už – nebo je stálá dvojice. „Buď už“ se neříká.|Odpověď A.
+27|Počítej přísudky, slova jako proslulé nebo založené to nejsou.|V první části je jeden přísudek, ve druhé tři.|Odpověď A.
+28|Soukromý dává soukromě, bez n.|Ve větě č. 1 je „soukromně“. Věta č. 2 je správně.|Odpověď D.
+29.1|Pozvali koho, co? Odborníka, 4. pád.|Jakého odborníka? Uznávaného.|Správně je uznávaného.
+29.2|K komu, čemu? K řešení, 3. pád.|K jakému? Vyhovujícímu.|Správně je vyhovujícímu.
+30.1|Základní dvojice: porušení ranilo.|Dívku je předmět, slibu přívlastek neshodný, hluboce příslovečné určení způsobu.|Odpověď E.
+30.2|Základní dvojice: skladba dojala.|Diváky je předmět, závěrečná a všechny jsou přívlastky shodné.|Odpověď A.
+30.3|Základní dvojice: seznam obsahoval.|Knihy je předmět, zajímavé přívlastek shodný, o přírodě přívlastek neshodný.|Odpověď F.
+30.4|Základní dvojice: gymnasta trénoval.|Sestavu je předmět, denně a v tělocvičně jsou příslovečná určení.|Odpověď B.

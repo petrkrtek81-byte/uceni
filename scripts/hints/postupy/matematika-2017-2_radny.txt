@@ -1,0 +1,31 @@
+1|1 + 9/16 = 25/16, odmocnina je 5/4.|5/4 − 0,5 = 5/4 − 2/4.|3/4.
+2.1|0,5² = 0,25.|0,5 : 0,25 = 2.
+2.2|Nahoře: −15 + 12 = −3.|−3 : 2 = −1,5.|6 · (−1,5) = −9.
+3.1|1/6 · 16/3 = 16/18 = 8/9.|18/9 − 3/9 − 8/9.|7/9.
+3.2|Nahoře: 2/5 : 1/10 = 4 a 7/10 − 4 = −33/10.|Dole: 20 · 3/10 = 6.|−33/60 = −11/20.
+4.1|(x − 4)² = x² − 8x + 16.|(8 − 2x) · 2x = 16x − 4x².|Sečti: −3x² + 8x + 16.
+4.2|Nejdřív sečti v závorkách: 3a · (−a) − (−a).|−3a² + a.|Tedy a − 3a².
+5.1|Vpravo: 16x + 1.|4x + 1 = 16x + 1, takže 12x = 0.|x = 0.
+5.2|Vynásob rovnici šesti: 3 · (x − 5) + 6x = 4x − 5.|9x − 15 = 4x − 5.|5x = 10.|x = 2.
+6.1|Rozdíl cen je 50 Kč.|Porovnáváš s dospělým: 50 : 200 = 25 %.|Je levnější o 25 %.
+6.2|Kdyby byli všichni dospělí, vybralo by se 100 · 200 = 20 000 Kč.|Chybí 4 000 Kč a za každé dítě je to o 50 Kč méně.|4 000 : 50 = 80 dětí.
+6.3|Dětí je 4 000 : 50 = 80, protože proti samým dospělým chybí 4 000 Kč a dítě platí o 50 Kč méně.|Dospělých je 20.|20 · 200 = 4 000 Kč.
+7.1|Délka kružnice: 2 · 3,14 · 5.|31,4 cm.
+7.2|Úhlopříčka je průměr, 10 cm.|Kratší strana: 100 − 64 = 36, tedy 6 cm.|2 · (8 + 6) = 28 cm.
+8.1|3 dm² − 1 dm² = 2 dm².|1 dm² je 100 cm².|200.
+8.2|1,2 litru = 1,2 dm³ a 100 cm³ = 0,1 dm³.|1,2 + 0,1 = 1,3.
+8.3|1 hodina 5 minut je 65 minut, po odečtení 20 zbude 45.|1,5 hodiny = 90 minut.|45 : 90 = 0,5.
+9|Střed souměrnosti je S, takže bod S1 je přímo S.|Prodluž RS za S o stejnou délku, tam je R1.|Prodluž TS za S o stejnou délku, tam je T1.|Spoj trojúhelník.
+10|A, B leží na rovnoběžce s CD ve vzdálenosti r. Veď kolmici k CD a nanes na ni délku SC, na tu stranu, kde je střed.|Tím bodem veď rovnoběžku. Její průsečíky s kružnicí jsou A a B. Pozor na pořadí ABCD.|Osa o je kolmá k CD a prochází středem S.|Výška v: z bodu D veď kolmici na přímku AB.
+11.1|15 kg = 15 000 g na 4 psy a 15 dnů, to je 60 denních dávek.|15 000 : 60 = 250 g.|ANO.
+11.2|Dva psi snědí denně polovinu.|Balení vydrží dvakrát déle: 30 dnů.|ANO.
+11.3|Jeden pes sní denně 15 000 : 60 = 250 g.|Desetina balení je 1 500 g.|1 500 : 250 = 6 dnů, správně je NE.
+12|Čára uvnitř je rovnoběžná s levou stranou. Malý trojúhelník má proto dole taky úhel 52°.|Úhel vedlejší k 88° je 92°.|β = 180° − 52° − 92° = 36°, odpověď A.
+13|V krabici je 4 · 20 = 80 krychliček.|80 · 2 = 160 cm = 1,6 m.|Odpověď B.
+14|V krabici je 4 · 20 = 80 krychliček.|Jedna má 2 · 2 · 2 = 8 cm³.|80 · 8 = 640 cm³, odpověď D.
+15.1|5 % jsou 2 lahve.|Čtvrtina je 25 %, pětkrát víc.|5 · 2 = 10 lahví, odpověď C.
+15.2|Dospělí jsou 3 díly, děti o třetinu víc, tedy 4 díly.|21 : 7 = 3 osoby na díl.|3 · 3 = 9 dospělých, odpověď B.
+15.3|Dívek je 54 % z 50 = 27. Chlapců 23.|V 9. A je jich 11.|23 − 11 = 12, odpověď E.
+16.1|U dvou obdélníků je jeden spoj a rozdíl je 10 cm.|Tři obdélníky mají dva spoje.|2 · 10 = 20 cm.
+16.2|Každý spoj přidá k rozdílu 10 cm.|Šest obdélníků má 5 spojů.|5 · 10 = 50 cm.
+16.3|Každý spoj přidá k rozdílu 10 cm: 100 : 10 = 10 spojů.|Obdélníků je o jeden víc než spojů.|11 obdélníků.

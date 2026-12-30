@@ -200,7 +200,8 @@ def build(entry, written, key, sheet_file, by_hand, steps):
     pdf = os.path.join(ROOT, "public/tests", subject, key["suggested_filename"])
     sheet = odpovedi.answers(pdf, test, ids, {t[0]: t[3] for t in tasks if t[0]}, by_hand.get(test, {}))
     for item in sheet["u"]:  # tečka krát bývá v PDF znak z vlastní sady písma
-        item["a"] = item["a"].replace("\uf0d7", "⋅")
+        item["a"] = re.sub(r"[\x00-\x1f]", "", item["a"].replace("\uf0d7", "⋅")).strip()
+        item["a"] = re.sub(r"\b([cdm]?m) ([23])\b", lambda m: m[1] + "²³"[int(m[2]) - 2], item["a"])
     fact_boxes(sheet["u"])
     if steps:
         check_steps(test, steps, sheet["u"], subject == "matematika")

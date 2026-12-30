@@ -1,0 +1,30 @@
+1|V závorce nejdřív děl: 30 : 2 = 15 a 30 − 15 = 15.|3 · 15 = 45.|20 − 45 = −25.
+2|2,4 − 1,5 = 0,9.|0,9 : 6 = 0,15.|15/100 = 3/20.
+3.1|2/3 · 9/8 = 18/24 = 3/4.|1/6 + 3/4 = 2/12 + 9/12.|11/12.
+3.2|2/3 : 5/2 = 2/3 · 2/5 = 4/15.|4/15 − 10/15 = −6/15.|−2/5.
+4.1|2x · (x − 3) = 2x² − 6x.|Odečti x² + 3x.|x² − 9x.
+4.2|Druhá závorka: y + 2 − 2y = 2 − y.|(2 + y) · (2 − y) je vzorec.|4 − y².
+5|Vynásob rovnici šesti: 3 · (2 − x) − 18 = 2 · (2x + 1).|−12 − 3x = 4x + 2.|−14 = 7x.|x = −2.
+6.1|1 cm na mapě je 50 000 cm = 0,5 km.|30 · 0,5 = 15 km.
+6.2|Trasa měří 30 · 0,5 = 15 km. U druhé mapy je 1 cm 0,6 km.|15 : 0,6 = 25 cm.
+7.1|1 dm² = 10 000 mm², tedy 1,5 dm² = 15 000 mm².|15 000 + 75 = 15 075 mm².
+7.2|1 m³ = 1 000 litrů.|1 000 − 50 = 950 litrů.
+8.1|Spodní čtverec sítě přiklop ke stěně nad ním.|Hrana HL se přiloží k hraně od H k bodu 1.|S bodem 1 se spojí L.
+8.2|Bod 2 je na pravém kraji sítě, stočí se až k levému kraji: k bodu B.|Horní čtverec se přiklopí a jeho roh A se dostane do stejného místa.|S bodem 2 se spojí A, B.
+8.3|Spodní čtverec přiklop: hrana od G k bodu 3 se přiloží k hraně GF, tedy bod 3 k bodu F.|Pravý kraj sítě se stočí k levému: K splyne s F.|S bodem 3 se spojí F, K.
+9|Veď bodem A kolmici k ose o.|Na druhou stranu nanes stejnou vzdálenost, tam je B.|Průsečík přímek p a o zůstane při zobrazení na místě.|Přímka q prochází tímto průsečíkem a bodem B.
+10|C je stejně daleko od A i B, leží na ose úsečky AB. Sestroj ji.|Kde protne polopřímku BY, tam je C. Spoj trojúhelník.|Osa souměrnosti o je právě osa úsečky AB.
+11.1|Strana čtverce je 10 cm. Dvě zbylé strany trojúhelníku mají 25 − 10 = 15 cm.|Obvod nového obrazce: dvě strany čtverce, 20 cm, a dvakrát 15 cm.|20 + 30 = 50 cm, ANO.
+11.2|Strana čtverce: 40 : 4 = 10 cm.|10 · 10 = 100 cm².|ANO.
+11.3|Trojúhelník se jen přesunul.|Obsah zůstal stejný, větší není.|Správně je NE.
+12.1|b: 100 − 36 = 64, tedy 8 cm.|6 + 8 = 14, ale c = 10.|Správně je NE.
+12.2|Proti přeponě je pravý úhel, γ = 90°.|Zbylé dva úhly jsou ostré, β je menší.|ANO.
+12.3|Součet úhlů je 180° a γ = 90°.|Na α + β zbývá 90°.|ANO.
+13|Vedlejší úhly: 90° + α + α = 180°.|α = 45°.|γ = 180° − 45° − 35° = 100°, odpověď C.
+14|Dvě sousední strany dají polovinu z 30 cm, tedy 15 cm.|To je 5 dílů, díl má 3 cm. Strany jsou 9 a 6 cm.|9 · 6 = 54 cm², odpověď B.
+15|Karel x, otec 3x, matka 1,5x. Dohromady 5,5x = 44.|x = 8 kg, matka má 12 kg.|12 − 8 = 4 kg, odpověď B.
+16.1|20 % z 600 je 120.|600 + 120 = 720.|Odpověď E.
+16.2|560 korun je 80 %.|10 % je 70, celek 700.|Odpověď D.
+16.3|3 600 korun je 6 pětin původní ceny.|Pětina je 600 a o tu se zdražilo.|Odpověď A.
+17.1|Večeře A stojí 200 Kč, ve skupině 1 měli všichni A.|Ve skupině 2 je půl A a půl B, průměr 240: součet jedné A a jedné B je 480 Kč.|480 − 200 = 280 Kč.
+17.2|Skupina 3 zaplatila 20 · 270 = 5 400 Kč.|A stojí 200 Kč a B 480 − 200 = 280 Kč: 5 · 200 + 5 · 280 = 2 400 Kč.|Na deset večeří C zbývá 3 000 Kč.|3 000 : 10 = 300 Kč.

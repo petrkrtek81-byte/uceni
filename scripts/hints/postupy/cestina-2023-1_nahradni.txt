@@ -1,0 +1,56 @@
+1|„Jenom my dva jsme vzhůru“: jeden z nich je myš, ne člověk.|Myš se vzbudí dřív, než někdo přijde. Že musí odejít, text neříká.|Neplatí nic, odpověď D.
+2|„Škrábat, ty svými zoubky“: ty je zájmeno pro myš, spisovné.|„Ty rodiče počkají“: 1. pád životný je ti rodiče. Ty je tu nespisovné.|Odpověď D.
+3|Vytleskej si podtržený verš: vyjde osm slabik.|Najdi v téže sloce verš, se kterým se rýmuje, a spočítej ho. Má taky osm.|Odpověď A.
+4|„Klidně tu přenocuj“: přenocuj je rozkazovací způsob.|Neprosí ji, jen jí to nabízí. Je to návrh.|Odpověď A.
+5|Bratr sní cokoli a nic mu není.|Říká se, že má kachní žaludek.|Odpověď C.
+6|Viset není příbuzné s vysoký, píše se s i: visel.|Všestranný je ze strana + ný, má dvě n.|Odpověď C.
+7.1|Spočítej přísudky: přál si, mohl jet, nepustili. Věty jsou tři.|„Aby mohl jet“ je vedlejší, ostatní dvě hlavní.|Odpověď E.
+7.2|Přísudky: koupil jsem si, nadchla. Slovo plující přísudek není.|První je hlavní, „protože mě nadchla“ vedlejší.|Odpověď A.
+7.3|Přísudky: toužila, splnil se. Věty jsou dvě.|„I když toužila“ stojí první a je vedlejší, druhá je hlavní.|Odpověď B.
+8.1|Poprvé ho viděl v pracovně, když otevřel oči.|Podruhé se nad ním netvor skláněl v ložnici.|Odpověď ANO.
+8.2|Červi lezli v záhybech rubáše, který zahalil Alžbětu.|Po Frankensteinovi nelezli.|Odpověď NE.
+8.3|Bylo „jedna hodina po půlnoci“, to je čas na hodinách.|Jak dlouho příprava trvala, text neříká.|Odpověď NE.
+8.4|Frankenstein se jen bál, že netvora potká.|Netvor ho nehonil, utekl jinam.|Odpověď NE.
+9|„Dlouho jsem se převaloval, až mě nakonec přemohla únava“, tedy usnul.|Potom totiž následuje „ve spánku mě pronásledovaly představy“.|Kdyby on přemohl únavu, nespal by. Odpověď A.
+10|Druhá část popisuje kůži, vlasy, oči a rty výtvoru. To je vzhled, vnější charakteristika.|O jeho povaze nic neříká a vzhled Frankensteina taky ne.|Odpověď D.
+11|„S pocitem hrůzy jsem procitl“: pocit hrůzy je velký strach.|Slovo jen pojmenovává pocit, samo zabarvené není.|Odpověď C.
+12|3. pád: komu, čemu.|Vyhnout se komu? Netvorovi. Vylíčil komu? Příteli. Vydali se k čemu? K bytu.|Odpověď: netvorovi, příteli, bytu.
+13.1|Povodeň strhla most: strhnout má s-.|Naší vsi (2. pád) a předmět starý most jsou správně.|Odpověď ANO.
+13.2|Z jaké nabídky? Polední. Spolužáci si vybrali: životný, -i.|Bůček má ů, mrkví je 7. pád. Vše je správně.|Odpověď ANO.
+13.3|Dřevěný má jedno n, starožitný taky.|Bez ceny: bezcenný má dvě n.|Odpověď ANO.
+13.4|Stovky navštívily: rod ženský, -y. Rukopis má i.|Dalimilovy kroniky: ženský rod, 2. pád, -y. K vidění na níž (výstavě) je správně.|Odpověď ANO.
+14.1|Kdo nebo co přesvědčila? Porada.|Přítelkyni je předmět: přesvědčila koho.|Podmět: porada, přísudek: přesvědčila.
+14.2|Kdo nebo co není praštěný? Nápad.|Není praštěný je přísudek jmenný se sponou.|Podmět: nápad, přísudek: není praštěný.
+15.1|Začátek představí Hughieho, malíře Trevora a model.|Na konci stojí model na pódiu.|Patří sem část B.
+15.2|Část B končí modelem.|„Byl to scvrklý děda.“ Hughie řekne: „Zajímavý model!“|Patří sem část E.
+15.3|Část E končí Hughieho poznámkou.|„To bych řekl!“ odpoví Trevor.|Patří sem část C.
+15.4|V části C Hughie sedí a dívá se.|„Po nějaké chvíli vešel sluha“ a malíř odejde.|Patří sem část F.
+15.5|Část F končí odchodem malíře.|„Žebrák využil jeho nepřítomnosti.“ Hughie najde jednu libru.|Patří sem část A.
+15.6|Část A končí nalezenou mincí.|Hughie ji dá žebrákovi do ruky.|Patří sem část D.
+16.1|Na kom, na čem? Na mistrovství, 6. pád.|Na jakém? Pořádaném, s krátkou koncovkou -ém.|Správně je pořádaném.
+16.2|Potěšíme vás kým, čím? 7. pád.|Článek – článkem, á zůstává.|Správně je článkem.
+17|Text má jména postav a jejich řeč, v závorkách poznámky pro herce. Je to drama.|„Směje se“ patří k tomu, jak Helena vyskočila a divila se Sulle, ne k jejímu příchodu.|Platí jen první, odpověď B.
+18|Projdi text a slova si zdůvodni.|Domluvily se, že zvolí pobyt: 3. osoba, -í. Poměr dává poměrně, bez n navíc.|Ani zkušené turistky: 1. pád množného čísla ženského rodu. Dotčený má jedno n, tedy nedotčené.|Odpověď: zvolí, poměrně, zkušené, nedotčené.
+19.1|Jednadvacítka měřila 77,5 metru a byla třetí nejvyšší.|Vyšší tedy byly jen dvě.|Odpověď ANO.
+19.2|„Nejvíce baťovských domků se postavilo ve dvacátých a třicátých letech.“|To jsou právě roky 1920–1939.|Odpověď ANO.
+19.3|Před rokem 1894 byl Zlín malý a pak tam Baťa založil firmu.|O úřad starosty od té doby neusiloval, to text neříká.|Odpověď NE.
+19.4|Čtvrtdomek měl čtyři byty.|Byt není jedna osoba, bydlely tam celé rodiny.|Odpověď NE.
+20|Před mezerou se Zlín mění v moderní město.|Vesnička se tedy stala průmyslovým centrem, ne naopak.|Odpověď B.
+21|Moře: bez moří, 2. pád množného čísla.|Polí jde stejně jako moří. Ale sídliště: bez sídlišť, ne „sídliští“. Liší se jen v tomto pádě.|Sídliště je typ B, pole typ A. Odpověď D.
+22|Renomovaný = slavný, věhlasný.|Realizovat výstavbu = uskutečnit ji.|Odpověď C.
+23|Zkoušej „bude“: bude vybudovat nejde, je dokonavé.|Bude trávit, bude patřit, bude představovat jde.|Odpověď B.
+24.1|Vzor stavení: rod střední na -í.|Čerstvý – ob-čerstvení, čtyři slabiky.|Odpověď je občerstvení.
+24.2|Vzor žena: rod ženský na -a, dvě slabiky.|Dát – dávka, bez předpony.|Odpověď je dávka.
+25.1|Text píše, že se „dnes celkem běžně používá v průmyslu nebo v oblasti medicíny“.|To je totéž.|Odpověď ANO.
+25.2|15–20 minut trvá tisk.|Jak brzy se kus rozkrájí, text neříká.|Odpověď NE.
+25.3|NASA jen projevila zájem o jídla.|O žádné zakázce text nemluví.|Odpověď NE.
+25.4|Přezrálé kusy by jinak skončily v kontejnerech.|Nikdo je odtamtud nevybírá, jde o plán, jak plýtvání předejít.|Odpověď NE.
+26|Antonyma jsou opaky.|Mnohým (hodně lidem) a nemnohým (málo lidem) jsou opaky.|„Rozhodně nedá“ tu znamená určitě, bezmezně je skoro totéž co neomezeně. Odpověď A.
+27|Zájmeno zastupuje jméno nebo na něj ukazuje: tento, který, se, jejich.|Projdi podtržená slova jedno po druhém: zájmena jsou všechna.|Odpověď D.
+28.1|Vrstvy čeho? Materiálu.|Rozvíjí podstatné jméno a pád se podle něj nemění, je to přívlastek neshodný.|Odpověď: přívlastek.
+28.2|Napodobit koho, co? Maso.|Na sloveso se ptáš pádovou otázkou, je to předmět.|Odpověď: předmět.
+29|Včas je tu jedno slovo. Příjemně má n.|Vánoční svátky mají malé v, velké je jen v názvu Vánoce.|Chyba tu není, odpověď A.
+30.1|Odděl předponu: z-lámat. Samohlásku nemá, je neslabičná.|Kořen lám má tři hlásky.|Odpověď D.
+30.2|Odděl předponu: před-ražit, je slabičná.|Kořen draž má čtyři hlásky (drahý).|Odpověď E.
+30.3|Odděl předponu: na-kupovat, je slabičná.|Kořen kup má tři hlásky.|Odpověď C.
+30.4|Odděl předpony: po-vy-skočit.|Jsou dvě a obě mají samohlásku.|Odpověď A.

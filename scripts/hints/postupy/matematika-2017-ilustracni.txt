@@ -1,0 +1,30 @@
+1|Součin: 4,5 · 3 = 13,5.|Podíl: 4,5 : 3 = 1,5.|13,5 : 1,5 = 9, tedy 9krát.
+2.1|20 · (−6) : 4 = −30, po odečtení +30.|Závorka: 4 + 3 = 7, krát 5 je 35.|40 + 30 − 35 = 35.
+2.2|0,3² = 0,09 a 0,09 : 0,1 = 0,9.|0,9 : 0,01 = 90.
+3.1|1,6 = 8/5 a 5/8 · 8/5 = 1.|7/12 − 12/12.|−5/12.
+3.2|Smíšená čísla převeď: 8/3 − 8/5 = 40/15 − 24/15 = 16/15.|Děl 8/3: 16/15 · 3/8.|2/5.
+4.1|(3a + 1)² = 9a² + 6a + 1.|3a · (2 + 5a) = 6a + 15a².|Odečti: 1 − 6a².
+4.2|(1 + 2b) · b/2 = b/2 + b².|(2 − b)/2 = 1 − b/2.|Odečti: b² + b/2 + b/2 − 1 = b² + b − 1.
+5.1|x − 2,5x = 0.|−1,5x = 0.|x = 0.
+5.2|Vynásob rovnici osmnácti: 15 · (1 − x) = 20x − 6.|15 − 15x = 20x − 6.|21 = 35x.|Po zkrácení x = 3/5.
+6.1|Olga má o čtvrtinu méně: 3/4 n.|Pavla má n + 140. Dohromady je to 3n.|3/4 n + n + 140 + n = 3n.
+6.2|3/4 n + n + 140 + n = 3n.|Vlevo je 2,75n + 140, takže 0,25n = 140.|n = 560 korun.
+7.1|2,4 m² = 240 dm².|240 − 50 = 190, liší se o 190 dm².
+7.2|2,4 tuny = 2 400 kg.|2 400 : 50 = 48krát.
+7.3|7° = 7 · 60 = 420 minut.|420 : 35 = 12krát.
+8.1|Rovnoběžník má stranu EB 5 cm a výšku AD 3 cm.|5 · 3 = 15 cm².
+8.2|Trojúhelník AED: 13 − 9 = 4, tedy AE = 2 cm.|AB = 2 + 5 = 7 cm.
+9|Úhly KLP a PLM jsou stejné, LP tedy půlí úhel KLM.|Narýsuj polopřímky LK a LM a sestroj osu úhlu KLM.|Kde osa protne úsečku KM, tam je P.
+10|Spoj BD. Úhel ABD už znáš, je mezi přímkou p a BD.|Celý úhel ABC je trojnásobek: přenes úhel ABD ještě dvakrát za sebou od BD na druhou stranu.|Kde poslední rameno protne přímku q, tam je C.|Osa souměrnosti prochází středem CD a je kolmá k q. A je zrcadlový obraz bodu B podle ní. Spoj lichoběžník.
+11.1|Němčina: čtvrtina z 24 = 6 žáků. Zbývá 18.|Angličtina je dvakrát víc než španělština: 12 a 6.|Němčina i španělština mají 6, ANO.
+11.2|Němčina: čtvrtina z 24 = 6. Ze zbylých 18 je angličtina 12 a španělština 6.|12 : 6 = 2 : 1, ne 1 : 2.|Správně je NE.
+11.3|Angličtina 12, němčina 6, španělština 6.|Poměr je 2 : 1 : 1.|Správně je NE.
+12|Hrana podstavy: odmocnina z 64 = 8 cm. Výška 8 : 4 = 2 cm.|Dvě podstavy: 128 cm². Čtyři stěny: 4 · 8 · 2 = 64 cm².|128 + 64 = 192 cm², odpověď B.
+13|AB a CD jsou rovnoběžky, u vrcholu A v trojúhelníku ABC je proto taky úhel β.|V trojúhelníku ABC: 2β + 80° = 180°, β = 50°.|α a β dají v rovnoběžníku 180°.|α = 130°, odpověď C.
+14|Čtverec: 6 · 6 = 36 cm².|Výška lichoběžníku: 10 − 6 = 4 cm. Obsah (6 + 4) : 2 · 4 = 20 cm².|36 + 20 = 56 cm², odpověď C.
+15.1|40 % z 15 je 6.|15 + 6 = 21 korun.|Odpověď A.
+15.2|10 závodníků je 40 % − 15 % = 25 %.|Čtvrtina je 10, všech je 40.|Odpověď E.
+15.3|42 minut jsou 3 poloviny, plán byl 28 minut.|Čtvrtina z 28 je 7.|28 + 7 = 35 minut, odpověď D.
+16.1|Nižší věž má 1 bílou kostku, vyšší 2.|Ze 12 věží je 6 nižších a 6 vyšších.|6 · 1 + 6 · 2 = 18 bílých kostek.
+16.2|V každé věži jsou 2 tmavé: 12 · 2 = 24.|Za každou věží je jedna tmavá kostka: 12.|24 + 12 = 36 tmavých kostek.
+16.3|Nižší věž, kostka, vyšší věž, kostka: 3 + 1 + 4 + 1 = 9 kostek na dvě věže.|180 : 9 = 20 dvojic.|20 · 2 = 40 věží.

@@ -1,0 +1,32 @@
+1|Trojnásobek devíti je 27.|324 : 27 = 12.|Je menší 12krát.
+2.1|1² − 0,6² = 1 − 0,36 = 0,64.|Odmocnina z 0,64 je 0,8.
+2.2|0,01 · 0,1 = 0,001.|1 : 0,001 = 1 000.|100 − 1 000 = −900.
+3.1|Nahoře: 4/3 − 1 = 1/3.|Dole: 1 + 2 = 3.|1/3 : 3 = 1/9.
+3.2|První závorka: 16/8 − 7/8 = 9/8, krát 8/9 je 1.|Druhá závorka: 15/24 + 20/24 = 35/24.|1 : 35/24 = 24/35.
+4.1|(3 + a)² = 9 + 6a + a².|(3 · a)² = 9a².|9 + 6a + a² − 9a² − 9 = 6a − 8a².
+4.2|2n · (3 − n) = 6n − 2n².|2 · 3n² = 6n² a n · 3n = 3n².|−2n² + 6n² − 3n² + 6n = n² + 6n.
+5.1|Zkrať: 2 · 5x/6 = 5x/3.|Vynásob rovnici šesti: 10x − 2 = 6x − 3.|4x = −1.|x = −1/4.
+5.2|Vynásob rovnici dvanácti: 12y − 6 · (1 − 3y) = 21 + 20y.|30y − 6 = 21 + 20y.|10y = 27.|y = 2,7.
+6.1|O polovinu víc než x je x + 0,5x.|1,5x.
+6.2|Druhý den to bylo o 20 méně než třetí den. Třetí den tedy o 20 víc.|1,5x + 20.
+6.3|Celkem: x + 1,5x + 1,5x + 20 = 220.|4x = 200.|x = 50 knih.
+7.1|Papír se použije celý a nikde se nepřekrývá. Povrch je tedy obsah obdélníku.|18 · 5 = 90 cm².
+7.2|Každá stěna má jeden rozměr 5 cm. To jde jen tak, že kvádr má dva rozměry 5 cm.|Dvě stěny 5 × 5 spotřebují 10 cm délky. Na čtyři boční zbývá 8 cm, každá má 2 cm.|5 cm, 5 cm, 2 cm.
+7.3|Dvě podstavy 5 × 5 spotřebují 10 cm z 18, čtyři boční stěny mají šířku 8 : 4 = 2 cm.|5 · 5 · 2 = 50 cm³.
+8.1|7,5° = 7,5 · 60 = 450 minut.|450 : 9 = 50 minut.
+8.2|1,5 dm² = 150 cm².|Úhlopříčka dělí rovnoběžník na dva stejné trojúhelníky.|150 : 2 = 75 cm².
+8.3|0,2 litru = 200 ml.|200 : 5 = 40krát.
+9|Těžnice vede ze středu strany AB. Najdi její střed S a veď polopřímku SM.|Narýsuj rovnoběžku s AB ve vzdálenosti 6 cm na straně bodu M. Kde protne polopřímku SM, tam je C.|Spoj trojúhelník.|Těžiště T leží na těžnici ve třetině od S. Najdeš ho i jako průsečík s druhou těžnicí.
+10|Střed kružnice je stejně daleko od všech tří vrcholů.|Narýsuj osu strany KL a osu strany LM.|Jejich průsečík je střed S.
+11.1|α : γ = 1 : 2 = 5 : 10. Úhly jsou tedy v poměru 5 : 3 : 10.|β : γ = 3 : 10.|Správně je NE.
+11.2|Úhly jsou v poměru 5 : 3 : 10, celkem 18 dílů a díl je 10°.|γ = 100°, β = 30°.|100° − 30° = 70°, ANO.
+11.3|Úhly jsou v poměru 5 : 3 : 10, díl je 10°.|γ = 100°, α = 50°.|100° − 50° = 50°, ANO.
+12|Úhel u A uvnitř: 180° − 112° = 68°. V pravoúhlém trojúhelníku ABD je φ = 90° − 68° = 22°.|Celý úhel u B je 3 · 22° = 66°.|AB a CD jsou rovnoběžky, úhly u B a C dají dohromady 180°.|γ = 180° − 66° = 114°, odpověď A.
+13|Skvrna se objeví po každé otáčce, obvod kola je 252 cm.|Poloměr: 252 : (2 · 3,14) = 252 : 6,28.|Vyjde asi 40 cm, odpověď C.
+14|AP je díky souměrnosti taky 12 cm. V trojúhelníku APD: 169 − 144 = 25, DP = 5 cm.|BD = 5 + 16 = 21 cm.|Trojúhelníky ABD a CBD: každý 21 · 12 : 2 = 126 cm².|2 · 126 = 252 cm², odpověď B.
+15.1|Podložka: 16 × 12 cm = 192 cm².|Obrázek: 12 · 8 = 96 cm².|Nezakrytá je polovina, 50 %. Odpověď E.
+15.2|Leden: 24 : 2 = 12 Kč za litr. Únor: 24 : 2,5 = 9,60 Kč.|Rozdíl je 2,40 Kč.|2,4 : 12 = 20 %, odpověď B.
+15.3|První den 120 km, zbývá 120 km.|Druhý den dvě pětiny: 48 km. Na třetí den zbylo 72 km.|72 : 240 = 30 %, odpověď D.
+16.1|Čtverec má 9 řad po 9, celkem 81 čtverečků.|Světlých je o 9 víc: (81 + 9) : 2 = 45. Tmavých je 36.|45 : 36 = 5 : 4.
+16.2|Čtverečků je 100 · 100 = 10 000.|Světlých (10 000 + 100) : 2 = 5 050, tmavých 4 950.|Zkrať padesáti: 101 : 99.
+16.3|Rozdíl ploch je 13 − 11 = 2 díly. To je tolik čtverečků, kolik jich je v jedné řadě.|Celý čtverec má 13 + 11 = 24 dílů, tedy 12 řad.|Na úhlopříčce je jich 12.

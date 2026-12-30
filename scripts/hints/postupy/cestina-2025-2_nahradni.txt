@@ -1,0 +1,54 @@
+1|Hledej větu s chybou.|Promítat a promítání se píšou s í (mít, promítnout).|Ve větě B je „promýtání“. Odpověď B.
+2|„To nemá pro nás cenu“: mluvčí sedí u topolu, který spal.|My jsou tedy nejspíš on a topol.|Dívka jen přešla kolem, oběd nenesla jemu. Odpověď C.
+3|Krátký tvar nemá dlouhou koncovku: stár (dlouze starý).|Tichou má v koncovce dvojhlásku ou, je to dlouhý tvar.|Odpověď C.
+4|Cvrček ve skutečnosti nehraje skladbu, jen cvrká.|„Rozehrál svou tichou kantilénu“ je tedy obrazné, metafora.|O tom, že by se kantiléna sama ztišila, text nemluví. Odpověď A.
+5.1|Spočítej věty: neumí, rozhodl se, začne chodit. Jsou tři.|Třetí věta říká, co se rozhodl, rozvíjí tedy sloveso z druhé.|Odpověď E.
+5.2|Spočítej věty: chýlilo se, přistoupil, byly předloženy. Jsou tři.|Třetí věta říká, jaké požadavky, rozvíjí podstatné jméno z druhé.|Odpověď F.
+5.3|Věty jsou dvě: našel jsem, setkali jsme se. Slovo napsaných přísudek není.|„Kdy jsme se setkali“ říká, kterých prázdnin. Rozvíjí podstatné jméno.|Odpověď B.
+5.4|Věty jsou dvě: poslala, aby získala.|Druhá říká, proč poslala, rozvíjí sloveso.|Odpověď A.
+6.1|Kapr se považoval za nejchutnější a dostával přednost.|V závorce jsou mezi jinými rybami i lososi.|Odpověď ANO.
+6.2|Netolický jako pomocník jen začínal.|Nový chov zavedl, až „když byl povýšen“.|Odpověď NE.
+6.3|Rok v třecím rybníku, rok ve výtažném, pak dva až tři roky v největším.|1 + 1 + 2 = 4, ryby se tedy mohly prodat už po čtyřech letech.|Odpověď NE.
+6.4|Dělníci měli 4 až 6 grošů, sekáči 1,5 groše.|6 : 1,5 = 4, to je nejvýš čtyřnásobek, a 4 : 1,5 je ještě míň.|Víc než čtyřnásobek to není, odpověď NE.
+7|„Chytaly se jen ty největší“: ty největší ryby.|„Zavedl ho Štěpánek Netolický“: zavedl nový chov.|Odpověď A.
+8|„Byla zahájena“: stavbu zahájil někdo jiný, je to trpný rod.|„Podílelo se 800 dělníků“: dělníci to dělali sami, je to činný rod.|Odpověď D.
+9|Strava je jídlo a pití. Pivo i chleba pod to patří.|Žejdlík je míra, jako litr, to není druh stravy.|Odpověď B.
+10|Hledej slova, u kterých říkáš to, a spočítej slabiky v 1. pádě.|Sto-le-tí, o-ko-lí, sta-di-um: vždy tři.|Odpověď: století, okolí, stadiu.
+11.1|Vlasy padaly a dotýkaly se: rod mužský neživotný, -y.|Jejích ramen: čích? Těch vlasů patřících jí, dlouhé í je správně.|Odpověď ANO.
+11.2|Vytoužený má jedno n, nepřiblížíš má předponu při-.|Čárka za vedlejší větou je správně.|Odpověď ANO.
+11.3|Hlína dává hliněný, s jedním n.|V textu je n navíc.|Odpověď NE.
+11.4|Zřejmý dává zřejmě, žádné n tam není.|V textu je „zřejmně“.|Odpověď NE.
+12|Pranostika: na Lucii jsou noci kratší, ale den se ještě neprodlouží.|Noci trochu ubere, lidově upije.|Doplň upije.
+13.1|Začátek představí postavy a místo.|Bába promluví na dívku, kterou vyvrhlo moře. Na konci zjistí, že je nahá.|Patří sem část E.
+13.2|Část E končí slovem nahá.|„Moře ze mě všechno servalo – šaty“, a Bába jí dá šál.|Patří sem část B.
+13.3|Část B končí šálem.|„Byl měkký a šedivý“: ten šál.|Patří sem část D.
+13.4|Část D končí otázkou na jméno.|„Neuměla jsem jí odpovědět. Mé jméno vybledlo.“|Patří sem část C.
+13.5|Část C končí tím, že jí Bába vzala ruce.|„Pak je pustila“: je = ruce.|Patří sem část A.
+13.6|Část A končí dívkami, které musely domů.|„Nepomůže jim ani to“: jim = těm dívkám.|Patří sem část F.
+14|Autor seriál hodnotí a nelíbí se mu: „slabý odvar“. Pozitivní komentář to není.|Mluví o krocanovi, Chandlerovi a kachně bez vysvětlení, čtenář tedy musí Přátele trochu znát.|Odpověď A.
+15|Věta jednoduchá má jen jeden přísudek a musí být celá.|V A přísudek chybí, B a D jsou špatně spojené.|C má přísudek slouží a zbytek je přístavek. Odpověď C.
+16|Projdi text a slova si zdůvodni.|Význam dává významně, má n. Typ dává typický, s y.|Osobnosti se sjížděly: rod ženský, -y. Troj-úhelník má ú na začátku druhé části.|Odpověď: významně, typickou, sjížděly, trojúhelník.
+17.1|Kořen je smích, smě-. Přidej předponu.|Vý-směch, ú-směv: dvě slabiky, vzor hrad.|Odpověď je např. výsměch, úsměv.
+17.2|Kdo se učí? Hledej mužský rod podle vzoru muž bez předpony.|Učeň: dvě slabiky, bez učně jako bez muže.|Odpověď je učeň.
+18.1|Jerome o sobě říká „jakožto synovec“.|Synovec má tetu nebo strýce, tedy sourozence jednoho z rodičů.|Odpověď ANO.
+18.2|George posílal tetě dárky „z každého města“.|Kolikáté byly Drážďany, text neříká.|Odpověď NE.
+18.3|George šel do krámku v sobotu.|Vyprávět začal „krátce po setmění“, tedy v sobotu večer.|Odpověď ANO.
+18.4|George řekl, že nepatřila k dívkám, od kterých by čekal takové chování.|O jejím povolání nic neříká.|Odpověď NE.
+19|Shodný přívlastek stojí u podstatného jména a má stejný pád.|Té slečně, německé slovíčko, žádný důvod.|Odpověď: té, německé, žádný.
+20|Podívej se, co slovo v textu znamená.|„Vyjádřím se srozumitelně“ a nesrozumitelně jsou opaky.|„Stejně jsou ti Němci zvláštní“ neznamená stejným způsobem, „obyčejně“ je tu obvykle. Odpověď C.
+21|„Co prý si přeju“: prý ukazuje, že to říkala dívka.|„Dostanu ho,“ říká George sám a je to v uvozovkách, tedy přímá řeč.|Odpověď A.
+22|Nesklonné slovo se v pádech nemění: to apartmá, bez apartmá, v apartmá.|Praxi, mínění a bankovku skloňovat jde.|Odpověď D.
+23|Vtip je v záměně slov Kuss (polibek) a Kissen (polštář). Je to humor, ne nesmysl.|O polštářcích se dozvíš jen cenu, popsané nejsou.|Odpověď D.
+24|Vložená věta „kdy jsme smutní“ má čárky z obou stran.|V A chybí za vystupují, v C je na špatném místě, D má navíc čárku za odbavování.|Odpověď B.
+25.1|Půda z popela měla měsíční půdu „alespoň částečně simulovat“.|To znamená, že stejná nebyla.|Odpověď NE.
+25.2|V roce 1969 byla půda jen odebrána.|Pěstovalo se až v květnu 2021.|Odpověď NE.
+25.3|Semínka vyklíčila za dva dny a dalších šest dnů rostla normálně.|To je dohromady osm dnů.|Odpověď NE.
+25.4|Důvodem výzkumu je hledání potravy ve vesmíru.|Neúrodné oblasti Země mohou z výzkumu jen těžit.|Odpověď NE.
+26|„K velkému úžasu“ je ustálené spojení, „díky úžasu“ smysl nedává.|„Zakrněly. Přesto jde o průlom.“ Přestože by začínalo vedlejší větu a hlavní by chyběla.|Odpověď A.
+27|Obrovský = enormní. Excelentní znamená vynikající.|Přiměřený = adekvátní. Abnormální znamená neobvyklý.|Odpověď A.
+28|Nelsonova slova jsou v uvozovkách, je to citace z „jednoho rozhovoru“, autor ho sám nevedl.|Svůj názor autor nepřidává.|Odpověď B.
+29.1|Věnována komu, čemu? Projektům, 3. pád.|Jakým projektům? Zaměřeným.|Správně je zaměřeným.
+29.2|O kom, o čem? 6. pád množného čísla.|Kolega: před -ích se g mění na z.|Správně je kolezích.
+30.1|Odděl předponu: se-skočit.|Má samohlásku, je tedy slabičná a jen jedna.|Odpověď A.
+30.2|Odděl předpony: za-u-važ-ovat.|Obě jsou slabičné, kořen važ má tři hlásky.|Odpověď C.
+30.3|Odděl předpony: do-vy-práv-ět.|Obě jsou slabičné, kořen práv má čtyři hlásky.|Odpověď D.

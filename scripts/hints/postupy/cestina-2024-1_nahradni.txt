@@ -1,0 +1,54 @@
+1|Zklidnit znamená udělat klidným. Změna stavu, předpona z-.|Ve větě A je „sklidnil“ se s.|Odpověď A.
+2|Syn otci říká: „Neslyšíš jeho hlas? Král duchů mi šeptá.“|Otec se to tedy po cestě dozvěděl, jen tomu nevěřil.|Vrby si spletl syn, ne otec. Odpověď B.
+3|Anafora: verše hned po sobě začínají stejně.|V páté části: „Mé dcerky tě chtějí“ a „Mé dcerky hlídají“.|V šesté části takový začátek není. Odpověď C.
+4|Ve druhé části mluví otec a syn. Král duchů promluví až ve třetí. První tvrzení neplatí.|Smutný příběh s nadpřirozenou bytostí a smrtí je balada. Druhé platí.|Odpověď B.
+5.1|Kdo nebo co chybí? Spánek i strava.|Podmět je několikanásobný. Lidem je předmět.|Podmět: spánek, strava, přísudek: chybí.
+5.2|Kdo nebo co byly osvěžením? Sklenice.|Limonády je 2. pád, jen rozvíjí sklenice.|Podmět: sklenice, přísudek: byly osvěžením.
+6.1|Citově zabarvené slovo ukazuje pocit mluvčího.|V první větě je to hňup. Ve druhé větě žádné není, škodolibá je běžné slovo.|Odpověď D.
+6.2|V první větě je to brebentí.|Ve druhé hatmatilka.|V každé je jedno, odpověď B.
+6.3|Exkrementy je odborné, neutrální slovo. Páchnoucí a sáčky taky.|Pocit mluvčího neukazuje žádné.|Odpověď A.
+7.1|Rok 1986 je rok Nobelovy ceny.|Mikroskop sestrojil už v roce 1932.|Odpověď NE.
+7.2|„Všichni zmínění muži vyráběli pouze optické mikroskopy.“|Patří tam Janssenovi i van Leeuwenhoek.|Odpověď ANO.
+7.3|Dvojnásobně zvětší kapka vody objekt.|Smyčka zůstane stejná.|Odpověď NE.
+7.4|První mikroskop byl na konci 16. století.|Van Leeuwenhoek se narodil roku 1632, tedy až v 17. století.|Odpověď ANO.
+8|„Vytvarujeme, pomažeme, ponoříme“: to je postup krok za krokem.|Slovesa jsou v oznamovacím způsobu, zvládnete taky. Rozkaz by byl zvládněte.|Odpověď A.
+9|275násobné zvětšení mají dochované mikroskopy, to je jisté.|500násobné je podle některých vědců jen možné.|„Určitě ano“ jde jen na první otázku, odpověď A.
+10|„Vlákna látek, které prodával“: byl obchodník s textilem, prodával látky.|„Smyčku pomažeme a ponoříme ji do vody“: ji = smyčku.|Odpověď C.
+11|Antonyma jsou opaky.|Zaslouženě znamená právem, neoprávněně znamená neprávem.|Určitě a nepochybně znamenají totéž. Odpověď D.
+12|Spojka spojuje slova nebo věty.|Vlasy či krev, je možné, že…, a.|Předložky jako pod, za nebo na sem nepatří.|Odpověď: a, či, že.
+13.1|Sloni porazili: mužský životný, -i. Koho, co? Kůly, 4. pád, -y.|Kůl má uprostřed ů, řetězy jsou v 7. pádě s -y.|Odpověď ANO.
+13.2|Vyzývat má ý, trpělivost je s vo.|Výsledky budou zveřejněny: mužský neživotný, -y.|Odpověď ANO.
+13.3|Shrabat dohromady má předponu s-. Spadané (spadat) má jedno n.|Poprosil se píše s i, abych je správně.|Odpověď ANO.
+13.4|Zkreslit znamená udělat křivým, předpona z-.|V textu je „skreslil“.|Odpověď NE.
+14|Odděl předponu a podívej se na její poslední hlásku.|Na-dávka, po-díl, pře-dlouhý: končí na samohlásku.|Pozor na nad-, pod- a před-, ty končí na d.|Odpověď: nadávka, podíl, předlouhý.
+15.1|Začátek přivádí postavu.|Smrtka překročí práh a pozdraví Citru jménem.|Patří sem část A.
+15.2|Část A končí pozdravem „Ahoj, Citro“.|„Skutečnost, že zná její jméno, ji ochromila.“|Patří sem část D.
+15.3|Část D končí matčinou výzvou, ať odpoví.|„Dobrý den, Vaše Ctihodnosti,“ řekne Citra. Přijde i bratr Ben.|Patří sem část B.
+15.4|Část B končí Benem, který se dívá na sestru a matku.|„Hlavou se mu honilo totéž“: mu = Benovi.|Patří sem část F.
+15.5|Část F končí smrtkou, který ucítil něco lákavého.|„Potom přešel do obýváku a čekal na oběd.“ Matka zmizí v kuchyni.|Patří sem část E.
+15.6|Část E končí v kuchyni.|„Pachtila se tam s obědem“: tam = v kuchyni.|Patří sem část C.
+16|Projdi text a slova si zdůvodni.|Týden + ní dá týdenní. Poutače nalákaly: rod mužský neživotný, -y.|Soutěska se píše se s, úzké soutěsky. Extrémní dává extrémně, má n.|Odpověď: týdenní, nalákaly, soutěsky, extrémně.
+17|Mluví táta: „Pepo, taky se to nemusím dozvídat až teď!“ Je to jeho výtka.|Táta je rozzlobený, vykřičník se k tomu hodí.|Odpověď C.
+18|Kdo je nevýrazný, je „neslaný nemastný“.|Pavla je žena, tedy neslaná nemastná.|Doplň nemastná.
+19.1|Chladněji bylo v té mlze.|O celé knihovně text nemluví.|Odpověď NE.
+19.2|Slova řekl muž u stěny a Vasilisa v něm poznala svého otce.|Otec a dcera jsou příbuzní.|Odpověď ANO.
+19.3|Vasilisa rozrazila dveře a vtrhla do knihovny.|Že na chodbě nejsou jiné dveře, text neříká.|Odpověď NE.
+19.4|Schovala se za stejným závěsem „jako dnes ráno“.|Byla tam tedy ráno a teď znovu.|Odpověď ANO.
+20|Vylučovací poměr: buď jedno, nebo druhé.|„Skočit po krku Markovi, nebo se vrhnout na Severa?“|Neboli znamená totéž jinými slovy. Odpověď B.
+21|V knihovně byla Vasilisa, její otec, postava, která mu podala svíčku, a další přihlížející.|To je aspoň čtyři lidé. Bratr Sever přišel až později.|Odpověď C.
+22|Tikání je od tikat, váhání od váhat.|Obě označují děj a jsou ze slovesa.|Odpověď A.
+23|Dosaď význam. „Místo ní prostor zaplavila mlha“: místo = namísto. „Místo deseti přišlo pět“ taky.|Minuly dívku = prošly kolem, minuly roky = uplynuly. Málem vykřikla = skoro.|Hodinová ručička patří k hodinám, zpoždění trvá hodinu. Odpověď D.
+24|7. pád: s kým, čím, mezi čím.|Mezi regály, prostoupila stěnou, několika skoky: tam 7. pád je.|„Z chodby“ je 2. pád, „kroky“ je 1. pád. Odpověď D.
+25.1|Text vyjmenovává nemocnice, automobily a letadla.|Pořadí v čase z toho neplyne.|Odpověď NE.
+25.2|Čtverec 5×5 cm udrží až 80 kilogramů.|To je přesně totéž.|Odpověď ANO.
+25.3|55 milionů metrů se prodávalo ročně.|Celkem to tedy bylo mnohem víc.|Odpověď NE.
+25.4|Osm let trval výzkum.|Lidé se smáli vynálezu, ne tomu, jak dlouho to trvalo.|Odpověď NE.
+26|„Začala vyrábět tenisky, čímž způsobila revoluci“: čímž odkazuje na celou předchozí větu.|„Díky němu mohly boty zapínat“: díky zipu.|Odpověď C.
+27|Zkoušej „bude“: bude sahat jde.|Bude najít, bude využít, bude zjistit nejde, ta jsou dokonavá.|Odpověď B.
+28|Úspěch se píše s ú na začátku a po předponě nej- zůstává: nejúspěšnější.|Ve větě č. 1 je „nejůspěšnější“, chyba. Věta č. 2 je správně.|Odpověď D.
+29.1|Výsledky koho, čeho? Průzkumu, 2. pád.|Jakého průzkumu? Provedeného.|Správně je provedeného.
+29.2|Zamítli jsme koho, co? Hypotézu, 4. pád.|Jakou hypotézu? Předloženou.|Správně je předloženou.
+30.1|„Pokud získá zlato“ rozvíjí sloveso proslaví se.|„Kteří se o sport nezajímají“ rozvíjí lidmi, tedy podstatné jméno.|Odpověď E.
+30.2|Vedlejší je jen „že nás vezme k moři“.|Co slíbil? Rozvíjí tedy sloveso.|Odpověď A.
+30.3|„Když ztratila mobil“ a „až se třásl“ rozvíjejí sloveso rozčílil se.|První a třetí věta jsou vedlejší.|Odpověď D.
+30.4|Vedlejší je jen „jejichž cílem je zábava“.|Jaké hry? Rozvíjí podstatné jméno.|Odpověď C.

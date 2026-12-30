@@ -1,0 +1,32 @@
+1|Číslo a jeho opačné číslo jsou stejně daleko od nuly.|Dohromady je mezi nimi 6, od nuly je to polovina.|Číslo je 3.
+2.1|Dílů je 6 + 5 + 3 = 14.|Díl: 21 : 14 = 1,5 cm.|6 · 1,5 = 9 cm.
+2.2|Díl má 21 : 14 = 1,5 cm.|Kratší strany mají 5 a 3 díly, liší se o 2 díly.|2 · 1,5 = 3, liší se o 3 cm.
+3.1|2 · 9/10 = 9/5 a 9/5 : 3 = 3/5.|2 · 3/5 = 6/5.|10/5 − 6/5 = 4/5.
+3.2|9/5 = 45/25.|3/5² = 3/25 a (−3/5)² = 9/25.|45/25 − 3/25 + 9/25 = 51/25.
+4.1|a − 4a = −3a, na druhou 9a².|3a · (3a + 2) = 9a² + 6a.|V závorce zbude −6a, na druhou 36a².
+4.2|(2b + 1) · (2b − 1) = 4b² − 1.|−b + b = 0, druhý člen zmizí.|4b² − 1 + 1 = 4b².
+5.1|Vlevo: 5x : 4 − 2 : 4 = 1,25x − 0,5.|Vpravo je totéž: 1,25x − 0,5.|Platí to pro každé číslo, rovnice má nekonečně mnoho řešení.
+5.2|Vynásob rovnici třemi: 2x + 2 = −(2x − 1) − 3.|2x + 2 = −2x − 2.|4x = −4.|x = −1.
+6.1|Čtvrtina krabic je jen bílá, 120 zbývajících jsou tři čtvrtiny.|Čtvrtina: 120 : 3 = 40.|4 · 40 = 160 krabic.
+6.2|Jen bílých krabic je 120 : 3 = 40.|Ve 120 krabicích je bílá polovina, to dá 60 plných krabic.|40 + 60 = 100 krabic.
+6.3|Bílá mýdla zaplní 40 + 60 = 100 krabic. V jedné je 1 200 : 100 = 12 mýdel.|Všech krabic je 160.|160 · 12 = 1 920 mýdel.
+7.1|Kratší odvěsna trojúhelníku: 100 − 64 = 36, tedy 6 cm.|Obdélník: strany 18 a 8 cm, obvod 52 cm.|Lichoběžník: základny 12 a 24 cm, ramena 10 cm, obvod 56 cm.|Liší se o 4 cm.
+7.2|Kratší odvěsna trojúhelníku: 100 − 64 = 36, tedy 6 cm.|Na straně AB jsou tři: 3 · 6 = 18 cm.
+7.3|Trojúhelník se jen přesunul, obsah je stejný jako u obdélníku.|Kratší odvěsna má 6 cm, strana AB 18 cm.|18 · 8 = 144 cm².
+8.1|7,5 km = 7 500 m za 60 minut.|Za 1 minutu: 7 500 : 60 = 125 m.|Za 2 minuty 250 m.
+8.2|45° 45′ + 45° 45′ = 91° 30′.|180° − 91° 30′ = 88° 30′.|Desetinným číslem 88,5°.
+8.3|Jeden čtverec: 90 000 : 36 = 2 500 m².|Odmocnina z 2 500 je 50 m.
+9|Pravý úhel je u D, protože je to roh obdélníku. XY je přepona.|Střed kružnice je uprostřed přepony: najdi střed S úsečky XY.|Opiš z S kružnici procházející X, projde i body D a Y.
+10|D leží na přímce p a úhel XDY je pravý. D tedy leží na kružnici s průměrem XY.|Narýsuj ji. Protne p ve dvou bodech, D je ten vzdálenější od B. Jen tak budou X a Y uvnitř stran.|A: veď z B kolmici na přímku DX.|C: veď z B kolmici na přímku DY. Spoj obdélník.
+11.1|Soused má 1,5krát větší zásobu než my.|Našim koním by vydržela 12 · 1,5 = 18 dnů.|Správně je NE.
+11.2|Soused má dvakrát víc koní, snědí naši zásobu dvakrát rychleji.|12 : 2 = 6 dnů, ANO.
+11.3|Větší zásoba by našim koním stačila na 18 dnů.|Sousedových koní je dvakrát víc: 18 : 2 = 9 dnů.|ANO.
+12|Rovné části pásu: od prvního ke třetímu středu je 6 cm, nahoře i dole, tedy 12 cm.|Dva půlkruhy na krajích dají celou kružnici: 2 · 3,14 · 1 = 6,28 cm.|Celkem 18,28 cm, asi 183 mm.|Je to víc než 180 mm, odpověď A.
+13|Celý kvádr: 5 · 4 · 5 = 100 cm³.|Otvor: 4 · 4 · 4 = 64 cm³.|100 − 64 = 36 cm³, odpověď D.
+14|100 cm³ dřeva má 50 g, 1 cm³ tedy 0,5 g.|Otvor má 64 cm³.|64 · 0,5 = 32 g, odpověď D.
+15.1|Václav má za hodinu o třetinu víc než Pavel: 400 Kč.|Pavel má o 100 Kč méně.|100 : 400 = 25 %, odpověď C.
+15.2|60 hodin jsou dvě třetiny Pavlových, Pavel odpracoval 90.|To je o 30 víc.|30 : 60 = 50 %, odpověď E.
+15.3|Pavel: 90 · 300 = 27 000 Kč. Václav: 60 · 400 = 24 000 Kč.|Rozdíl 3 000 Kč.|3 000 : 24 000 = 12,5 %, odpověď B.
+16.1|Kratší strana se třikrát prodloužila o 3 cm, delší třikrát o 1 cm.|Kratší: 11 − 9 = 2. Delší: 12 − 3 = 9.|2 cm, 9 cm.
+16.2|Po třetím: 11 a 12 cm.|Po čtvrtém: 11 + 3 = 14 a 12 + 1 = 13.|Po pátém: 13 + 3 = 16 a 14 + 1 = 15.|15 cm, 16 cm.
+16.3|Po pátém je obdélník 15 × 16 cm. Strany se teď střídají, za dvě prodloužení vzroste každá o 4 cm.|Od pátého do stopátého je 100 prodloužení, tedy 50 dvojic: 50 · 4 = 200 cm.|215 cm, 216 cm.
