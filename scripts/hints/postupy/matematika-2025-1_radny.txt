@@ -1,0 +1,32 @@
+1|Součet: 16 + 4 = 20.|Součin: 16 · 4 = 64, odmocnina z něj je 8.|20 : 8 = 2,5, tedy 2,5krát větší.
+2.1|V závorce na dvanáctiny: 9/12 − 10/12 = −1/12.|(−3) · (−1/12) = 3/12.|Zkrať: 1/4.
+2.2|Horní část: odmocnina z 25 je 5, odmocnina ze 4 je 2, tedy 5/2.|Dolní část: 3 · (9 − 4) = 15 a pod ním odmocnina z 25 − 16 = 9, tedy 3. 15 : 3 = 5.|5/2 : 5 = 1/2.
+3.1|Vzorec: (a + b)² = a² + 2ab + b².|2ab je 18a, takže b = 9.|Druhé číslo je b² = 81. Doplníš 9; 81.
+3.2|−(n + 2) · (−n) = n² + 2n.|(3 − n) · (n + 1) = 3n + 3 − n² − n = −n² + 2n + 3.|Sečti: 2 + n² + 2n − n² + 2n + 3 = 4n + 5.
+3.3|Roznásob: 18x − x² + 144 − 18x.|18x se zruší, zbude 144 − x².|Rozdíl druhých mocnin 12² − x²: (12 − x) · (12 + x).
+4.1|Roznásob: 4 − 7/10 x − 1/5 x + 16 = 1/10 x.|Vlevo sečti: 20 − 9/10 x = 1/10 x.|20 = 10/10 x.|x = 20.
+4.2|Roznásob: y − 0,1y − 0,5 = 0,9y + 0,5.|0,9y − 0,5 = 0,9y + 0,5.|0,9y se zruší a zbude −0,5 = 0,5. To neplatí.|Rovnice nemá řešení.
+5.1|Pozemek má 30 · 30 = 900 m². Dům má pětkrát méně, 180 m².|Délka domu je 30 : 2 = 15 m.|Šířka: 180 : 15 = 12, tedy b = 12 m.
+5.2|Rybníček je 18 % z 900 = 162 m².|Dům má 900 : 5 = 180 m².|Zbývá 900 − 180 − 162 = 558 m².
+6.1|10 mm je 1 cm.|Objem: 1 500 · 1 = 1 500 cm³.|1 000 cm³ je 1 litr, takže 1,5 litru.
+6.2|3 litry jsou 3 000 cm³.|Výška: 3 000 : 1 500 = 2 cm.|To je 20 mm.
+7.1|Přímky r a s jsou rovnoběžné a p je obě protíná.|α a úhel 30° jsou proto úhly střídavé, tedy stejné.|α = 30°.
+7.2|Přímka q svírá s r úhel 130° a jeho vedlejší úhel má 180° − 130° = 50°.|Přímka s je s r rovnoběžná, u ní je úhel stejný.|β = 50°.
+7.3|Přímky q, s a t tvoří pravoúhlý trojúhelník: u s a t je 90°, u s a q je β = 50°.|Třetí úhel, mezi q a t, je 180° − 90° − 50° = 40°.|γ je k němu vedlejší: 180° − 40°, tedy γ = 140°.
+8.1|Rostliny jsou dokola, takže mezer je stejně jako rostlin, 65.|65 · 40 cm = 2 600 cm.|Obvod je 26 metrů.
+8.2|Nejdelší stranu rozděl na 4 díly, ostatní tři strany mají po 3 dílech. Celkem 13 dílů.|65 mezer : 13 = 5 mezer na díl. Nejdelší strana má 20 mezer, protější 15.|Rostlin je na straně vždy o jednu víc než mezer: 21 a 16.|Liší se o 5 rostlin.
+8.3|Skupinka červených a dvojice bílých se opakuje. Počet rostlin v jednom opakování musí beze zbytku dělit 65.|65 = 5 · 13. Opakování může mít 5 rostlin (3 červené, 2 bílé) nebo 13 rostlin (11 červených, 2 bílé), případně všech 65.|Po pěti: 13 opakování · 3 = 39 červených. Po třinácti: 5 · 11 = 55. Při jednom opakování 63.|Nejméně je to 39 červeně kvetoucích rostlin.
+9|Průsečík přímek p a q označ S. Větší úhel je ten tupý. Osu narýsuj kružítkem: z S naznač stejně daleko bod na p i na q, z nich dva stejně velké oblouky, jejich průsečík spoj s S. To je osa o.|Přímky p a q jsou úhlopříčky obdélníku a S jeho střed. Strana MN je kolmá k ose o.|Veď bodem R kolmici k ose o. Kde protne p a q, tam jsou M a N.|Opiš z S kružnici procházející M. Na druhých koncích úhlopříček protne přímky v bodech K a L. Spoj obdélník KLMN.
+10|Výška na stranu c je na ni kolmá. Veď proto bodem B kolmici k přímce p, na ní leží strana AB.|Těžnice půlí stranu c. Kde kolmice protne přímku q, tam je střed S strany AB.|Prodluž BS za S o stejnou délku, tam je A.|Spoj trojúhelník ABC.
+11.1|Kvádr má 12 hran: čtyři po 1 cm, čtyři po 2 cm, čtyři po 3 cm.|4 · (1 + 2 + 3) = 24 cm.|ANO.
+11.2|Při slepení zmizí z povrchu dvě slepené stěny. Dva samostatné kvádry mají dohromady pokaždé stejný povrch.|U M jsou slepené stěny 1 × 3 cm, zmizí 2 · 3 = 6 cm². U N stěny 2 × 3 cm, zmizí 2 · 6 = 12 cm².|Rozdíl je 6 cm², ANO.
+11.3|Povrch zmenší jen plocha, kde se kvádry dotýkají.|U P, Q i R je to obdélník 1 × 2 cm, všude stejně.|Povrch je tedy stejný, ANO.
+12|Neplavci: 20 · 10 · 1 = 200 m³.|Plavci: hloubka roste od 1 do 2 m, v průměru 1,5 m. 20 · 10 · 1,5 = 300 m³.|Celkem 500 m³, odpověď A.
+13|V prvním termínu bylo přihlášek 120 % míst, ve druhém 130 %. Dohromady 250 % míst jednoho termínu.|250 % je 375, 100 % je 150 míst.|Odmítnuto bylo 20 % + 30 % = 50 %, tedy 75 přihlášek. Odpověď B.
+14|Součet všech známek: 20 · 1,8 = 36.|Jedniček označ x, dvojek je taky x, trojek 20 − 2x. Součet: x + 2x + 3 · (20 − 2x) = 36.|60 − 3x = 36, takže x = 8.|Jedničku dostalo 8 žáků, odpověď D.
+15.1|Hráčů bylo 10 · 11 = 110, organizátorů 200 − 110 = 90.|90 : 200 = 45 %, odpověď B.
+15.2|Družstev s jedním mužem je čtyřikrát víc než s jednou ženou: 16 a 4.|V 16 družstvech jsou 2 ženy, ve 4 družstvech jedna: 32 + 4 = 36 žen.|Soutěžících je 60. 36 : 60 = 60 %, odpověď E.
+15.3|Skokanů bylo o polovinu víc než 12, tedy 18.|18 je 60 % běžců, běžců tedy bylo 30.|Všech je 12 + 18 + 30 = 60. Běžci tvoří 50 %, odpověď C.
+16.1|Tmavé obrazce mají 4, 8, 12 obdélníčků a strany 5, 8, 11 cm. Vždy přibudou 4 obdélníčky a 3 cm.|Od 5 do 20 cm je to 15 cm, tedy 5 kroků po 3 cm.|4 + 5 · 4 = 24 obdélníčků.
+16.2|Tmavý: od 5 do 23 cm je 6 kroků, 4 + 6 · 4 = 28 obdélníčků.|Světlý začíná na 8 obdélníčcích a 7 cm, vždy přibudou 4 obdélníčky a 2 cm. Od 7 do 23 je 8 kroků, 8 + 8 · 4 = 40.|40 − 28 = 12, liší se o 12 obdélníčků.
+16.3|Porovnej obrazce se stejným počtem. Při 8 obdélníčcích je bílý čtverec v tmavém 4 cm a ve světlém 1 cm, rozdíl 3 cm.|Při každém přidání 4 obdélníčků naroste tmavý o 3 cm a světlý o 2 cm, rozdíl se tedy zvětší o 1 cm.|Z 3 na 10 je to 7 kroků: 8 + 7 · 4 = 36 obdélníčků.

@@ -1,0 +1,27 @@
+1|Pět švadlen za 24 hodin: 5 · 24 = 120 hodin práce jedné švadleny.|Zakázka o polovinu větší: 120 + 60 = 180 hodin.|Čtyři švadleny: 180 : 4 = 45 hodin.
+2|Celé těžítko: 3,14 · 10 · 10 · 12 = 3 768 cm³.|Modrá část: 3,14 · 5 · 5 · 8 = 628 cm³.|Čiré sklo: 3 768 − 628 = 3 140 cm³.
+3.1|První závorka: 2 : 3/2 = 4/3 a 4/3 : 1/2 = 8/3.|Druhá závorka: 5/6 : 3/4 = 10/9 a 10/9 : 2/3 = 5/3.|Sečti: 8/3 + 5/3 = 13/3.
+3.2|Čitatel: 13/10 − 14/10 = −1/10.|Jmenovatel: 4/30 + 5/30 = 9/30 = 3/10.|−1/10 : 3/10 = −1/3.
+4.1|V závorce odečti: a − a/4 = 3/4 a.|Umocni číslo i písmeno: (3/4)² = 9/16.|9/16 a².
+4.2|9a² je (3a)² a 16 je 4².|Rozdíl druhých mocnin: (3a − 4)(3a + 4).
+4.3|(c − 5) · (2 − 3c) = 2c − 3c² − 10 + 15c.|c − 2c = −c, takže −(−c) · 3c = +3c².|Sečti: −3c² + 17c − 10 + 3c² − 7c = 10c − 10.|Vytkni desítku: 10(c − 1).
+5.1|(x + 1)² = x² + 2x + 1. Levá strana: −2x − 8 − 3x² − 6x − 3.|Pravá strana: 2x − 3x². Členy −3x² se zruší.|−8x − 11 = 2x, tedy −11 = 10x.|x = –1,1.
+5.2|Vynásob rovnici pěti: 30 − 2 · (3 − 2y) = 20y.|30 − 6 + 4y = 20y.|24 = 16y.|y = 24/16, po zkrácení y = 3/2.
+6.1|Výška je strana BC. V pravoúhlém trojúhelníku ABC je přepona 41 a odvěsna 40.|41² − 40² = 1 681 − 1 600 = 81, výška je 9 cm.|Obsah: (40 + 28) : 2 · 9 = 34 · 9 = 306 cm².
+6.2|Spusť z D kolmici na AB. Odřízne kousek 40 − 28 = 12 cm.|Rameno je přepona trojúhelníku s odvěsnami 12 a 9: 144 + 81 = 225.|Odmocnina je 15 cm.
+7.1|Na němčinu chodí 14 − 5 = 9 chlapců a 4 dívky, celkem 13 žáků.|Na angličtině je taky 13 žáků.|Dívek je 13 − 5, tedy 8 dívek.
+7.2|Na němčině je 9 chlapců a 4 dívky, 13 žáků.|Obě skupiny jsou stejné: 2 · 13 = 26 žáků.
+8.1|Čtvrtkružnice mají poloměr 10 cm. Čárkovaný obdélník má 20 · 10 = 200 cm².|Dva čtvrtkruhy jsou půlka kruhu: 3,14 · 100 : 2 = 157 cm².|200 − 157 = 43 cm².
+8.2|Dvě čtvrtkružnice dají půlku kružnice: 2 · 3,14 · 10 : 2 = 31,4 cm.|Přičti úsečku: 31,4 + 20 = 51,4 cm.|Zaokrouhleno 51 cm.
+9|CS je v rovnostranném trojúhelníku výška. Strana AB je proto kolmá k CS a prochází bodem S. Narýsuj tuto kolmici.|Výška svírá se stranou úhel 30°. Pomoz si pomocným rovnostranným trojúhelníkem se stranou CS: opiš z C a ze S oblouky s poloměrem CS, vznikne úhel 60°, a ten rozpul.|Od polopřímky CS nanes 30° na jednu i druhou stranu.|Kde tato ramena protnou kolmici, tam jsou A a B. Spoj trojúhelník ABC.
+10|Úhlopříčky obdélníku jsou stejně dlouhé, takže AC je stejně dlouhá jako BD, tedy jako AE.|Opiš z A kružnici s poloměrem AE. Přímku p protne v E a ještě v jednom bodě, to je C.|U vrcholu B je pravý úhel. Veď z C kolmici k AE, její pata je B.|Doplň D: AD je rovnoběžná a stejně dlouhá jako BC. Spoj obdélník.
+11|α je vedlejší k δ: 180° − 107° = 73°.|γ = 180° − 73° − 23° = 84°.|84° − 73° = 11°, odpověď B.
+12|Prohlédni si čárkovanou čáru z horního rohu doprostřed spodní strany. Je to rameno, a přitom se skládá ze dvou základen sousedních trojúhelníků.|Rameno je tedy dvakrát delší než základna. Obvod jednoho trojúhelníku je 5 základen: 30 : 5 = 6 cm, rameno má 12 cm.|Obvod obrazce tvoří 4 ramena a 3 základny: 4 · 12 + 3 · 6 = 66 cm. Odpověď C.
+13|Stranu čtverce označ s. Obdélník v A má strany s a s/2, obvod 3s.|Obdélník v B má strany s a s/5, obvod 2,4s.|Rozdíl 0,6s = 6 cm, s = 10 cm.|Obvod čtverce: 4 · 10 = 40 cm, odpověď A.
+14|Zapiš rovnici: 2x − 135 = x/2.|Vynásob dvěma: 4x − 270 = x.|3x = 270, x = 90. Odpověď D.
+15.1|10 metrů je 1 000 cm a na plánu je to 10 cm.|1 000 : 10 = 100, měřítko je 1 : 100.|Tvrzení neplatí, NE.
+15.2|2 dm jsou 20 cm na plánu.|Každý centimetr je ve skutečnosti 1 metr, tedy 20 m.|ANO.
+15.3|Délky jsou v poměru 1 : 100. U obsahu se násobí dvakrát, na délku i na šířku.|Poměr obsahů je 1 : 10 000.|Správně je NE.
+16.1|Úrok: 13,5 % z 20 000 = 2 700 Kč.|Vrátí 20 000 + 2 700 = 22 700 Kč.|Odpověď A.
+16.2|Úrok: 2,5 % z 1 000 000 = 25 000 Kč.|Daň: 15 % z 25 000 = 3 750 Kč.|25 000 − 3 750 = 21 250 Kč, odpověď C.
+16.3|Po zlevnění o 10 %: 20 000 − 2 000 = 18 000 Kč.|Zdražení je 10 % z nové ceny, tedy 1 800 Kč.|18 000 + 1 800 = 19 800 Kč, odpověď E.

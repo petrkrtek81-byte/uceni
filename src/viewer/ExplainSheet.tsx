@@ -14,6 +14,7 @@ import { noteTime } from "../lib/eta";
 import type { FoundHint } from "../lib/hints";
 import type { Snippet } from "../lib/pdf";
 import { hasAi, useSettings } from "../lib/settings";
+import { Steps } from "./Steps";
 import { Waiting } from "./Waiting";
 
 interface Props {
@@ -136,6 +137,9 @@ export const ExplainSheet: React.FC<Props> = ({
     if (found.length > 0) helped.current();
   }, [found]);
 
+  const [solved, setSolved] = useState(false);
+  useEffect(() => setSolved(false), [found, picked]);
+
   const askAi = () => {
     setWantAi(true);
     if (!aiReady) onNeedKey();
@@ -194,6 +198,7 @@ export const ExplainSheet: React.FC<Props> = ({
                   <p key={h}>{h}</p>
                 ))}
               </div>
+              {solved && <Steps list={hint.steps} />}
               <p className="help">Úloha s radou se nepočítá do bodů.</p>
             </>
           ) : (
@@ -226,6 +231,11 @@ export const ExplainSheet: React.FC<Props> = ({
             {hint && opened < hint.hints.length && (
               <button type="button" className="btn" onClick={() => setOpened(opened + 1)}>
                 Další rada
+              </button>
+            )}
+            {hint && hint.steps.length > 0 && opened >= hint.hints.length && !solved && (
+              <button type="button" className="btn" onClick={() => setSolved(true)}>
+                Ukaž celý postup
               </button>
             )}
             <button type="button" className="btn primary" onClick={askAi}>

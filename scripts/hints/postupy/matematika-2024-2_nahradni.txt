@@ -1,0 +1,27 @@
+1|2,7 km je 270 000 cm.|Adam: 270 000 : 75 = 3 600 kroků. Naďa: 270 000 : 60 = 4 500 kroků.|4 500 − 3 600 = 900.
+2|15 % je 150 korun, 1 % je 10 korun, původní cena byla 1 000 korun.|Celkem zlevnily o 150 + 200 = 350 korun.|350 : 1 000 = 35 %.
+3.1|Závorka: 1/6 − 2/6 = −1/6.|Vyděl: −1/6 · (−3/5) = 3/30 = 1/10.|Děleno 0,3: 1/10 · 10/3 = 1/3.
+3.2|Závorka: 2/5 − 1 = −3/5.|Násobení: 1/3 · (−3/5) = −1/5.|1/6 − 1/5 = 5/30 − 6/30 = −1/30.
+4.1|a · (−a) = −a² a 2² · 3a = 12a.|Sečti: −a² − 12a + 6a² = 5a² − 12a.|Vytkni a: a (5a − 12).
+4.2|Vzorec: (1/3)² − 2 · 1/3 · 4b + (4b)².|1/9 − 8/3 b + 16b².
+4.3|(2x + 3)² = 4x² + 12x + 9.|−4 · (x − 1)² = −4x² + 8x − 4.|Sečti i s −6x: 12x + 8x − 6x + 9 − 4.|14x + 5.
+5.1|Vynásob rovnici šesti: 6x − 3 · (x − 2) = 4x − 12.|6x − 3x + 6 = 4x − 12.|6 + 12 = 4x − 3x.|x = 18.
+5.2|Roznásob: 6x − 5 = −5 + 9x − 6.|−5 + 11 = 9x − 6x.|6 = 3x.|x = 2.
+6.1|Vagon 1. třídy má 10 · 6 = 60 míst, 2. třídy 10 · 8 = 80 míst.|Na jeden vagon 1. třídy jsou dva vagony 2. třídy: 60 + 160 = 220 míst.|440 : 220 = 2 takové trojice, vagonů 2. třídy je 4.
+6.2|Na jeden vagon 1. třídy (60 míst) připadají dva vagony 2. třídy (160 míst), dohromady 220 míst.|440 : 220 = 2 vagony 1. třídy.|2 · 60 = 120.
+7.1|Oběd A: 4 000 : 20 = 200 Kč.|Skupina 2: za 10 obědů A je 2 000, na 10 obědů B zbývá 2 800 Kč.|B stojí 280 Kč.
+7.2|A stojí 200 Kč a B 280 Kč.|Skupina 3: 5 · 200 + 5 · 280 = 2 400 Kč. Na 10 obědů C zbývá 3 000 Kč.|C stojí 300 Kč.
+8.1|Zaměstnání je 25 % dne, čtvrtina.|24 : 4 = 6 hodin.
+8.2|Volný čas je 10 % z 24 hodin: 2,4 hodiny = 144 minut.|Sport je 40 % z toho: 57,6 minuty.|Zaokrouhleno 58 minut.
+9|S je střed obdélníku, vrcholy jsou od něj stejně daleko. Opiš z S kružnici procházející A.|Kde protne přímku p, tam je D. Vyjdou dva body, D₁ a D₂.|Prodluž AS na dvojnásobek, tam je C. Prodluž DS na dvojnásobek, tam je B.|Úloha má dvě řešení, narýsuj oba obdélníky.
+10|S je střed BC: prodluž CS za S o stejnou délku, tam je B.|Strana AB je rovnoběžná s p. Veď bodem B rovnoběžku s p, na ní leží A.|Není řečeno, kde je pravý úhel. Je-li u A, veď z C kolmici k té rovnoběžce, její pata je A₁.|Je-li u C, veď bodem C kolmici k BC, kde protne rovnoběžku, tam je A₂. Úloha má dvě řešení.
+11|45 je čtvrtina dámských triček, ráno jich bylo 180.|180 je 60 %, všech triček bylo 300 a pánských 120.|Zůstalo 180 − 45 = 135 dámských a 60 pánských, celkem 195.|To je méně než 200, odpověď A.
+12|Celá série má 1 050 + 450 = 1 500 stran.|450 : 1 500 = 30 %.|Odpověď B.
+13|Maminka: 144 minut na 6 kg, 24 minut na 1 kg. Babička: 80 minut na 2 kg, 40 minut na 1 kg.|Za 120 minut oškrabe maminka 5 kg a babička 3 kg, dohromady 8 kg.|1 kg: 120 : 8 = 15 minut, odpověď C.
+14|γ je vedlejší k úhlu 126°30′: 180° − 126°30′ = 53°30′.|Přímky p a s jsou kolmé, α a β dají dohromady 90°.|90° + 53°30′ = 143°30′, odpověď C.
+15.1|Kdyby bylo všech 12 kg levnějších, stála by 300 Kč. Chybí 30 Kč.|Dražší kilogram přidá 5 Kč: 30 : 5 = 6 kg dražších a 6 kg levnějších.|Stejně, ANO.
+15.2|Jen levnější: 330 : 25 = 13,2 kg.|x má být celé číslo, to nejde.|Správně je NE.
+15.3|Co nejvíc kilogramů znamená co nejméně dražších. Bez dražších to nevyjde.|S 1 kg dražších zbývá 300 Kč, to je 12 kg levnějších. Vychází to, celkem 13 kg.|ANO.
+16.1|780 je 104 % neznámého čísla.|780 : 104 = 7,5, to je 1 %.|Číslo je 750, odpověď D.
+16.2|1/2 = 4/8, zvětšení je o 3/8.|Základ je 1/8, tedy 3krát víc.|300 %, odpověď A.
+16.3|Slabší čerpadlo: 150 : 2 = 75 litrů za hodinu, to jsou 3 díly, díl je 25 litrů.|Silnější: 7 · 25 = 175 litrů za hodinu.|5 · 175 = 875 litrů, odpověď E.

@@ -1,0 +1,31 @@
+1|Polovina z 2,5 je 1,25.|1/2 = 0,5.|1,25 − 0,5 = 0,75.
+2.1|25,6 : 0,2 = 128.|10² · 0,029 = 100 · 0,029 = 2,9.|128 − 2,9 = 125,1.
+2.2|První zlomek: odmocnina z 1,2² je 1,2 a 1,2 : 0,01 = 120.|Druhý: odmocnina z 0,01 na druhou je 0,01. 0,01 : 10 · 3 600 = 3,6.|120 − 3,6 = 116,4.
+3.1|Nahoře: 3/12 + 8/12 = 11/12.|Dole: 3 − 9/4 = 3/4 a 3/4 · 8/3 = 2.|11/12 : 2 = 11/24.
+3.2|Zlomek: 12/8 = 3/2 a 3 : 3/2 = 2.|12/3 · 5/8 = 4 · 5/8 = 5/2.|2 − 5/2 = −1/2.
+4.1|(a + 1) · (1 − a) = 1 − a².|a − a² + 2 − 2 + 2a².|a² + a.
+4.2|(n − 5/2) : 2 = n/2 − 5/4.|(1/2 − n)² = 1/4 − n + n².|Sečti: n² − n/2 − 1.
+5.1|Vynásob rovnici desíti: 4 + 8x − 10 = 2x − 15.|6x = −9.|x = −9/6, po zkrácení x = −3/2.
+5.2|Vynásob rovnici dvanácti: 4 · (3y − 1) − 2 · (5y − 2) = 9y + 24.|12y − 4 − 10y + 4 = 9y + 24.|2y = 9y + 24, tedy −7y = 24.|y = −24/7.
+6.1|Číslice 6, 3 a 5 už jsou použité. Výsledek začíná pětkou, odečti tedy víc než 3.|Zkoušej 4, 7, 8 a 9: 63 − 7 = 56 má dvakrát šestku a 63 − 8 = 55 dvakrát pětku.|Vyhovuje 63 − 9 = 54.
+6.2|Číslice 6, 3 a 5 už jsou použité. Výsledek začíná pětkou, odečti tedy víc než 3.|63 − 7 = 56 ani 63 − 8 = 55 nejdou, číslice se opakují.|Vedle 63 − 9 = 54 vyhovuje i 63 − 4 = 59.
+6.3|Součet začíná jedničkou. Je mezi 1 149 a 1 248, druhá číslice je tedy 2, protože 1 je použitá.|Zbývají číslice 0, 5, 6 a 7. Na místě jednotek 9 + 7 = 16, napíšeš 6. S číslicí 6 by vyšla 5, ale desítky by pak neseděly.|Desítky: 4 + 5 + 1 = 10, napíšeš 0.|849 + 357 = 1 206.
+7.1|Chybějící stolek a 2 židle stojí 9 200 − 7 800 = 1 400 Kč.|Čtyřikrát tolik: 4 stolky a 8 židlí za 5 600 Kč.|Do 9 200 chybí 12 židlí za 3 600 Kč.|Židle stojí 300 Kč.
+7.2|1 stolek a 2 židle stojí 9 200 − 7 800 = 1 400 Kč.|4 stolky a 8 židlí je 5 600 Kč, zbylých 12 židlí 3 600 Kč, židle 300 Kč.|1 400 − 600 = 800 Kč.
+8.1|Doprava je to 8 + 4 = 12 m. Přímo 13 m, takže dolů: 169 − 144 = 25, tedy 5 m.|Z toho 2 m jsou zapsané, poslední úsek má 3 m.|8 + 2 + 4 + 3 = 17 m.
+8.2|Doleva: 4 + 4 + 8 = 16 m.|Dolů 8 + 8 a zpátky nahoru 4, tedy 12 m.|256 + 144 = 400, odmocnina je 20 m.
+9|Úhlopříčky se půlí. Najdi střed S úsečky AC.|BD je dvakrát delší než AC, polovina BD je tedy dlouhá jako AC.|Opiš z S kružnici s poloměrem AC. Kde protne p, tam je jeden z vrcholů B, D.|Druhý vrchol je naproti přes S ve stejné vzdálenosti.|Kružnice protne p ve dvou bodech, úloha má dvě řešení.
+10.1|Střed je stejně daleko od všech vrcholů. Narýsuj osy dvou stran trojúhelníku.|Jejich průsečík je S.|Opiš z S kružnici procházející A, projde i body B a C.
+10.2|Úhlopříčky čtverce jsou průměry kružnice. Prodluž CS, na druhé straně kružnice je E.|Veď bodem S kolmici k CE.|Kde protne kružnici, tam jsou D a F. Spoj čtverec CDEF.
+11.1|Bílý čtverec má stranu a, tmavý 2a. Obvod prvního obrazce je stejný jako u obdélníku 4a × 2a: 12a = 96, a = 8 cm.|Tmavý čtverec: strana 16 cm, obvod 64 cm.|Správně je NE.
+11.2|Strana bílého čtverce je 96 : 12 = 8 cm.|Druhý obrazec má obvod jako čtverec 4a × 4a: 16 · 8 = 128 cm.|Správně je NE.
+11.3|Strana bílého čtverce je 8 cm, druhý obrazec má obvod 16 · 8 = 128 cm.|Třetí: dva první obrazce mají 192 cm, spojením zmizí dvě strany po 8 cm: 176 cm.|176 − 128 = 48 cm, ANO.
+12|Nad přímkou a: α + 15° + 2α = 180°, 3α = 165°, α = 55°.|V trojúhelníku dole je u průsečíku vrcholový úhel α a u přímky d taky α.|β = 180° − 55° − 55° = 70°, odpověď D.
+13|Ze sítě vyčti rozměry kvádru: 3, 4 a 2 dílky, tedy 6, 8 a 4 cm.|Krychlička má 3,9 cm. Na 8 cm se vejdou 2, na 6 cm jen 1, na 4 cm jen 1.|Celkem 2 · 1 · 1 = 2, to je méně než 3. Odpověď A.
+14|Hledej měsíc s polovinou předchozího: únor (60 ze 120), duben (60 ze 120), červen (20 ze 40) a červenec.|Současně má být o polovinu větší než následující. Po dubnu je květen se 40 a 40 + 20 = 60.|Je to duben, odpověď C.
+15.1|Překročila o 180 − 120 = 60 zakázek.|60 : 120 = 50 %, odpověď E.
+15.2|V prodejně: 1 000 − 200 = 800 Kč.|Na internetu o 320 Kč méně: 320 : 800 = 40 %.|Odpověď B.
+15.3|Šachy a vaření mají 60 členů a to je 40 %. Všech je 150.|Mužů: 150 − 84 = 66.|66 : 150 = 44 %, odpověď C.
+16.1|Za 4 kola prvního ujede druhé 3 kola. První tak získá jedno kolo a dostihne ho.|Za 10 kol se to stane po 4. a po 8. kole.|2krát.
+16.2|První dostihne druhé vždy po 3 kolech druhého autíčka.|50 : 3 = 16 a zbytek.|16krát.
+16.3|Za 3 kola druhého ujede první 4 kola. Za 5 kol druhého je to 20/3, tedy necelých 7 kol.|Proti sobě ujedou dohromady 5 + 6 a dvě třetiny, tedy 11 celých kol a kousek. Po každém společně ujetém kole se minou: 11krát.|K tomu minutí hned po startu: 12krát.

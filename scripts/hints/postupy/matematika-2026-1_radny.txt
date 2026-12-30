@@ -1,0 +1,32 @@
+1.1|Společný jmenovatel devíti a osmnácti je 18, proto 2/9 = 4/18.|Sečti čitatele: 4/18 + 5/18 = 9/18.|Zkrať devíti: A = 1/2.
+1.2|Místo dělení násob převráceným zlomkem: 2/9 : 5/18 = 2/9 · 18/5.|Zkrať 18 a 9, zbude dvojka: 2 · 2/5.|B = 4/5.
+1.3|Průměr je součet vydělený dvěma: (1/2 + 4/5) : 2.|Na společný jmenovatel: 5/10 + 8/10 = 13/10.|Děleno dvěma znamená dvakrát větší jmenovatel: C = 13/20.
+2.1|První závorka: −1,5 − 1 = −2,5.|Druhá závorka: −1,5 + 1 = −0,5.|Minus krát minus je plus: 2,5 · 0,5 = 1,25.
+2.2|Čitatel: 25/28 · (−2/5). Zkrať 25 s 5 a 2 s 28, vyjde −5/14.|Jmenovatel: 6/7 : 2 = 3/7 a 3/7 + 1 = 10/7.|Velká zlomková čára je dělení: −5/14 : 10/7 = −5/14 · 7/10.|Zkrať 5 s 10 a 7 se 14: vyjde −1/4.
+3.1|Výraz 9a² − 6a + 1 je vzorec (3a − 1)².|Dosaď a = 7: 3 · 7 − 1 = 20.|Umocni: 20² = 400.
+3.2|Roznásob závorku: 2n · (1 − 8n) = 2n − 16n².|Celý výraz je 1 − 2n + 2n − 16n². Členy −2n a +2n se zruší, zbude 1 − 16n².|To je rozdíl druhých mocnin 1² − (4n)², tedy (1 + 4n) · (1 − 4n).
+3.3|Roznásob první dvě závorky: (x + 2) · (1 − x) = x − x² + 2 − 2x = −x² − x + 2.|Druhá část: −2x · (−1/2) · x. Minus krát minus je plus a 2 · 1/2 = 1, takže vyjde +x².|Sečti: −x² − x + 2 + x². Druhé mocniny se zruší a zbude 2 − x.
+4.1|Roznásob obě strany: 0,5 − 2,5 + 0,5x = 0,5 − 4,5x.|Vlevo sečti čísla: −2 + 0,5x = 0,5 − 4,5x.|Všechna x doleva, čísla doprava: 5x = 2,5.|Vyděl pěti: x = 0,5.
+4.2|Odečti první rovnici od druhé. 3x zmizí a zbude 2y − (−y) = −4 − 11.|Tedy 3y = −15, takže y = −5.|Dosaď do první rovnice: 3x + 5 = 11, 3x = 6.|Řešení je x = 2, y = −5.
+5|Menší sud jsou 3 třetiny. Větší je o třetinu větší, má tedy 4 třetiny menšího.|4 třetiny jsou 360 litrů, jedna třetina je 360 : 4 = 90 litrů.|Menší sud: 3 · 90 = 270 litrů.
+6.1|Ke stánku ujel 2/3 cesty.|Do celé cesty chybí 1 − 2/3 = 1/3.|Od stánku k chatě je to x/3.
+6.2|Od nádraží ke stánku je to 2/3 x. Vrátil se o čtvrtinu téhle vzdálenosti.|1/4 · 2/3 x = 2/12 x.|Po zkrácení x/6.
+6.3|Od telefonu k chatě je to x/6 zpátky ke stánku a ještě x/3, dohromady x/6 + 2x/6 = x/2.|Polovina cesty je 24 km, celá cyklostezka má tedy x = 48 km.|Petr ujel ke stánku 2/3 ze 48 = 32 km, zpátky 48 : 6 = 8 km a od telefonu k chatě 24 km.|Celkem 32 + 8 + 24 = 64 km.
+7.1|Adam uběhne 10 km za 50 minut, tedy 1 km za 5 minut.|Za 30 minut uběhl 6 km a zbývaly mu 4 km.|Báře zbývaly taky 4 km, uběhla tedy 9 − 4 = 5 km.
+7.2|Bára uběhla 5 km za 30 minut, 1 km jí trvá 6 minut.|Celý okruh má 9 km: 9 · 6 = 54 minut.
+8.1|Podívej se na malý trojúhelník, který tvoří přímky q, o a strana AB. U paty kolmice má pravý úhel 90°.|Úhel u průsečíku přímek q a o doplňuje 100° do přímého úhlu: 180° − 100° = 80°.|Třetí úhel, ten u vrcholu B, je 180° − 90° − 80° = 10°.|Přímka o dělí úhel u B na dvě stejné půlky, proto i φ = 10°.
+8.2|Celý úhel u vrcholu B jsou dvě půlky po 10°, tedy 20°.|Střed kružnice opsané leží na straně AB, takže AB je průměr. Podle Thaletovy věty je u vrcholu C pravý úhel.|α = 180° − 90° − 20°, tedy α = 70°.
+9|Z bodu A veď kolmici k přímce b. Kde ji protne, tam je bod B.|Vezmi do kružítka délku AB a přidej 2 cm. To je délka strany BC.|Touhle délkou opiš z bodu B kružnici. Protne přímku c ve dvou bodech, C₁ a C₂.|Obě místa vyhovují, úloha má dvě řešení: trojúhelníky ABC₁ a ABC₂. Narýsuj oba.
+10|Přímka o je osa souměrnosti, takže C je zrcadlový obraz bodu A. Veď z A kolmici k přímce o a na druhou stranu nanes stejnou vzdálenost.|Průsečík kolmice s přímkou o je střed S, úhlopříčky se v něm půlí.|BD je dvakrát delší než AC. Od středu k bodu B je proto stejně daleko, jako měří celá úhlopříčka AC.|Tuhle délku nanes z bodu S po přímce o na obě strany, vzniknou B a D. Spoj A, B, C, D.
+11.1|Rýže má 35 % a cukr 25 %, dohromady 60 %.|Na kávu a banány zbývá 100 % − 60 % = 40 %.|Dvě pětiny jsou taky 40 %, takže ANO.
+11.2|Kávy i banánů je stejně, 36 tun. O 40 % se dělí napůl, káva má 20 %.|Poměr kávy a rýže je 20 : 35, po zkrácení pěti 4 : 7.|Tvrzení platí, ANO.
+11.3|Káva je 20 % a váží 36 tun. 5 % je čtvrtina z toho, 9 tun.|Rýže je 35 %, tedy 7krát 5 %: 7 · 9 = 63 tun.|ANO.
+12|Loni: 15 míst byla dvacetina, celé parkoviště mělo 15 · 20 = 300 míst.|Letos: 15 míst jsou 4 %. 1 % je 15 : 4 = 3,75 a 100 % je 375 míst.|375 − 300 = 75 míst, odpověď C.
+13|Na dvě stejná ramena zbývá 50 − 16 = 34 cm, jedno měří 17 cm.|Výška na základnu ji půlí na 8 cm. Vznikne pravoúhlý trojúhelník s přeponou 17 a odvěsnou 8.|Výška: 17² − 8² = 289 − 64 = 225, odmocnina je 15 cm.|Obsah: 16 · 15 : 2 = 120 cm², odpověď A.
+14|Podstavy jsou stejné, povrch se liší jen v bočních stěnách.|Rozdíl tvoří 4 obdélníky široké 3 cm a vysoké jako hledaný rozdíl v: 4 · 3 · v = 72.|v = 72 : 12 = 6 cm, odpověď B.
+15.1|Těleso A je ze 2 kvádrů, těleso B ze 3.|B má o 1 kvádr víc a základ jsou 2 kvádry z A: 1 : 2 = 50 %.|Odpověď E.
+15.2|Těleso B je ze 3 kvádrů, těleso C z 5.|B má o 2 méně a základ je teď 5 kvádrů z C: 2 : 5 = 40 %.|Odpověď D.
+15.3|Těleso C má 5 kvádrů po 2 cm³, tedy 10 cm³.|Otvor je krychlička s hranou 1 cm, má 1 cm³.|1 : 10 = 10 %, odpověď A.
+16.1|Jas za 14 sekund přidal 14 míčků.|Dok přidal 7krát po 2 míčcích, taky 14.|Pat bral v 5. a 10. sekundě, odebral 10 míčků.|14 + 14 − 10 = 18 míčků.
+16.2|Za každých 10 sekund přibude 10 + 10 − 10 = 10 míčků. Po 20 sekundách jich je 20.|Dál po sekundách: 21. s → 21, 22. s → 24, 23. s → 25, 24. s → 28, 25. s → 24 (Pat vzal 5), 26. s → 27, 27. s → 28, 28. s → 31.|Třicítka je poprvé překročená ve 28. sekundě.
+16.3|O 3 se počet změní v sudé sekundě, kdy přidá Jas i Dok a Pat nebere. V každé desítce sekund jsou to 4 takové: druhá, čtvrtá, šestá a osmá.|Za 70 sekund to bylo 7 · 4 = 28krát. 29. změna je v 72. sekundě a 30. v 74. sekundě.|Do 74. sekundy přidal Jas 74, Dok 37 · 2 = 74 a Pat vzal 14krát po 5, tedy 70.|74 + 74 − 70 = 78 míčků.

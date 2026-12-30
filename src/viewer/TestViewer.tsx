@@ -32,7 +32,7 @@ import {
 import { AiError } from "../lib/aiCore";
 import { hasAi, settingsStore, useSettings } from "../lib/settings";
 import { noteTime } from "../lib/eta";
-import { findHints, hintsFor, loadHints, numberTop, taskRect, taskTop } from "../lib/hints";
+import { findHints, hintsFor, loadHints, numberTop, stepsFor, taskRect, taskTop } from "../lib/hints";
 import {
   EMPTY_ARCH,
   archResult,
@@ -640,6 +640,7 @@ const Viewer: React.FC<{
 
   const actions: TaskActions = {
     hints: (id) => hintsFor(hints, id),
+    steps: (id) => stepsFor(hints, id),
     keyDoc: test.klic,
     keyPlace: (id) => answers?.u.find((i) => i.id === id)?.k,
     ownInk: (id) => (practice ? Promise.resolve(null) : archPicture(test, id)),

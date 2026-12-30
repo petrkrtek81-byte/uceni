@@ -1,0 +1,31 @@
+1|95 = 5 · 19.|Obě čísla jsou prvočísla, další dělitelé mezi 1 a 95 nejsou.|5; 19.
+2.1|(−3)² = 9 a 5² = 25.|−4 · (−4) = +16.|9 − 25 + 16 = 0.
+2.2|Závorka: 0,08 − 1 = −0,92.|−0,92 : 0,2 = −9,2 : 2.|−4,6.
+3.1|V závorce nejdřív násob: 12/5 · 3/20 = 36/100.|36/100 − 15/100 = 21/100.|21/100 · 25/7 = 3/4.
+3.2|První zlomek: 2 + 2/3 = 8/3 a 12 : 8/3 = 9/2.|Druhý zlomek: 2 · 2/3 = 4/3 a 4/3 : 18 = 2/27.|9/2 · 2/27 = 18/54 = 1/3.
+4.1|100 − 64 = 36, odmocnina je 6.|10x − 8 − 6x.|4x − 8.
+4.2|Ve vzorci je prostřední člen dvojnásobek součinu: 2 · y · ? = 10y, chybí 5.|Poslední člen je 5² = 25.|Do rámečků patří 5; 25.
+4.3|1 − 2n − 4n = 1 − 6n a (6n + 1) · (1 − 6n) = 1 − 36n².|(1 − 2n) · (−4n) = −4n + 8n².|Sečti: −28n² − 4n + 1.
+5.1|Roznásob: x + x + 0,18 = 0,2x.|2x − 0,2x = −0,18.|1,8x = −0,18.|x = −0,1.
+5.2|Vynásob rovnici osmnácti: 21 · (y − 3) − 2 · (6y + 6) = 6.|21y − 63 − 12y − 12 = 6.|9y = 81.|y= 9.
+6.1|Obě plné krabice: 47 − 16 = 31 kg.|Jedna plná: 31 : 2 = 15,5 kg.
+6.2|Plná krabice má 15,5 kg, poloprázdná 8 kg.|Rozdíl 7,5 kg jsou 3 činky.|7,5 : 3 = 2,5 kg.
+6.3|Plná krabice váží 15,5 kg a poloprázdná 8 kg, 3 činky tedy 7,5 kg.|Prázdná krabice: 8 − 7,5.|0,5 kg.
+7.1|60 z 80 schodů jsou tři čtvrtiny výšky.|Dana sešla zbývající čtvrtinu, ale po nižších schodech: 96 : 4.|24 schodů.
+7.2|Dana sešla 24 a ještě 30 schodů, dolů jí zbývalo 96 − 54 = 42 nižších schodů.|96 nižších je stejně vysoko jako 80 vyšších, tedy 6 nižších = 5 vyšších.|42 : 6 = 7 a 7 · 5 = 35 schodů.
+8.1|Strana čtverce je odmocnina ze 144, tedy 12 cm.|Obsah trojúhelníku: 12 · v : 2 = 30.|6v = 30, v = 5 cm.
+8.2|Bílé části mají dohromady taky 144 cm². Trojúhelníky 60, na lichoběžníky zbývá 84, na jeden 42 cm².|Základny jsou 12 a 9, průměr je 10,5 cm.|42 : 10,5 = 4 cm.
+9|S je střed: prodluž AS za S o stejnou délku, tam je C.|V bodě S nanes od polopřímky SA úhel 120° směrem k přímce p.|Kde jeho rameno protne p, tam je B.|Prodluž BS za S o stejnou délku, tam je D. Spoj rovnoběžník.
+10|Osa souměrnosti prochází vrcholem C a bodem Q. Narýsuj přímku CQ.|Ramena mají 5 cm: opiš z C kružnici s poloměrem 5 cm. Kde protne p, tam je jeden vrchol základny.|Druhý vrchol je jeho zrcadlový obraz podle přímky CQ.|Kružnice protne p ve dvou bodech, úloha má dvě řešení.
+11.1|Vlevo je v prostředním řádku čtverec na kraji, vpravo chybí. Jeden čtverec leží uvnitř navíc.|Přesuň ho z vnitřku na pravý kraj stejného řádku.|Útvar je teď souměrný svisle i vodorovně, šikmo ne, protože je vyšší než širší. Má 2 osy, ANO.
+11.2|Dole vyčnívá jeden čtverec uprostřed, nahoře leží stejný čtverec moc nízko, uvnitř útvaru.|Přesuň horní čtverec o dvě pole výš, nad útvar.|Útvar je stejný ze všech čtyř stran, má osu svislou, vodorovnou a dvě šikmé, tedy 4.|Správně je NE.
+11.3|Původní osa je šikmá, zleva nahoře doprava dolů. Hledej ještě druhou.|Přesuň rohový čtverec vlevo nahoře o jedno pole šikmo dovnitř. Uprostřed vznikne plný čtverec 2 × 2.|Útvar je teď souměrný podle obou šikmých os, má 2.|Správně je NE.
+12|Levý bílý trojúhelník: u spodního bodu je přímý úhel, 180° − 60° − 36° = 84°.|Třetí úhel: 180° − 41° − 84° = 55°.|φ je k němu vedlejší: 180° − 55° = 125°.|To je víc než 120°, odpověď E.
+13|Kratší odvěsna trojúhelníku: 17² − 15² = 64, tedy 8 cm.|Bílé stěny tvoří pás kolem lichoběžníku: dole 3 · 15 = 45, nahoře 15, dvě šikmé strany po 17.|Obvod: 45 + 15 + 34 = 94 cm.|Výška stěn je 5 cm: 94 · 5 = 470 cm², odpověď D.
+14|Kratší odvěsna podstavy: 17² − 15² = 64, tedy 8 cm.|Obsah podstavy: 15 · 8 : 2 = 60 cm², jeden hranol 60 · 5 = 300 cm³.|Čtyři hranoly: 1 200 cm³, odpověď B.
+15.1|Každý dvacátý je 1/20.|1/20 = 5/100 = 5 %.|Odpověď B.
+15.2|26/25 je o 1/25 víc než celek.|1/25 = 4/100 = 4 %.|Odpověď A.
+15.3|Z 27 dílů teplé kapaliny zbylo po vychladnutí 25 dílů.|Teplá byla o 2 díly větší a základ je 25 dílů: 2/25.|2/25 = 8 %, odpověď E.
+16.1|Trojice začínají čísly 0, 1, 2, … Číslo 12 je poprvé na konci trojice 10, 11, 12.|To je jedenáctá trojice, protože první začíná nulou.|11 · 3 = 33, tedy na 33. místě.
+16.2|125 čísel je 41 celých trojic a ještě 2 čísla.|Trojice začínající sudým číslem má 1 liché, začínající lichým 2 lichá. Sudých začátků 0 až 40 je 21, lichých 20: 21 + 40 = 61.|42. trojice začíná 41, 42. Přidá 1 liché číslo.|Celkem na 62 místech.
+16.3|152 : 3 = 50 a zbytek 2, jde o druhé číslo v 51. trojici.|51. trojice začíná číslem 50.|Druhé číslo je 51.

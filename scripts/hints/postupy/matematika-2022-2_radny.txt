@@ -1,0 +1,30 @@
+1|(−6)² = 36.|−3 · (−3) = +9.|36 + 9 = 45.
+2.1|BC má délku 22 − 10 = 12, CD má délku 52 − 22 = 30.|12 : 30 zkrať šesti.|2 : 5.
+2.2|BC jsou 3 díly a má délku 12, díl má 4.|AB je 7 dílů: 7 · 4 = 28.|10 − 28 = −18.
+3.1|Zkrať součin: 7/5 · 3/8 · 10/21 = 210/840 = 1/4.|1/4 + 3/10 = 5/20 + 6/20.|11/20.
+3.2|Čitatel: 2/8 − 5/8 = −3/8.|Jmenovatel: 3 · 5/12 = 5/4.|−3/8 · 4/5 = −12/40 = −3/10.
+4.1|x · x = x², takže x² − x + 2x² = 3x² − x.|Vytkni x: x · (3x − 1).
+4.2|Vzorec: (5b)² − 2 · 5b · 0,4a + (0,4a)².|25b² − 4ab + 0,16a².
+4.3|(2n − 3) · (4n − 2) = 8n² − 4n − 12n + 6.|(n − 3) · (n + 3) = n² − 9.|Sečti: 9n² − 16n − 3.
+5.1|Zjednoduš obě strany: x + 5 = 4 − 3x.|x + 3x = 4 − 5.|4x = −1.|x= −1/4.
+5.2|Vynásob rovnici šesti: 3 · (y − 5) + 3 − y = 6 − 4y.|3y − 15 + 3 − y = 6 − 4y.|2y + 4y = 6 + 12, tedy 6y = 18.|y= 3.
+6.1|Zelené 3/12, červené 2/12, na modré zbývá 7/12.|Modrých je o 5/12 víc než červených a to je 20 kuliček.|1/12 jsou 4 kuličky, všech je 12 · 4 = 48 kuliček.
+6.2|Modré jsou 7/12, o 5/12 víc než červené: 5/12 je 20, takže všech je 48.|Zelených 48 : 4 = 12, červených 48 : 6 = 8.|Liší se o 4 kuličky.
+7.1|Dívky školy A 12, B 6. Škola C má průměr: 18 : 2 = 9 bodů.|Všechny dívčí týmy: 12 + 6 + 9 + 4 + 4 = 35.|35 : 5 = 7 bodů.
+7.2|Průměr 8 bodů u pěti týmů znamená celkem 40 bodů.|Známé: 6 + 14 + 2 + 6 = 28.|40 − 28 = 12 bodů.
+8.1|Čtverec KLMN tvoří bílá a černá plocha: 9 + 16 = 25 cm².|Strana je odmocnina z 25, tedy 5 cm.
+8.2|Celý čtverec ABCD: 9 + 16 + 56 = 81 cm².|Strana je 9 cm.|Obvod: 4 · 9 = 36 cm.
+9|Trojúhelník je souměrný. Střed základny AB leží přesně proti vrcholu C.|Veď z C kolmici k přímce q, její pata je střed základny.|Od paty nanes po přímce q na každou stranu 3 cm, tam jsou A a B.|Spoj trojúhelník ABC.
+10|Střed S rovnoběžníku je střed úhlopříčky AC. Najdi ho a označ.|K přímce p je kolmá úhlopříčka BD, protože AC kolmá není. Veď bodem S kolmici k p.|Dvě strany jsou rovnoběžné s p. Veď rovnoběžky s p bodem A a bodem C.|Kde kolmice protne tyto rovnoběžky, tam jsou B (u bodu A) a D (u bodu C). Spoj rovnoběžník.
+11.1|Čtyři boční stěny mají po 3 čtvercích, to je 12. Dvě podstavy jsou 2 čtverce.|Celkem 14 čtverců.|ANO.
+11.2|Jeden čtverec: 126 : 14 = 9 cm².|Síť krychle má 6 čtverců: 6 · 9 = 54 cm².|Správně je NE.
+11.3|Povrch hranolu je 14 čtverců: 126 : 14 = 9 cm².|Hrana je odmocnina z 9, tedy 3 cm.|ANO.
+12|Plakát je čtverec. Jeho šířka je obvod podstavy: 2 · 3,14 · 50 = 314 cm.|Výška je stejná jako šířka, 314 cm.|Odpověď C.
+13|Úhly α a oba dané úhly leží v lomeném pásu mezi rovnoběžkami. Veď vrcholem úhlu α třetí rovnoběžku.|Rozdělí α na dvě části: 180° − 110° = 70° a 180° − 100° = 80°.|α = 70° + 80° = 150°, odpověď D.
+14|V jedné polici je o 8 knih víc, než je polic: k + 8.|Polic je k: k · (k + 8).|k² + 8k, odpověď A.
+15.1|Cena klesla o 20 000 − 8 000 = 12 000 korun.|12 000 : 20 000 = 60 %.|Odpověď E.
+15.2|Po první skupině zbude 75 % louky.|Druhá poseče 60 %, zbude 40 % ze 75 %.|0,4 · 75 = 30 %, odpověď B.
+15.3|Za stejné peníze bylo 120 hřebíků, teď 80. Jeden stojí 120 : 80 = 1,5krát víc.|Zdražení je o 50 %.|Odpověď D.
+16.1|Uvnitř je v každém směru o jeden mřížový bod méně, než je rozměr.|81 − 1 = 80 a 20 − 1 = 19.|80 · 19 = 1 520 hvězdiček.
+16.2|Rozměru 50 cm odpovídá 49 hvězdiček.|9 800 : 49 = 200 hvězdiček v druhém směru.|Rozměr je o 1 větší: 201 cm.
+16.3|Všechny: 40 · 22 = 880 hvězdiček.|Bílé jsou o jednu řadu dovnitř z každé strany: 38 · 20 = 760.|Tmavé: 880 − 760 = 120.|760 − 120 = 640, liší se o 640 hvězdiček.

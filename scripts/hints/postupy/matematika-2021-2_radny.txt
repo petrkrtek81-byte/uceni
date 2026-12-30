@@ -1,0 +1,33 @@
+1|16 : 0,1 = 160.|160 + 9 = 169.|Odmocnina ze 169 je 13.
+2.1|Polovina z 240 minut je 120 minut.|Dvě třetiny hodiny jsou 40 minut.|120 : 40 = 3, tedy 3krát.
+2.2|0,2 m² = 2 000 cm². Celý čtyřúhelník má 1 200 + 2 000 = 3 200 cm².|S₃ je polovina: 1 600 cm².|1 dm² je 100 cm²: 16 dm².
+3.1|Čitatel: 14/7 − 4/7 = 10/7.|Jmenovatel: 63/21 − 13/21 = 50/21.|10/7 · 21/50 = 210/350 = 3/5.
+3.2|Závorka: 15/40 − 16/40 = −1/40.|−1/40 · 5 = −1/8.|−1/8 − 6/8 = −7/8.
+4.1|Roznásob: 6x − 3x² − 2x.|4x − 3x².
+4.2|Vzorec: y² − 2 · y · 1/2 + (1/2)².|y² − y + 1/4.
+4.3|5² = 25, takže 25 − a² − 16 = 9 − a².|9 = 3², rozdíl druhých mocnin.|(3 − a)(3 + a).
+5.1|3,2 − 2,3 = 0,9.|1,8x = 2x − 0,9.|0,9 = 0,2x.|x = 4,5.
+5.2|Vynásob rovnici číslem 24: 8 · (y + 3) + 9 · (y + 1) = 6 · (2y − 1) + 24.|17y + 33 = 12y + 18.|5y = −15.|y = −3.
+6.1|Za stejný čas ujel Karel 4 + 4 + 2 = 10 km a Barbora ušla 4 km.|10 : 4 = 2,5, tedy 2,5krát.
+6.2|Karel ujede 10 km, zatímco Barbora 4 km. Je 2,5krát rychlejší.|Když Barbora ušla 2 km, Karel ujel 5 km.|To jsou 4 km do B a 1 km zpátky.|Od A je 4 − 1 = 3 km.
+6.3|Celkem ujdou Soňa 2 km, Barbora 4 km a Karel 10 km.|400 m je pětina Soniny cesty. Barbora ušla 800 m, Karel ujel 2 000 m.|2 000 − 800 = 1 200 m.
+7.1|Dívek s 1 bodem je 2 · 7 = 14. Všech je 7 + 14 + 4 + 0 + 5 = 30.|Body: 14 · 1 + 4 · 2 + 5 · 4 = 42.|42 : 30 = 1,4 bodu.
+7.2|Body za dvojky, trojky a čtyřky: 10 + 12 + 8 = 30. Na jednobodové zbývá 6, je jich 6.|Bez bodu jsou 3. Všech: 3 + 6 + 5 + 4 + 2 = 20.|36 : 20 = 1,8 bodu.
+8.1|C₁C₂ má 20 cm a dělí se 1 : 3, to jsou 4 díly.|20 : 4 = 5 cm.
+8.2|Přepona je 20 : 4 = 5 cm, odvěsna 4 cm.|Druhá odvěsna: 25 − 16 = 9, tedy 3 cm.|Obvod: 3 + 4 + 5 = 12 cm.
+8.3|Menší trojúhelník má přeponu 5 a odvěsny 4 a 3 cm (25 − 16 = 9).|Větší má strany 3krát delší: odvěsny 12 a 9 cm.|12 · 9 : 2 = 54 cm².
+9.1|Pravý úhel je u A: veď bodem A kolmici k AX. Kde protne přímku c, tam je C.|Odvěsny jsou stejně dlouhé, AB = AC. Nanes délku AC od A na polopřímku AX, tam je B.|Spoj trojúhelník.
+9.2|Pravý úhel je u B, takže u A je 45°. Nanes v bodě A od polopřímky AX úhel 45°.|Kde jeho rameno protne přímku c, tam je C.|Veď z C kolmici k AX, její pata je B. Spoj trojúhelník.
+10|Strana AB leží na přímce AM, strana AD na přímce AN. Narýsuj je.|Výška je 5 cm: narýsuj rovnoběžku s AM ve vzdálenosti 5 cm. Kde protne AN, tam je D.|BD a AD jsou stejně dlouhé: opiš z D kružnici s poloměrem DA. Kde podruhé protne přímku AM, tam je B.|Na rovnoběžku nanes od D délku AB, tam je C. Spoj rovnoběžník.
+11.1|Česky psaných je 60 % = 480 knih. 10 % je 80 knih, všech je 800.|Cizojazyčných je 40 %, tedy 320.|To není méně než 300, NE.
+11.2|Cizojazyčných je 320, německy osmina: 40 knih.|40 z 800 je 5 %.|ANO.
+11.3|Německých je 320 : 8 = 40.|Anglických: 320 − 40 = 280.|ANO.
+12|Úhel 65° u D je k úhlu DAB střídavý, u A je tedy 65°. Lichoběžník je rovnoramenný, u B je taky 65°.|Rovnostranný trojúhelník přidá u B 60°.|φ = 180° − 65° − 60° = 55°, odpověď D.
+13|Jedna otáčka: 3,14 · 0,5 = 1,57 m.|200 otáček: 314 m.|Obsah pásu: 314 · 0,8 = 251,2 m², zaokrouhleno 251. Odpověď B.
+14|Dívek je d, chlapců o 4 méně: d − 4.|Přihlásilo se d/4 dívek a (d − 4)/2 chlapců.|Dívek bylo o 2 méně. Aby se strany rovnaly, přičti 2 k dívkám: d/4 + 2 = (d − 4)/2. Odpověď D.
+15.1|Lano je o 20 % delší než 20 m.|20 · 1,2 = 24 m, odpověď C.
+15.2|36 m je 120 % vzdálenosti.|36 : 1,2 = 30 m, odpověď E.
+15.3|Vzdálenost B, C je 80 % z 20 m = 16 m.|Lano: 16 · 1,2 = 19,2 m, odpověď A.
+16.1|Obdélník má jednu stranu jako čtverec (a), druhou třetinovou (a/3).|Polovina obvodu: a + a/3 = 30.|4/3 a = 30.|a = 22,5 cm.
+16.2|Devátý čtverec je z obdélníků a × a/9.|a + a/9 = 10/9 a = 30, a = 27 cm.|Obvod čtverce: 4 · 27 = 108 cm.
+16.3|Polovina obvodu obdélníku je 30 cm. Delší strana má 28 cm, kratší 2 cm.|Do strany 28 cm se vejde 28 : 2 = 14 obdélníků.|Je to 14. čtverec.

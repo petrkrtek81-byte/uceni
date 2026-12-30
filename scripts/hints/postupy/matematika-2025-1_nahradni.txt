@@ -1,0 +1,31 @@
+1|Převeď na stejné jednotky: 5 kg = 5 000 g.|5 000 : 0,25 je totéž jako 5 000 · 4.|Je to 20 000krát více.
+2|Zkoušej druhé mocniny prvočísel a přičti 3.|2² + 3 = 7 a to je prvočíslo.|Všechna další prvočísla jsou lichá, lichá mocnina plus 3 je sudá, takže to už prvočíslo nebude.|Větší z obou je 7.
+3.1|Nahoře: 100 − 19 = 81, odmocnina je 9.|Dole: odmocnina ze 100 je 10.|9/10.
+3.2|Čitatel: (3/5)² = 9/25.|Závorka dole: 2/3 − 9/5 = 10/15 − 27/15 = −17/15.|Jmenovatel: 27/34 · (−17/15) = −27/30 = −9/10.|9/25 : (−9/10) = 9/25 · (−10/9) = −10/25 = −2/5.
+4.1|Nejdřív sečti čísla v závorce: 4 − 8 = −4, tedy (8a − 4)².|Vzorec: 64a² − 2 · 8a · 4 + 16.|64a² − 64a + 16.
+4.2|(2 − 3x) · 2 = 4 − 6x, (2x)² = 4x² a −x · (−6) = +6x.|Sečti: 4 − 6x + 4x² + 6x.|4x² + 4.
+4.3|Druhou závorku zjednoduš: 1 − 2n + 4n = 1 + 2n.|(1 − 2n) · (1 + 2n) = 1 − 4n².|−2n · (1 − 3n) = −2n + 6n².|Sečti: 1 − 4n² − 2n + 6n² + 3n − 1 = 2n² + n.
+5.1|Vynásob rovnici patnácti: 75x + 2 + x = 10x − 9.|76x − 10x = −9 − 2.|66x = −11.|x = −11/66, po zkrácení x = −1/6.
+5.2|Vynásob rovnici deseti: 40 − 2 · (7 − 3y) = 30 + 7y − 4.|40 − 14 + 6y = 26 + 7y.|26 + 6y = 26 + 7y.|y = 0.
+6.1|Stolek je o polovinu levnější než skříň, stojí tedy polovinu.|Skříň stojí dvakrát tolik: 2n.
+6.2|Stolek je o třetinu dražší než postel. Postel jsou 3 třetiny, stolek 4 třetiny.|Postel je tedy 3 díly ze 4.|3/4 n.
+6.3|Sečti: 2n + n + 3/4 n = 15/4 n.|15/4 n = 9 000, čtvrtina je 9 000 : 15 = 600.|n = 4 · 600 = 2 400 korun.
+7.1|40 % ze 30 je 12.|30 + 12 = 42 km/h.
+7.2|Rovina je 1/3 a klesání 1/5 trasy: 5/15 + 3/15 = 8/15.|Na stoupání zbývá 7/15 a to je 14 km.|1/15 jsou 2 km, celá trasa 15 · 2 = 30 km.
+7.3|Rychlost stoupání je polovina ze 42, tedy 21 km/h.|14 : 21 = 2/3 hodiny.|To je 40 minut.
+8.1|Malý kruh má průměr 10 cm, poloměr 5 cm.|3,14 · 5 · 5 = 78,5.|Zaokrouhleno 79 cm².
+8.2|Dlaždice: 200 : 20 = 10 a 320 : 20 = 16, celkem 160.|Na každé je jeden malý kruh, tedy 160 malých.|Velký kruh vznikne ze čtyř dlaždic: 160 : 4 = 40 velkých.|Liší se o 120.
+9|Výška BM je kolmá na stranu AC. Veď proto bodem M kolmici k BM, na ní leží A i C.|Kde kolmice protne přímku q, tam je A.|AB je základna, takže C je stejně daleko od A i B. Narýsuj osu úsečky AB.|Kde osa protne přímku AM, tam je C. Spoj trojúhelník ABC.
+10|V obdélníku je u D pravý úhel. Úhel ADS je taky pravý, protože S leží na straně CD.|D proto leží na Thaletově kružnici s průměrem AS. Narýsuj ji.|Kružnice protne přímku p ve dvou bodech, D₁ a D₂.|Prodluž DS za S na dvojnásobek, tam je C. Bod B doplň na obdélník: AB je rovnoběžná a stejně dlouhá jako DC. Úloha má dvě řešení.
+11.1|Dospělí: 80 + 60 + 70 = 210.|Děti: 30 + 10 + 30 = 70.|210 : 70 = 3, ANO.
+11.2|Všichni dospělí: 80 + 60 + 70 + 90 + 100 = 400.|400 : 5 = 80, ANO.
+11.3|Dětí bylo 30 + 10 + 30 + 50 + 40 = 160, dospělých 400, celkem 560.|40 % z 560 by bylo 224.|Dětí bylo jen 160, správně je NE.
+12|Úsek 50 prodluž doleva až k levé straně okruhu. Vznikne vodorovná úsečka 30 + 50 = 80.|Pod ní je pravoúhlý trojúhelník s přeponou 100 a odvěsnou 80.|Druhá odvěsna: 10 000 − 6 400 = 3 600, odmocnina je 60.|Celý levý úsek: 60 + 35 = 95 kroků, odpověď D.
+13|Úhlopříčku tvoří 5 čtverců, stěna se tedy skládá z 5 · 5 = 25 takových čtverců. Bílých je 20, to jsou 4/5.|Bílá na jedné stěně: 480 : 6 = 80 cm².|Celá stěna: 80 : 4 · 5 = 100 cm².|Hrana je 10 cm, odpověď B.
+14|Osa o₁ půlí úhel BAX, celý má 2 · 22° = 44°.|Osy se protínají pod úhlem 62°. V trojúhelníku s vrcholy A, X a průsečíkem os je u průsečíku 180° − 62° = 118°.|U X je polovina úhlu: 180° − 118° − 22° = 40°, celý úhel AXB má 80°.|Úhel ABX = 180° − 44° − 80° = 56°. Do pravého úhlu chybí α = 34°, odpověď C.
+15.1|Zbývá 100 − 46 = 54 %.|50 hrnků je 100 %, takže 54 % je 27 hrnků.|To je více než 25, odpověď F.
+15.2|Radim je 100 %, Petr 50 %, Slávek a Tomáš po 75 %. Dohromady 300 %.|300 % je 240 hrnků, Radim má 80, Petr 40 a Tomáš 60.|60 − 40 = 20, odpověď B.
+15.3|Jitka má 2 díly, maminka 4 díly, babička 3 díly.|Maminka má o 1 díl víc než babička, to jsou 2 hrnky.|Dohromady 9 dílů = 18 hrnků, odpověď A.
+16.1|Spočítej pásy v obrázku: 6, 18, 30. Každý další má o 12 trojúhelníků víc.|Čtvrtý pás: 30 + 12 = 42 trojúhelníků.
+16.2|Sečti šest pásů: 6 + 18 + 30 + 42 + 54 + 66 = 216.|Bílých a šedých je stejně.|216 : 2 = 108 šedých trojúhelníků.
+16.3|V každém pásu je šedých polovina: 3, 9, 15, … vždy o 6 víc.|Od 3 do 225 je to 222, tedy 222 : 6 = 37 kroků.|První obrazec a 37 dalších: 225 šedých je ve 38. obrazci.

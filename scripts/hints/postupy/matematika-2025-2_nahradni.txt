@@ -1,0 +1,32 @@
+1|Stuha má 300 cm. Čtvrtina je 75 cm, zbude 225 cm.|Dvě pětiny z 225: 225 : 5 · 2 = 90 cm.|225 − 90 = 135 cm.
+2|Když se dvojnásobky liší o 6, čísla sama se liší o 3.|V poměru 4 : 5 je rozdíl 1 díl, ten je tedy 3.|Menší číslo: 4 · 3 = 12.
+3.1|V závorce na dvacetiny: 28/20 − 35/20 = −7/20.|Vyděl: −7/20 · 5/2 = −35/40.|Zkrať: −7/8.
+3.2|Čitatel: (8/7)² · 7/4 = 64/49 · 7/4 = 16/7.|Jmenovatel: 5 − 9/5 = 16/5.|16/7 · 5/16 = 5/7.
+4.1|(y + 1)² = y² + 2y + 1.|(y − 1) · 2y = 2y² − 2y.|Sečti: 3y² + 1.
+4.2|Roznásob: k² − 9k + 9k − 144 = k² − 144.|144 je 12², jde o rozdíl druhých mocnin.|(k + 12)(k − 12).
+4.3|2x − x = x, takže první část je (x − 15) · x = x² − 15x.|−3 + 1 = −2, druhá část −(5x − 8) · (−2) = 10x − 16.|Sečti: x² − 15x + 10x − 16 − 1 = x² − 5x − 17.
+5.1|Roznásob: 0,1x + 0,2x − 16 = 4 − 0,7x.|0,3x + 0,7x = 4 + 16.|x = 20.
+5.2|Z druhé rovnice víš, že y = 2x − 9. Dosaď do první: 3x − (2x − 9 + 1) = 10.|3x − 2x + 8 = 10, x = 2.|y = 4 − 9 = −5.|Řešení je x = 2, y = −5.
+6.1|Robot A: 50 : 2 = 25 beden za hodinu.|Robot B: 45 : 1,5 = 30 beden za hodinu.|25 : 30 zkrať pěti: 5 : 6.
+6.2|Robot A veze po 5: 25 : 5 = 5 jízd za hodinu.|Robot B veze po 3: 30 : 3 = 10 jízd.|5 : 10 = 1 : 2.
+6.3|Společně odvezou 25 + 30 = 55 beden za hodinu.|36 minut je 36/60 = 0,6 hodiny.|55 · 0,6 = 33 beden.
+7.1|Po 9 bodech mělo 5 lidí, na 8 a 10 bodů zbývá 5. Těch s 8 je o jednoho méně: 2 a 3.|Součet: 2 · 8 + 5 · 9 + 3 · 10 = 91.|91 : 10 = 9,1 bodu.
+7.2|Průměr 9,5 znamená součet 95. Kdyby měli všichni 10, bylo by to 100, chybí tedy 5 bodů.|Kdo má 9, ubere 1 bod, kdo má 8, ubere 2 body.|Pětku složíš jako 5 devítek, nebo 3 devítky a 1 osmičku, nebo 1 devítku a 2 osmičky.|Devět bodů tak mohl získat 1 soutěžící; 3 soutěžící; 5 soutěžících.
+8.1|Kratší základna je 2 cm, zbylých 10 cm se dělí na dvě stejné části po 5 cm.|Odstřižené trojúhelníky mají odvěsny 5 a 12 cm, oba dohromady 5 · 12 = 60 cm².|Obsah čtverce je větší o 60 cm².
+8.2|Šikmá strana je přepona: 5² + 12² = 25 + 144 = 169, odmocnina je 13 cm.|Obvod: 12 + 2 + 13 + 13 = 40 cm.
+9.1|Bod A′ je obraz bodu A, osa o je tedy osou úsečky AA′.|Kružítkem opiš z A i z A′ stejně velké oblouky na obě strany. Jejich průsečíky spoj, to je osa o.
+9.2|Vrchol C je společný oběma trojúhelníkům, leží tedy na ose o. Kde osa protne přímku AM, tam je C.|Trojúhelník je rovnostranný. Z A i z C opiš kružnice s poloměrem AC, protnou se ve dvou bodech.|Za B vezmi ten průsečík, který je dál od osy o. Jinak by se trojúhelníky překrývaly.|B′ je zrcadlový obraz bodu B podle osy o. Narýsuj oba trojúhelníky.
+10|Střed S půlí úhlopříčku LN. Ta je stejně dlouhá jako LM, takže od L k S je to polovina délky LM.|Rozpul úsečku LM a opiš z L kružnici s tímto polovičním poloměrem.|Protne přímku p ve dvou bodech, S₁ a S₂.|Prodluž MS na dvojnásobek, tam je K. Prodluž LS na dvojnásobek, tam je N. Úloha má dvě řešení.
+11.1|SA i SK jsou poloměry, trojúhelník AKS je rovnoramenný.|Úhly u A a K jsou proto stejné, α = 64°.|Není větší než 64°, správně je NE.
+11.2|AB je průměr kružnice, podle Thaletovy věty je u K pravý úhel.|Na α a β v trojúhelníku ABK zbývá právě 90°.|Není to víc, správně je NE.
+11.3|α = 64°, proto δ = 180° − 2 · 64° = 52°.|γ je vedlejší k δ: 180° − 52° = 128°.|γ − α = 128° − 64° = 64° a to je víc než 52°. ANO.
+12|Malá krychle má 12 hran, jedna měří 36 : 12 = 3 cm. Povrch: 6 · 9 = 54 cm².|Velká má povrch 54 + 42 = 96 cm², stěna 16 cm², hrana 4 cm.|Objemy: 64 − 27 = 37 cm³, odpověď C.
+13|První vlak má x vagonů, druhý x + 3, třetí dvakrát tolik co druhý: 2x + 6.|Součet: 4x + 9 = 41, x = 8.|Třetí má 22 vagonů: 22 − 8 = 14, odpověď E.
+14|Pěnkav je dohromady 5 dílků a sýkor 8. Rozdíl 3 dílky je 6 ptáků, jeden dílek jsou 2 ptáci.|Jonáš má 3 + 2 + 4 + 1 + 2 = 12 dílků, tedy 24 ptáků.|To je o pětinu víc než Beáta. Beáta má 5 dílů, Jonáš 6: 24 : 6 · 5 = 20 ptáků.|Bez brhlíka má Beáta 2 + 4 + 3 = 9 dílků, tedy 18. Zbývají 2 brhlíci, odpověď A.
+15.1|Před Plzní prožil 3 osminy života a to je 27 let.|Osmina je 9 let.|V Plzni bydlí 5 · 9 = 45 let, odpověď D.
+15.2|Základní škola je 175 % doby gymnázia. 84 : 1,75 = 48 let.|Lyceum má 2 díly, gymnázium 3 díly. Díl je 48 : 3 = 16.|2 · 16 = 32 let, odpověď C.
+15.3|Bratr je 100 %, každé dvojče 60 %, dohromady 220 % je 99 let.|20 % je 9 let.|60 % je 27 let, odpověď B.
+16.1|Úsek AKB je AK + KB, úsek BLC je BL + LC.|AK a LC jsou stejně dlouhé, takže rozdíl úseků je rozdíl KB a BL.|45 − 39 = 6 m.
+16.2|Úsek CMD je CM + MD = 30 m.|Šedý obrazec je čtverec, proto CM = AN = DN = BK. A MD = BL.|CM + MD je tedy BK + BL, celá kratší strana: 30 m.
+16.3|BK + BL = 30 a liší se o 6, takže BK = 18 a BL = 12.|AK = 45 − 18 = 27 m, delší strana je 27 + 18 = 45 m.|Obvod: 2 · (45 + 30) = 150 m.
+16.4|DN je stejně dlouhé jako BK.|BK + BL = 30 a BK je o 6 delší: (30 + 6) : 2 = 18 m.

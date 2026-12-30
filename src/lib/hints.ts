@@ -7,6 +7,8 @@ export interface TaskHint {
   p: number;
   y: number;
   h: string[];
+  /** Celý postup po krocích i s výsledkem; ukáže se až na požádání. */
+  s?: string[];
   /** Strana a místo čísla úlohy, když nad ním je ještě výchozí text. */
   n?: [number, number];
 }
@@ -14,6 +16,13 @@ export interface TaskHint {
 export interface FoundHint {
   id: string;
   hints: string[];
+  steps: Solution[];
+}
+
+/** Postup k jedné úloze nebo podúloze. */
+export interface Solution {
+  id: string;
+  steps: string[];
 }
 
 export async function loadHints(testId: string, signal: AbortSignal): Promise<TaskHint[]> {
@@ -61,6 +70,16 @@ export function hintsFor(tasks: TaskHint[], id: string): string[] {
   return [...new Set(list)];
 }
 
+/** Celý postup; u skupiny postupy všech jejích podúloh. */
+export function stepsFor(tasks: TaskHint[], id: string): Solution[] {
+  const pick = (match: (t: TaskHint) => boolean) =>
+    tasks.filter((t) => t.s && match(t)).map((t) => ({ id: t.id, steps: t.s! }));
+  const own = pick((t) => t.id === id);
+  if (own.length) return own;
+  const parts = pick((t) => t.id.startsWith(`${id}.`));
+  return parts.length ? parts : pick((t) => t.id === group(id));
+}
+
 /** Které úlohy jsou v označené části. První je ta, které je tam nejvíc. */
 export function findHints(tasks: TaskHint[], doc: LoadedDoc, rect: Rect): FoundHint[] {
   const top = (t: TaskHint) => taskTop(t, doc);
@@ -90,9 +109,9 @@ export function findHints(tasks: TaskHint[], doc: LoadedDoc, rect: Rect): FoundH
     if (same) {
       same.id = group(task.id);
       same.shared += shared;
-    } else merged.set(key, { id: task.id, hints: task.h, shared });
+    } else merged.set(key, { id: task.id, hints: task.h, steps: [], shared });
   }
-  const list = [...merged.values()];
+  const list = [...merged.values()].map((f) => ({ ...f, steps: stepsFor(tasks, f.id) }));
   const best = Math.max(...list.map((f) => f.shared));
   const first = list.findIndex((f) => f.shared === best);
   // Pořadí jako na papíře, jen začíná u nejvíc označené úlohy, pokud jich je hodně.

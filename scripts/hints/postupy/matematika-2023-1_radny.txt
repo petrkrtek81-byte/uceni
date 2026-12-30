@@ -1,0 +1,33 @@
+1|Zbývá polovina toho, co uplynulo. Uplynulo 2 díly, zbývá 1 díl, celkem 3 díly.|3 díly jsou 60 minut.|60 : 3 = 20 minut.
+2.1|Po odebrání třetiny zbyly 2 třetiny = 60 litrů. Celý sud má 90 litrů.|Kbelík: 90 : 15 = 6 litrů.|Konvička: 6 : 5 = 1,2 litru.
+2.2|1 dm³ je 1 000 cm³, takže 8 dm³ = 8 000 cm³.|200 · 8 000.|1 600 000 krychliček.
+3.1|Dělení má přednost: 5/9 : 5 = 1/9.|5/9 − 1/9 = 4/9.
+3.2|4 − 7 = −3, takže −3/8 · 16/21.|Zkrať 16 s 8 a 3 s 21: −2/7.
+3.3|Čitatel: 2/5 + 1/2 = 9/10 a 3/5 : 9/10 = 3/5 · 10/9 = 2/3.|Jmenovatel: 35/30 + 21/30 = 56/30 = 28/15.|2/3 · 15/28 = 30/84 = 5/14.
+4.1|Roznásob: 2x² − 2x + x = 2x² − x.|Vytkni x: x · (2x − 1).
+4.2|Vzorec: (2/3 a)² − 2 · 2/3 a · 3 + 3².|4/9 a² − 4a + 9.
+4.3|V první závorce −n + 2n = n: 3n · (2 + n) = 6n + 3n².|(2n + 1) · (7 − n) = 14n − 2n² + 7 − n.|Sečti: n² + 19n + 7.
+5.1|Roznásob: 0,5x + 2x + 5 = 2,5x + 7,5.|2,5x + 5 = 2,5x + 7,5.|Po odečtení zbude 5 = 7,5, to neplatí.|Rovnice nemá řešení.
+5.2|Vynásob rovnici patnácti: y + 10 + 6y = 15 − 5 · (5 − y).|7y + 10 = 15 − 25 + 5y.|2y = −20.|y = −10.
+6.1|Strana AB = 6 cm je základna a výška k ní je 8 cm.|6 · 8 : 2 = 24 cm².
+6.2|Průměr základen: (10 + 6) : 2 = 8 cm.|8 · 8 = 64 cm².
+7.1|V hudebním je 5 dílků osmáků a 4 dílky deváťáků.|O 1 dílek víc a základ jsou 4: 1 : 4.|Je to o 25 % víc.
+7.2|Hudební má 9 dílků, šachový 11. Rozdíl 2 dílky je 6 žáků, dílek jsou 3 žáci.|Deváťáci v šachovém mají 7 dílků: 7 · 3 = 21 žáků.
+7.3|Osmáků je 5 + 4 + 3 = 12 dílků.|Poměr 2 : 3 znamená, že deváťáků je 18 dílků.|V robotickém je jich 18 − 4 − 7 = 7 dílků.|Poměr 3 : 7.
+8.1|O 25 % kratší znamená, že zbude 75 %.|0,75a.
+8.2|Obvody jsou stejné. O kolik je jedna strana kratší, o tolik je druhá delší.|25 % z a je 10 m.|a = 40 m.
+8.3|Čtverec: 40 · 40 = 1 600 m².|Obdélník: 30 · 50 = 1 500 m².|Liší se o 100 m².
+9|Úhlopříčky obdélníku se půlí. Najdi střed S úsečky AC.|Na úhlopříčce BD leží S i M. Narýsuj přímku SM.|Opiš z S kružnici procházející A. Kde protne přímku SM, tam jsou B a D.|Spoj obdélník ABCD.
+10|Základna leží na přímce AP a má krajní bod A. Druhý konec základny je tam, kde přímka AP protne kružnici k.|Třetí vrchol je stejně daleko od obou konců základny, leží na její ose. Narýsuj osu základny.|Když vezmeš vzdálenější průsečík, osa protne kružnici ve dvou bodech. U bližšího průsečíku ji neprotne vůbec.|Úloha má dvě řešení, trojúhelníky souměrné podle přímky AP.
+11.1|3,5 cm je 700 m, takže 1 cm je 200 m.|49 mm = 4,9 cm: 4,9 · 200 = 980 m.|To je méně než 1 km, NE.
+11.2|Přímá trasa: 6 : 3 = 2 km. Rozdíl je 4 km.|1 cm je 200 m, 4 000 : 200 = 20 cm.|ANO.
+11.3|1 cm je 200 m = 20 000 cm.|Měřítko je 1 : 20 000.|Správně je NE.
+12|Šířka haly: 17² − 15² = 289 − 225 = 64, tedy 8 m.|CF a HA jsou úhlopříčky stěn 8 × 6: 64 + 36 = 100, tedy 10 m.|FH na stropě je stejná jako AC, 17 m.|17 + 10 + 17 + 10 = 54 m, odpověď C.
+13|Podstava: 3,14 · 100 = 314 cm².|Plášť je 3krát větší. Povrch jsou 2 podstavy a plášť, tedy 5 podstav.|5 · 314 = 1 570 cm², odpověď D.
+14|Přímky jsou rovnoběžné, takže úhel 4α u dolní přímky je stejný i nahoře. Horní trojúhelník má úhly 2α, 4α a 4α.|10α = 180°, α = 18°.|β je vedlejší ke 4α = 72°: 180° − 72° = 108°, odpověď B.
+15.1|2021: 250 · 1,2 = 300.|2022: 300 · 1,2 = 360.|Odpověď E.
+15.2|Jana jsou 4 čtvrtiny, Roman 5 čtvrtin = 400 km.|Čtvrtina je 80 km, Jana 320 km.|Odpověď C.
+15.3|25 % stavu na konci krize je 42 lidí, na konci krize jich tedy bylo 168.|To je 60 % stavu před krizí: 10 % je 28.|Před krizí 280, odpověď A.
+16.1|Každý bílý trojúhelník dá v dalším obrazci 3 bílé, počet se vždy ztrojnásobí.|1, 3, 9, 27, 81.|Pátý má 81 bílých trojúhelníků.
+16.2|Nových šedých přibude vždy tolik, kolik bylo bílých v předchozím obrazci.|Bílých v šestém: 81 · 3 = 243.|121 + 243 = 364 šedých trojúhelníků.
+16.3|Rozdíl šedých je počet bílých v předposledním obrazci: 6 561.|V posledním je jich třikrát víc.|3 · 6 561 = 19 683 bílých trojúhelníků.

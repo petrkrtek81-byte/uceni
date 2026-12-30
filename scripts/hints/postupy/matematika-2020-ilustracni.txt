@@ -1,0 +1,31 @@
+1|1° je 60 minut, 10° je tedy 600 minut.|600 : 20 = 30.|Je větší 30krát.
+2.1|14,4 : 0,001 = 14 400.|Odmocnina ze 14 400 je 120.
+2.2|Závorka: −0,3 + 0,5 = 0,2.|Násobení: 0,2 · 2,1 = 0,42.|0,5 − 0,42 = 0,08.
+3.1|Nahoře: 25/10 − 4/10 = 21/10.|Dole: (−7)² = 49.|21/10 : 49 = 21/490 = 3/70.
+3.2|Závorka: 1 − 4/9 = 5/9.|5/3 · 9/50 = 3/10 a 3/10 · 5/9 = 1/6.|1/6 − 4/6 = −3/6 = −1/2.
+4.1|Vzorec: (x/3)² + 2 · x/3 · 3/2 + (3/2)².|1/9 x² + x + 9/4.
+4.2|Každý člen vynásob 5a.|5a · 0,4b = 2ab, 5a · 2a = 10a², 5a · 3 = 15a.|2ab − 10a² + 15a.
+4.3|(4 + n) · (4 − n) = 16 − n².|(3n − 2) · (−3) = −9n + 6.|Sečti: −n² − 9n + 22.
+5.1|Pravá strana: 4x − 2 + 2x = 6x − 2.|Obě strany jsou úplně stejné: 6x − 2 = 6x − 2.|Platí to pro každé číslo, rovnice má nekonečně mnoho řešení.
+5.2|Vynásob rovnici čtyřmi: 12 − 4y = 3 · (2y − 1) − 8.|12 − 4y = 6y − 11.|23 = 10y.|y = 2,3.
+6.1|První místa: 3 · 4 = 12. Druhá: 4 · 2 = 8. Třetí: 3 · 1 = 3.|12 + 8 + 3 = 23 bodů.
+6.2|Každý rozhodčí rozdá 4 + 2 + 1 = 7 bodů, deset rozhodčích 70 bodů.|Tým A má 12 + 8 + 3 = 23.|70 − 23 = 47 bodů.
+6.3|Vítěz má 23 + 3 = 26 bodů, poslední tým 70 − 23 − 26 = 21.|Třetích míst je celkem 10. A i C mají po 3, na B zbývají 4.|C má 3 body za třetí místa a dalších 7 umístění za 4 nebo 2 body. Celkem má vždy lichý počet, tedy 21. Vychází 2 první a 5 druhých míst.|Druhých míst je 10: 10 − 4 − 5 = 1. Tým B má 1 druhé místo.
+7.1|Chlapců bylo čtyřikrát víc: 4d.|Odešlo jich 20.|4d − 20.
+7.2|Po přestávce zůstalo d − 10 dívek a 4d − 20 chlapců.|4d − 20 = 5 · (d − 10).|4d − 20 = 5d − 50.|d = 30 dívek.
+8|Představ si, že síť skládáš. Strany, které spolu svírají vnitřní roh sítě, se k sobě přiloží jako první.|První síť: kolečko je u vnitřního rohu. Druhé patří na levou stranu čtverce ve druhé řadě, hned za rohem.|Druhá síť: označený čtverec je po složení naproti čtverci, kde se síť kříží. Jeho horní hrana se potká s horní hranou levého čtverce v horní řadě.|Třetí síť: pravý krajní čtverec se obtočí až k levému čtverci v horní řadě. Kolečko patří na jeho horní stranu.
+9|Strana AD leží na polopřímce AY, ale D není bod Y. Výška kosočtverce má délku AY.|Narýsuj rovnoběžku s AX ve vzdálenosti AY. Kde protne polopřímku AY, tam je D.|Všechny strany jsou stejné: nanes délku AD na polopřímku AX, tam je B.|Na rovnoběžku nanes od D stejnou délku, tam je C. Spoj kosočtverec.
+10.1|Výška na stranu AB je k ní kolmá a prochází průsečíkem výšek O.|Veď bodem O kolmici k přímce AB.|Označ ji p.
+10.2|Vrchol C leží na výšce, tedy na kolmici k AB vedené bodem O.|Na přímce AO leží výška z vrcholu A. Strana BC je k ní kolmá.|Veď bodem B kolmici k přímce AO. Kde protne přímku p, tam je C.|Spoj trojúhelník.
+11.1|Projdi obrazce a zkoušej osu svislou, vodorovnou a dvě šikmé.|Všechny čtyři má jen obrazec C.|ANO.
+11.2|B má jen svislou osu a F jen vodorovnou.|Jednu osu má ale i obrazec E, a to šikmou.|Správně je NE.
+11.3|Dvě osy mají obrazce A a D, obě jsou šikmé.|Žádný další obrazec dvě osy nemá.|ANO.
+12|Trojúhelník ADC je rovnoramenný s úhlem 120°: α = (180° − 120°) : 2 = 30°.|Úhel u D je taky 30°, vedlejší má 150°. V rovnoramenném trojúhelníku DBC je β = 15°.|U C: φ = 180° − 120° − 15° = 45°.|30° + 15° + 45° = 90°, odpověď A.
+13|Obsah: 12 · AC : 2 = 96, takže AC = 16 cm.|Přepona: 144 + 256 = 400.|Odmocnina je 20 cm, odpověď D.
+14|Anglicky se učí 72 % ze 400 = 288 žáků.|Oba jazyky: třetina, 96 žáků.|Jen německy: 400 − 288 = 112.|Německy celkem: 112 + 96 = 208, odpověď E.
+15.1|Včera: 15 % ze 420 = 63 pokojů.|Dvě třetiny z 63 jsou 42.|63 + 42 = 105, odpověď B.
+15.2|Třetina minus čtvrtina je dvanáctina čísla.|Dvanáctina je 9.|12 · 9 = 108, odpověď C.
+15.3|Matiček zbylo 96 − 16 = 80.|Šroubků je o polovinu víc: 80 + 40 = 120.|Odpověď E.
+16.1|12 řad má 13 sloupců.|Bílá vrstva ubere z každého směru 2: šedý obdélník má 10 řad a 11 sloupců.|10 · 11 = 110 šedých čtverců.
+16.2|Bílých je po obvodu: 2 · (řady + sloupce) − 4 = 70, řady a sloupce jsou dohromady 37.|Sloupců je o 1 víc: 18 řad a 19 sloupců.|Šedých: 16 · 17 = 272 šedých čtverců.
+16.3|380 = 19 · 20, mozaika má 19 řad a 20 sloupců.|Šedých: 17 · 18 = 306.|380 − 306 = 74 bílých čtverců.

@@ -1,0 +1,32 @@
+1|7² = 49 a odmocnina ze 7² je 7. Nahoře je 49 − 7 = 42.|Dole je odmocnina ze 49, tedy 7.|42 : 7 = 6.
+2.1|4 dm² = 400 cm².|Délka: 400 : 8 = 50 cm.|50 − 8 = 42, liší se o 42 cm.
+2.2|1 dm³ je 1 000 000 mm³, takže 1,2 dm³ = 1 200 000 mm³.|1 200 000 : 300 = 4 000.|Je větší 4 000krát.
+3.1|V závorce nejdřív násob: 5/6 · 7/10 = 35/60 = 7/12.|7/12 − 10/12 = −3/12 = −1/4.|8/5 · (−1/4) = −8/20 = −2/5.
+3.2|Závorka: 12/15 − 10/15 = 2/15.|2/15 · 5/8 = 10/120 = 1/12.|1/12 : 2/3 = 1/12 · 3/2 = 3/24 = 1/8.
+4.1|Každý člen vyděl výrazem 3y: 3y² : 3y = y, 9y : 3y = 3, 6xy : 3y = 2x.|3y · (y − 3 + 2x).
+4.2|Vzorec: x² + 2 · x · 3/2 + (3/2)².|x² + 3x + 9/4.
+4.3|3n − 2n = n, takže (4 + 3n) · n = 4n + 3n².|−(n − 1) · 5n = −5n² + 5n.|Sečti: −2n² + 9n.
+5.1|Zjednoduš: 2 − 1,5x = 0,5x + 7.|2 − 7 = 0,5x + 1,5x.|−5 = 2x.|x = −2,5.
+5.2|Vynásob rovnici patnácti: 5 · (3 − y) + 9 · (y + 1) + 5y = 15y.|15 − 5y + 9y + 9 + 5y = 15y.|24 + 9y = 15y, tedy 24 = 6y.|y= 4.
+6.1|Podstava je pravoúhlý trojúhelník: 6 · 8 : 2 = 24 cm².|Objem: 24 · 20 = 480 cm³.
+6.2|x je přepona trojúhelníku s odvěsnami 6 a 8: 36 + 64 = 100, x = 10 cm.|Objem: 10 · 10 · 20 = 2 000 cm³.
+7.1|Dva dospělí spotřebují balení za 30 dní, jeden dospělý za 60 dní.|360 : 60 = 6 balení.
+7.2|Jednomu dospělému vydrží balení 60 dní.|Dítě má poloviční dávku, vydrží mu dvakrát déle.|Spotřebuje ho za 120 dní.
+7.3|Dítě je 1 dávka denně, dospělý 2 dávky. Balení má 4 · 30 = 120 dávek.|Dva dospělí a dítě spotřebují 2 + 2 + 1 = 5 dávek denně.|120 : 5 = 24, tedy za 24 dní.
+8.1|4 dortíky stojí x korun.|Jeden stojí čtvrtinu: 1/4 x.
+8.2|5 koláčů stojí x korun, jeden stojí 1/5 x.|Čtyři stojí 4/5 x.
+8.3|Dortíky: 5 · 1/4 x = 5/4 x. Koláče: 4/5 x.|5/4 x + 4/5 x = 25/20 x + 16/20 x = 41/20 x = 246.|1/20 x = 6, takže x = 120.|Dortík: 120 : 4 = 30 korun.
+9|Ramena vedou z vrcholu C a jsou stejně dlouhá. Prodluž CS za S o stejnou délku, tam je konec jednoho ramene.|Tento bod může být A nebo B. Druhý vrchol základny leží na přímce q.|Opiš z C kružnici, která prochází nalezeným bodem. Kde protne q, tam je druhý vrchol.|Kružnice protne q ve dvou bodech, úloha má dvě řešení.
+10|Veď z O kolmici k přímce p. Její pata je střed strany BC.|Vzdálenost O od p je polovina strany čtverce. Nanes ji od paty na obě strany po přímce p, tam jsou B a C.|Prodluž BO za O o stejnou délku, tam je D. Prodluž CO stejně, tam je A.|Spoj čtverec ABCD.
+11.1|Tři čtvrtiny z 200 minut jsou 150 minut.|Polovina ze 3 hodin je 90 minut.|Nerovná se to, NE.
+11.2|Dvě třetiny z 2,4 hodiny jsou 1,6 hodiny = 96 minut.|1 hodina 40 minut je 100 minut.|96 není více než 100, správně je NE.
+11.3|3/8 · 5 = 15/8 dne.|5/8 · 3 = 15/8 dne.|Je to stejné, ANO.
+12|Úhel vedlejší ke 132° je 48°, vrcholový k 60° je zase 60°. Oba jsou v trojúhelníku s vrcholem A.|Zbývající úhel trojúhelníku u A: 180° − 48° − 60° = 72°.|Úhly α, 3α a 72° leží na přímce: 4α = 180° − 72° = 108°.|α = 27°, odpověď B.
+13|Obvod celého kruhu: 2 · 3,14 · 10 = 62,8 cm.|Oblouk je pětina: 12,56 cm.|Přičti dva poloměry: 12,56 + 20 = 32,56 cm, zaokrouhleno 33 cm. Odpověď D.
+14|Jeden bod má 30 soutěžících, bez bodu jich je polovina, 15.|Těchto 45 je 90 % všech, všech je tedy 50 a dva body má 5.|Body celkem: 30 · 1 + 5 · 2 = 40.|40 : 50 = 0,8 bodu, odpověď A.
+15.1|1. A nasbírala 600 kg.|25 % z 600 je 150. 600 − 150 = 450 kg.|Odpověď E.
+15.2|600 kg je 120 % toho, co nasbírala 2. B.|20 % je 100 kg, 100 % je 500 kg.|Odpověď C.
+15.3|Chlapci 2 díly, dívky o polovinu víc, 3 díly. Celkem 5 dílů je 1 200 kg.|Díl má 240 kg, chlapci 480 kg.|Odpověď D.
+16.1|Julie přidala 35 mincí.|Čeněk: 35 : 4 je 8krát a zbytek, 8 · 4 = 32 mincí. Pavla: 35 : 5 = 7krát, 7 · 5 = 35 mincí.|35 + 32 + 35 = 102 mincí.
+16.2|Čtrnáctkrát znamená, že bylo aspoň 14 · 4 = 56 kol a méně než 60 kol.|Pavla přidává každé páté kolo: 55. kolo je její jedenácté, další by bylo až 60.|Přidala 11krát.
+16.3|Za 20 kol přibude 20 + 20 + 20 = 60 mincí. Za 60 kol je to 180.|Chybí 3 mince.|V 61., 62. a 63. kole přidává jen Julie po jedné.|Je to po 63 kolech.

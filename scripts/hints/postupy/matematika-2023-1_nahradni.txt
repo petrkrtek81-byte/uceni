@@ -1,0 +1,31 @@
+1|Součet: 0,2 + 0,5 = 0,7.|Součin: 0,2 · 0,5 = 0,1.|0,7 : 0,1 = 7, tedy 7krát.
+2.1|Závorka: −3 + 5 = 2.|Nejdřív děl a násob: 6 : 2 = 3 a 5 · 2 = 10.|4 + 3 − 10 = −3.
+2.2|1,3² = 1,69 a 1,2² = 1,44.|1,69 − 1,44 = 0,25.|Odmocnina je 0,5.
+3.1|3 · 2/7 = 6/7.|6/7 − 2/7 = 4/7.
+3.2|Dělení má přednost: 14/5 : 2 = 7/5.|1 − 7/5 = 5/5 − 7/5 = −2/5.
+3.3|Čitatel: 9/12 + 16/12 = 25/12.|Jmenovatel: 5/7 · 14/3 = 10/3.|25/12 · 3/10 = 75/120 = 5/8.
+4.1|4a² = (2a)² a 9 = 3².|Rozdíl druhých mocnin: (2a + 3) · (2a − 3).
+4.2|Roznásob polovinou: x − 1/2.|x − 1/2 − x.|Zbude −1/2.
+4.3|(4n − 3)² = 16n² − 24n + 9.|−4n · (4n − 3) = −16n² + 12n.|Druhé mocniny se zruší: −12n + 9.
+5.1|Roznásob: 0,6x + 0,3 = 0,2x − 0,7.|0,4x = −1.|x = −2,5.
+5.2|Vynásob rovnici dvanácti: 12y + 10y = 3 · (2y − 1) + 6 · (y + 1).|22y = 6y − 3 + 6y + 6.|10y = 3.|y = 0,3.
+6.1|Vítek odřídil třetinu: x/3.|Rudolf o 60 km méně: x/3 − 60.
+6.2|Ondra odřídil 2/5, na Vítka a Rudolfa zbývá 3/5.|x/3 + x/3 − 60 = 3/5 x.|2/3 x − 3/5 x = 1/15 x = 60.|x = 900 km.
+7.1|Úhlopříčka stěny 8 × 6 je průměr válce: 64 + 36 = 100, tedy 10 cm.|Poloměr je polovina: r = 5 cm.
+7.2|Objem: 3,14 · 5 · 5 · 12 = 942 cm³.|Zaokrouhleno na desítky 940 cm³.
+8.1|Arašídy: 0,8 · 80 = 64 korun. Mandle: 1,2 · 200 = 240 korun.|Dva kilogramy stojí 304 korun.|Jeden kilogram 152 korun.
+8.2|Směs stojí 200 korun za kilogram. Arašídy jsou o 120 korun levnější, kešu o 80 korun dražší.|Půl kila arašídů ušetří 0,5 · 120 = 60 korun.|Tolik musí kešu přidat: 60 : 80 = 0,75 kg.|To je 750 gramů.
+9|AC je stejně dlouhá jako AB. Opiš z A kružnici s poloměrem AB. Přímku p protne v B a ještě v bodě C.|Lichoběžník může mít rovnoběžné strany dvojím způsobem.|AB ∥ CD: veď z C rovnoběžku s AB a z A kolmici k AB. Protnou se v D₁.|BC ∥ AD: veď z A rovnoběžku s BC a z C kolmici k BC. Protnou se v D₂. Úloha má dvě řešení.
+10|Trojúhelník se základnou AC je souměrný podle osy úsečky AC. Narýsuj ji a označ o. Vrchol B na ní leží.|Přímka p prochází vrcholem C, je na ní tedy výška z C. Ta je kolmá na stranu AB.|Veď proto bodem A kolmici k přímce p. Na ní leží strana AB.|Kde tato kolmice protne osu o, tam je B. Spoj trojúhelník.
+11.1|V oddíle A je 9 + 7 = 16 dětí.|V C je jich polovina, 8. Chlapci jsou 3, dívek je 5.|ANO.
+11.2|A : B = 4 : 3, v B je tedy 12 dětí.|Dívky jsou 4, chlapců je 8. To je o 100 % víc, ne o polovinu.|Správně je NE.
+11.3|Dívky: 7 + 4 + 5 = 16. Chlapci: 9 + 8 + 3 = 20.|Pětina z 20 je 4 a 20 − 4 = 16.|ANO.
+12|Lokomotiva má 3 díly, vagon 4 díly.|Celá souprava je 17krát delší než lokomotiva: 17 · 3 = 51 dílů.|Na vagony zbývá 51 − 3 = 48 dílů, 48 : 4 = 12 vagonů. Odpověď C.
+13|Trojúhelník ABE má základnu AB, u A i u B je 55°.|BC je rovnoběžná s AE, proto celý úhel u B je 180° − 55° = 125°.|V rovnostranném trojúhelníku je 60°. Na úhel DBC zbývá 125° − 55° − 60° = 10°.|V pravoúhlém trojúhelníku ω = 90° − 10° = 80°, odpověď D.
+14|Plášť jsou 2 podstavy, povrch jsou tedy 4 podstavy: 144 : 4 = 36 cm². Hrana podstavy je 6 cm.|Plášť má 72 cm², jedna boční stěna 18 cm².|Výška: 18 : 6 = 3 cm.|Objem: 36 · 3 = 108 cm³, odpověď B.
+15.1|25 % z 200 je 50.|200 + 50 = 250, odpověď E.
+15.2|Nepřečtené jsou 2 díly, přečtené o polovinu víc, 3 díly.|5 dílů je 500 stran, díl má 100.|Nepřečetla 200 stran, to je méně než 210. Odpověď A.
+15.3|30 knih je 10 %, všech je 300.|Německy 10 %, anglicky 20 %, česky zbývá 70 %.|70 % z 300 je 210, odpověď B.
+16.1|Bílé tvoří v 1. obrazci 1 · 2, ve 2. obrazci 2 · 3. V n-tém je jich n · (n + 1).|Spodní řada má 5, 7, 9, … šedých. Na 41 je to od 5 celkem 18 kroků po 2, takže 19. obrazec.|19 · 20 = 380 bílých čtverečků.
+16.2|Bílých je n · (n + 1) = 90, to je 9 · 10. Jde o 9. obrazec.|Šedých je v prvním 7 a vždy přibudou 4.|7 + 8 · 4 = 39 šedých čtverečků.
+16.3|Šedých přibudou vždy 4, takže bílých přibylo 106 − 4 = 102.|V n-tém obrazci přibude 2n bílých: ve druhém 4, ve třetím 6. 102 : 2 = 51. obrazec.|Šedých: 7 + 50 · 4 = 207 šedých čtverečků.

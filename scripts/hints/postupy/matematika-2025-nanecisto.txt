@@ -1,0 +1,30 @@
+1|1 m² je 10 000 cm², takže 0,2 m² = 2 000 cm².|2 000 − 20 = 1980.|Plocha je větší o 1980 cm².
+2.1|1,5² = 2,25 a 0,3² = 0,09.|2,25 − 0,09 = 2,16.|2,16 : 6 = 0,36.
+2.2|Obě odmocniny spoj pod jednu: 8/3 · 3/2.|To je 24/6 = 4.|Odmocnina ze 4 je 2.
+3.1|0,2 = 1/5. Nejdřív násob: 1/5 · 5/12 = 1/12.|Minus minus je plus: 1/5 − 1/12 + 7/30.|Na šedesátiny: 12/60 − 5/60 + 14/60 = 21/60.|Zkrať třemi: 7/20.
+3.2|Čitatel: 3/12 + 2/12 = 5/12.|Jmenovatel: 5/6 · 2/15 = 1/9 a 4/9 − 1/9 = 1/3.|5/12 · 3 = 15/12 = 5/4.
+4.1|(x − 2y) · (x + 2y) = x² − 4y².|x² − (x² − 4y²) = x² − x² + 4y².|4y².
+4.2|(5n − 8) · (−3n) = −15n² + 24n.|(4n − 3)² = 16n² − 24n + 9.|Sečti: n² + 9.
+4.3|Roznásob: 21 + 10a² + 100 − a² − 66a.|Sečti: 9a² − 66a + 121.|9a² = (3a)², 121 = 11² a 2 · 3a · 11 = 66a, je to druhá mocnina rozdílu.|(3a − 11)(3a − 11).
+5.1|Roznásob: 1/5 y + 1/2 = 2y + 1/2.|Odečti 1/2: 1/5 y = 2y.|To platí jen pro y = 0.
+5.2|Odečti první rovnici od druhé, 3x zmizí: 3,5y − 0,75y = 5,5.|2,75y = 5,5, takže y = 2.|Dosaď do první: 3x + 1,5 = 1, 3x = −0,5.|Řešení je x = −1/6, y = 2.
+6.1|Salátů označ s, okurek je s − 4. Ujaly se 3/4 salátů a 5/6 okurek.|3/4 s = 5/6 · (s − 4). Vynásob dvanácti: 9s = 10s − 40.|s = 40, tedy 40 sazenic salátů.
+6.2|Salátů bylo 40, okurek 40 − 4 = 36.|Šestina z 36 uschla, to je 6.|36 − 6 = 30 sazenic okurek.
+7.1|Dvě plné krabice váží 2 000 − 480 = 1 520 g.|Jedna: 1 520 : 2 = 760 g.
+7.2|Krabici bez 5 výrobků chybí proti plné 760 − 480 = 280 g.|280 : 5 = 56 g.
+7.3|12 výrobků váží 12 · 56 = 672 g.|760 − 672 = 88 g.
+8.1|Odstřižené trojúhelníky mají odvěsny 9 a 12 cm. Přepona: 81 + 144 = 225, odmocnina je 15 cm.|Ze strany 27 cm zbude rovný kousek 27 − 9 − 12 = 6 cm.|Obvod: 4 · 15 + 4 · 6 = 84 cm.
+8.2|Bílý trojúhelník: 9 · 12 : 2 = 54 cm². Čtyři mají 216 cm².|Bílý obdélník má strany 9 a 6 cm, obsah 54 cm². Čtyři mají 216 cm².|216 + 216 = 432 cm².
+9|Střed S leží uprostřed úsečky AA′.|Veď z B přímku přes S a za S nanes stejnou vzdálenost, tam je B′. Stejně najdi C′.|Spoj trojúhelník A′B′C′.
+10|U vrcholu D je pravý úhel ADC. D proto leží na Thaletově kružnici s průměrem AC.|Kružnice protne přímku PX ve dvou bodech, D₁ a D₂.|Úhlopříčka BD prochází bodem P, takže B leží taky na přímce PX.|Základna AB je rovnoběžná s CD: veď z A rovnoběžku s CD a kde protne PX, tam je B. Úloha má dvě řešení.
+11.1|Celý kruh kolem S se dělí na 10 stejných dílů po 36°.|Úhel α zabírá dva díly: 72°.|ANO.
+11.2|β je v rovnoramenném trojúhelníku, protože dvě strany vedou ze středu S k vrcholům.|Úhel u S zabírá tři díly: 108°. Na dva stejné úhly zbývá 72°, β = 36°.|Není menší než 36°, správně je NE.
+11.3|γ je v rovnoramenném trojúhelníku s úhlem 36° u S.|γ = (180° − 36°) : 2 = 72°.|α je taky 72°, ANO.
+12|Růže a statice jsou 5 : 4, statice a chryzantémy 2 : 3, tedy 4 : 6. Dohromady růže 5, statice 4, chryzantémy 6 dílů.|Chryzantémy jsou v obou součtech, takže růží je o 2 víc než static. Rozdíl je 1 díl = 2 kusy.|Růží je 10, static 8, chryzantém 12.|10 · 54 + 12 · 40 + 8 · 35 = 540 + 480 + 280 = 1 300 korun, odpověď D.
+13|Části tvoří mřížku, jejich počet je sloupce krát řádky. Čar je vždy o jednu méně než sloupců a než řádků.|40 = 1 · 40, 2 · 20, 4 · 10 nebo 5 · 8. Nejméně čar je, když jsou čísla co nejblíž u sebe.|5 a 8: 4 + 7 = 11 čar, odpověď A.
+14|Podstava: a · 4a = 16, tedy a² = 4 a a = 2 cm.|Spodní hranol: 2 · 2 · 8 = 32 cm³.|Střecha: trojúhelník 2 · 2 : 2 = 2 cm² krát délka 8 = 16 cm³.|Celkem 48 cm³, odpověď B.
+15.1|Do plna chybí 2 pětiny a to je 14 litrů.|Pětina je 7 litrů.|5 · 7 = 35 litrů, odpověď C.
+15.2|Z 55 % na 25 % ubylo 30 %, to je 12 litrů.|10 % jsou 4 litry.|Celá nádoba má 40 litrů, odpověď E.
+15.3|Po rozdělení by bylo ve třech nádobách po 40 %, dohromady 120 % jedné nádoby.|Ve třetí je tedy 120 − 30 − 40 = 50 %.|50 % je 19 litrů, nádoba má 38 litrů. Odpověď D.
+16.1|Počty sloupců ve vyšším obdélníku: při 2 řadách 2, při 3 řadách 6, při 4 řadách 12.|Je to 2 · 1, 3 · 2, 4 · 3: počet řad nižšího krát číslo o jednu menší.|21 · 20 = 420.
+16.2|Hledej dvě po sobě jdoucí čísla, která dají součin 110.|11 · 10 = 110.|Nižší obdélník má 11 řad.

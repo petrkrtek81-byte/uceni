@@ -118,6 +118,44 @@ def read_written():
     return out
 
 
+def read_steps():
+    """Celé postupy z postupy/<test>.txt: {test: {id: [kroky]}}. Řádek je „úloha|krok|krok“."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "postupy", "*.txt"))):
+        steps = out.setdefault(os.path.basename(path)[:-4], {})
+        for line in open(path, encoding="utf-8"):
+            head, _, rest = line.strip().partition("|")
+            if not head:
+                continue
+            # Svislítko je i v zápisu délky |AB|, proto dělí jen za koncem věty.
+            if not re.fullmatch(r"[\d.]+", head) or not rest or head in steps:
+                raise SystemExit(f"{path}: nečitelný řádek {line[:60]}")
+            steps[head] = re.split(r"(?<=[.?!…])\|", rest)
+    return out
+
+
+def check_steps(test, steps, items, math):
+    """Postup musí mít každá úloha a v matematice v něm musí být výsledek z klíče."""
+    ids = {i["id"] for i in items}
+    tops = {i.split(".")[0] for i in ids}
+    if extra := set(steps) - ids - tops:
+        raise SystemExit(f"{test}: postup k neexistující úloze {sorted(extra)}")
+    for i in items:
+        own = steps.get(i["id"]) or steps.get(i["id"].split(".")[0])
+        if not own:
+            raise SystemExit(f"{test}: chybí postup k úloze {i['id']}")
+        flat = lambda s: re.sub(r"[\s\xa0]", "", s).replace("−", "-").replace("–", "-").replace("⋅", "·").replace("∶", ":").lower()  # noqa: E731
+        said = flat(" ".join(own))
+        if i["t"] == "volba" and "v" not in i:
+            ok = re.search(rf"\b{i['a']}\b", " ".join(own))
+        elif i["t"] == "an":
+            ok = {"A": "ano", "N": "ne"}[i["a"]] in re.findall(r"\w+", " ".join(own).lower())
+        else:
+            ok = not math or not i["a"] or flat(i["a"]) in said
+        if not ok:
+            print(f"{test} {i['id']}: v postupu není výsledek z klíče: {i['a']}")
+
+
 def fact_boxes(items):
     """Úloha „fakt, nebo domněnka“ má v archu dva čtverečky jako ano/ne."""
     names = ["FAKT", "DOMNĚNKA"]
@@ -126,7 +164,7 @@ def fact_boxes(items):
             i.update(t="volba", z="B", a="AB"[names.index(i["a"])], v=names)
 
 
-def build(entry, written, key, sheet_file, by_hand):
+def build(entry, written, key, sheet_file, by_hand, steps):
     subject = entry["subject"]
     test = f'{subject}-{entry["year"]}-{entry["term"]}'
     mine = written.get(test, {})
@@ -159,12 +197,18 @@ def build(entry, written, key, sheet_file, by_hand):
             raise SystemExit(f"{test}: chybí rada k úloze {tid}")
         used += exact
         out.append({"id": tid, "p": page, "y": round(y), "h": hints, **({"n": spot} if spot else {})})
-    path = os.path.join(ROOT, "public/rady", test + ".json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     pdf = os.path.join(ROOT, "public/tests", subject, key["suggested_filename"])
     sheet = odpovedi.answers(pdf, test, ids, {t[0]: t[3] for t in tasks if t[0]}, by_hand.get(test, {}))
+    for item in sheet["u"]:  # tečka krát bývá v PDF znak z vlastní sady písma
+        item["a"] = item["a"].replace("\uf0d7", "⋅")
     fact_boxes(sheet["u"])
+    if steps:
+        check_steps(test, steps, sheet["u"], subject == "matematika")
+        for task in out:
+            if task["id"] in steps:
+                task["s"] = steps[task["id"]]
+    with open(os.path.join(ROOT, "public/rady", test + ".json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     places = archy.locate(os.path.join(ROOT, "public/tests", subject, sheet_file["suggested_filename"]), sheet["u"], subject == "cestina")
     for item in sheet["u"]:
         item["r"] = places[item["id"]]
@@ -178,9 +222,9 @@ if __name__ == "__main__":
     name = lambda e: (e["subject"], e["year"], e["term"])  # noqa: E731
     keys = {name(e): e for e in everything if e["kind"] == "klic"}
     sheets = {name(e): e for e in everything if e["kind"] == "arch"}
-    written, by_hand = read_written(), odpovedi.by_hand()
+    written, by_hand, steps = read_written(), odpovedi.by_hand(), read_steps()
     with concurrent.futures.ProcessPoolExecutor(4) as pool:
-        jobs = [pool.submit(build, e, written, keys[name(e)], sheets[name(e)], by_hand) for e in everything if e["kind"] == "zadani"]
+        jobs = [pool.submit(build, e, written, keys[name(e)], sheets[name(e)], by_hand, steps.get("-".join(map(str, name(e))))) for e in everything if e["kind"] == "zadani"]
         done = [j.result() for j in jobs]
     odpovedi.save(os.path.join(ROOT, "public/odpovedi"), {d[0]: (d[3], d[4]) for d in done})
     print(f"{len(done)} testů, {sum(d[1] for d in done)} úloh, z toho {sum(d[2] for d in done)} s vlastní radou")

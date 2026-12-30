@@ -1,0 +1,27 @@
+1|Josef má každý krok o 75 − 60 = 15 cm delší.|Za 10 000 kroků to je 150 000 cm.|To je 1 500 m, tedy 1,5 km.
+2|Adam ujde 40 + 30 = 70 m.|Ota jde po úhlopříčce: 40² + 30² = 2 500, odmocnina je 50 m.|Adam má o 20 m víc a základ je Otova cesta: 20 : 50 = 40 %, tedy o 40 %.
+3.1|První závorka: 9/12 + 16/12 = 25/12.|Druhá závorka: 10/15 − 18/15 = −8/15.|25/12 · (−8/15) = −200/180.|Zkrať: −10/9.
+3.2|Čitatel: dělení má přednost, 3/2 : 3/5 = 5/2. 5/9 − 5/2 = 10/18 − 45/18 = −35/18.|Jmenovatel: 8/12 + 2/12 − 7/12 = 3/12 = 1/4.|−35/18 · 4 = −140/18 = −70/9.
+4.1|(−3 − 2x)² je stejné jako (3 + 2x)², protože minus na druhou je plus.|Vzorec: 3² + 2 · 3 · 2x + (2x)².|9 + 12x + 4x².
+4.2|Minus před závorkou změní znaménka: 6 400 − x² + 3 600 = 10 000 − x².|10 000 = 100².|Rozdíl druhých mocnin: (100 – x) · (100 + x).
+4.3|(3x + 1)² = 9x² + 6x + 1.|(2x − 5) · (x + 4) = 2x² + 8x − 5x − 20 = 2x² + 3x − 20.|9x² + 6x + 1 − 7x² − 2x² − 3x + 20. Druhé mocniny se zruší.|3x + 21.
+5.1|Zjednoduš: 0,8 − 0,5x = 2,1x + 3,4.|0,8 − 3,4 = 2,1x + 0,5x.|−2,6 = 2,6x.|x = – 1.
+5.2|Vynásob rovnici osmnácti: 6 · (5 − 2y) + 2y = 3 · (3 − y).|30 − 12y + 2y = 9 − 3y.|30 − 9 = 10y − 3y, tedy 21 = 7y.|y = 3.
+6.1|V pravoúhlém trojúhelníku ABD je přepona 17 a odvěsna 8: 289 − 64 = 225, AB = 15 cm.|Obsah ABD: 15 · 8 : 2 = 60 cm².|S trojúhelníkem BCD: 60 + 24 = 84 cm².
+6.2|Obsah BCD je DC · 8 : 2 = 24, takže DC = 6 cm.|BC je přepona s odvěsnami 6 a 8: 36 + 64 = 100, BC = 10 cm.|AB = 15 cm z trojúhelníku ABD (17² − 8² = 225).|Obvod: 15 + 10 + 6 + 17 = 48 cm.
+7.1|První rok x modelů.|Druhý rok o polovinu víc: x + 0,5x.|1,5x.
+7.2|Za tři roky: x + 1,5x + 72 = 217.|2,5x = 145.|x = 145 : 2,5 = 58.
+8.1|Bílé kruhy: 1, 4, 9. Jsou to druhé mocniny čísla obrazce.|8² = 64.
+8.2|Tmavé kruhy: 0, 1, 4. Je to druhá mocnina čísla o jednu menšího, než je číslo obrazce.|361 = 19².|Obrazec je o jedna dál, tedy 20.
+9|V kosočtverci jsou všechny strany stejné, BC je tedy stejně dlouhá jako BA.|Narýsuj přímku OA. Opiš z B kružnici s poloměrem BA. Přímku OA protne v A a ještě v jednom bodě, to je C.|Opiš se stejným poloměrem oblouky z A a z C. Protnou se v B a v D.|Spoj kosočtverec ABCD.
+10|Základna je LM, ramena jsou tedy KL a KM a jsou stejně dlouhá.|Opiš z K kružnici s poloměrem KL.|Kružnici k protne ve dvou bodech, M₁ a M₂.|Úloha má dvě řešení, trojúhelníky KLM₁ a KLM₂.
+11|Zdražení o 40 %: 250 · 1,4 = 350 korun.|Zlevnění o 40 % z nové ceny: 350 · 0,6 = 210 korun.|Odpověď B.
+12|Velký koláček je o polovinu dražší než malý: 30 je 1,5krát malý, malý stojí 20 Kč.|Prodal 3 600 : 20 = 180 malých koláčků.|To je 90 %, desetina je 20 a celkem 200. Odpověď C.
+13|Úhel u C v trojúhelníku je vedlejší ke 125°: 55°.|Úhel u A je vedlejší ke 105°: 75°.|Úhel u B: 180° − 55° − 75° = 50°.|Přímky n a l jsou kolmé, α doplňuje 50° do 90°: 40°. Odpověď D.
+14|Průměr AB má 4 čtverce po 2 cm, tedy 8 cm. Poloměr je 4 cm.|Celý kruh: 3,14 · 16 = 50,24 cm².|Půlkruh: 25,12 cm², odpověď D.
+15.1|Chlapci: 7 + 2 + 5 + 7 + 4 = 25.|Dívky: 4 + 6 + 8 + 5 + 2 = 25.|ANO.
+15.2|Češtinu volilo 2 + 6 = 8 žáků z 50.|8 : 50 = 16 %, to není více než 16 %.|Správně je NE.
+15.3|Matematiku volilo 7 chlapců a 4 dívky, chlapců je o 3 víc.|3 : 4 = 75 %.|ANO.
+16.1|Doprava byla desetina, tedy 10 %, ubytování 60 %.|100 − 10 − 60 = 30 %.|Odpověď D.
+16.2|Sleva je 2 000 − 1 500 = 500 Kč.|Základ je původní cena: 500 : 2 000 = 25 %.|Odpověď C.
+16.3|40 z 200 je 40 : 200 = 0,2.|To je 20 %, odpověď B.

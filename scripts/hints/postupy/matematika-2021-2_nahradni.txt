@@ -1,0 +1,31 @@
+1|0,25 : 0,025 = 10.|10 : 0,2 = 100 : 2.|50.
+2.1|K celé délce přičti rozdíl: 1 094 + 352 = 1 446. To je dvakrát německá část.|1 446 : 2 = 723 km.
+2.2|1 m² je 100 dm², takže 250 dm² = 2,5 m².|1 799 + 2,5 = 1 801,5 m².
+3.1|První závorka: 15/24 − 10/24 = 5/24, krát 4 je 5/6.|Druhá závorka: 9/12 − 8/12 = 1/12, krát 2 je 1/6.|5/6 − 1/6 = 4/6 = 2/3.
+3.2|27/10 · 5/9 = 3/2.|3/2 − 8/2 = −5/2.|Děleno 3 je −5/6, děleno 5 je −1/6.
+4.1|Každý člen vyděl výrazem −3x: −6x² dá 2x, −3x dá 1, 9xy dá −3y.|(−3x) · (2x + 1 − 3y).
+4.2|Poslední člen je (4 · b)², ve druhém rámečku je 4.|Prostřední člen je 2 · ? · 4 = 56, v prvním je 7.|Třetí je 7² = 49.|Do rámečků patří 7; 4; 49.
+4.3|(5 − y)(5 + y) = 25 − y².|3 · (y² − 10) = 3y² − 30 a −(2y − 3) · y = −2y² + 3y.|Druhé mocniny se zruší: 25 − 30 + 3y.|3y − 5.
+5.1|Vynásob dvěma: 5 · (2 − 3x) = 5x + 10.|10 − 15x = 5x + 10.|0 = 20x.|x = 0.
+5.2|Vynásob rovnici dvanácti: 20 · (y − 1) + 10 · (11 − 2y) − 9y = 0.|20y − 20 + 110 − 20y − 9y = 0.|90 = 9y.|y = 10.
+6.1|1 minuta 42 sekund je 102 sekund.|Třetina je 34, o třetinu kratší doba je 102 − 34 = 68 sekund.|1 minuta 8 sekund.
+6.2|První autíčko jelo 102 sekund a to jsou dvě třetiny doby třetího.|Třetina je 51, celé 153 sekund.|2 minuty 33 sekund.
+7.1|Z modré přendáme m kuliček, ze zelené m + 9. V bílé pak bude 12 + m + m + 9.|V modré zbude 60 − m a je to stejně: 21 + 2m = 60 − m, m = 13.|V každé krabičce je 47 kuliček.|Zelených bylo 47 + 13 + 9 = 69 zelených kuliček.
+7.2|Z modré přendáme m, ze zelené m + 9 kuliček.|V bílé bude 21 + 2m, v modré 60 − m. Z rovnosti vyjde m = 13.|60 − 13 = 47 kuliček.
+7.3|Z modré přendáme m, ze zelené o 9 víc. 12 + m + m + 9 = 60 − m, tedy m = 13.|Ze zelené: 13 + 9.|22 zelených kuliček.
+8.1|Průměr základen: (15 + 10) : 2 = 12,5 cm.|12,5 · 12 = 150 cm².
+8.2|Spusť z C kolmici na AB, odřízne 15 − 10 = 5 cm.|BC je přepona: 25 + 144 = 169, tedy 13 cm.|15 + 13 + 10 + 12 = 50 cm.
+9|Není řečeno, zda je LM základna, nebo rameno. U musí ležet uvnitř, K je tedy na stejné straně od LM jako U.|LM je základna: opiš z L i z M oblouky s poloměrem dvakrát LM, protnou se v K₁.|LM je rameno: základna je polovina LM. Opiš z L oblouk s poloměrem poloviny LM a z M s poloměrem LM, protnou se v K₂.|Totéž obráceně, z M polovinu a z L celou délku, dá K₃.
+10|Prodluž AS za S o stejnou délku, tam je C.|Vrcholy jsou od S stejně daleko. Opiš z S kružnici procházející A.|CD je stejně dlouhá jako CS, tedy jako poloměr. Opiš z C kružnici se stejným poloměrem, protne první kružnici ve dvou možných bodech D.|Naproti D přes S je B. Úloha má dvě řešení.
+11.1|B = A + 3 a C = 2A + 6.|Součet: A + A + 3 + 2A + 6 = 4A + 9.|4A je sudé, s lichou devítkou vyjde vždy liché. NE.
+11.2|A a B se liší o 3, jedno z nich je vždy sudé. Součin je sudý.|C je dvojnásobek, taky sudé.|Součet dvou sudých je sudý, ANO.
+11.3|A + B = 2A + 3 a C = 2A + 6.|Rozdíl je vždy −3.|ANO.
+12|Úhel 62° k výpočtu nepotřebuješ.|Dvě dvojice přímek jsou rovnoběžné, tvoří rovnoběžník. Jejich ostrý úhel je všude 66°.|φ je tupý, vedlejší: 180° − 66° = 114°. Odpověď D.
+13|Stojící díl je vysoký 2 cm. Ležící je potřeba jen tam, kde je výška lichá.|Levý kvádr má výšku 6 cm, bez ležících. Prostřední má 5 + 2 = 7 cm a pravý 5 cm.|V obou je potřeba jedna vrstva ležících: 3 · 4 = 12 čtverečků, jeden díl zabere 2, tedy 6 dílů.|6 + 6 = 12, odpověď C.
+14|Děvčata 2 díly, chlapci 3 díly, celkem 5 dílů.|Chlapci jsou 3 z 5, tři pětiny třídy.|Odpověď A.
+15.1|Návštěvnost stoupla o 420 − 350 = 70.|70 : 350 = 20 %, odpověď B.
+15.2|Obdélník má 5 · 4 = 20 čtverečků.|Bílé části jsou trojúhelníky: 3 + 1,5 + 0,5 + 2 = 7 čtverečků.|O tolik je tmavý obrazec menší: 7 : 20 = 35 %. Odpověď E.
+15.3|Tričko stálo 20 % z 1 000 = 200 korun.|Knížka 20 % z 800 = 160 korun.|Rozdíl 40 korun, základ je knížka: 40 : 160 = 25 %. Odpověď C.
+16.1|Do čísla 100 je 33 čísel dělitelných třemi (100 : 3 = 33 a zbytek).|Každé přidá jedno místo navíc.|100 + 33 = 133, tedy na 133. místě.
+16.2|Každá trojice čísel zabere v nové řadě 4 místa.|100 : 4 = 25 celých trojic.|Poslední číslo 25. trojice je 25 · 3 = 75.
+16.3|Sudých čísel od 1 do 101 je 50.|Dvakrát jsou ta, která se dělí třemi i dvěma, tedy šesti: 6, 12, … 96. Těch je 16.|50 + 16 = 66, tedy na 66 místech.

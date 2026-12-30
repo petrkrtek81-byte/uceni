@@ -1,0 +1,32 @@
+1|Poměr 3 : 5 se liší o 2 díly a to je 600 g.|1 díl je 300 g.|Lehčí: 3 · 300 = 900 g.
+2.1|Bod A je 2 dílky vlevo od 20 a bod B 2 dílky vpravo. Jejich součet je proto 2 · 20.|C je součet A a B, tedy 40.
+2.2|C = A + B = 40, protože A a B jsou od 20 stejně daleko.|Od 20 do C je 5 dílků: 20 : 5 = 4 na dílek.|B je 2 dílky za 20: 20 + 8 = 28.
+3.1|Čitatel: 2/3 − 1 = −1/3.|−1/3 : 8/9 = −1/3 · 9/8.|−9/24 = −3/8.
+3.2|2 · 1/6 = 1/3 a 3/8 · 4 = 3/2.|1/3 − 3/2 = 2/6 − 9/6.|−7/6.
+3.3|Čitatel: 12/14 − 9/14 = 3/14.|Jmenovatel: 6/7 : 3/2 = 4/7 a 8/7 + 4/7 = 12/7.|3/14 · 7/12 = 21/168 = 1/8.
+4.1|Vzorec: 0,3² x² + 2 · 0,3 · 0,5 x + 0,5².|0,09x² + 0,3x + 0,25.
+4.2|(−4a)² je stejné jako (4a)².|49 = 7², jde o rozdíl druhých mocnin.|(7 + 4a) · (7 − 4a).
+4.3|n · (2n − 1) = 2n² − n.|−2n − n = −3n, takže −(−3n) · (3n + 2) = 9n² + 6n.|(1 − 2n) · (1 + 2n) = 1 − 4n².|Sečti: 7n² + 5n + 1.
+5.1|Vynásob rovnici dvěma: 2 − x + 4x = 5x − 6.|2 + 3x = 5x − 6.|8 = 2x.|x= 4.
+5.2|Vynásob rovnici šesti: 9 · (y + 1) − 2y = 3 · (2y − 3) + 9.|7y + 9 = 6y − 9 + 9.|7y + 9 = 6y.|y = −9.
+6.1|V sobotu o třetinu víc: p + 1/3 p.|4/3 p.
+6.2|60 % jsou 3/5. V neděli p + 3/5 p.|8/5 p.
+6.3|Sobota a neděle: 4/3 p + 8/5 p = 20/15 p + 24/15 p = 44/15 p.|Pátek má o 290 méně: 44/15 p − 15/15 p = 29/15 p = 290.|1/15 p je 10.|p = 150 stromů.
+7.1|Jedno auto a jeden autobus zaberou 1 + 4 = 5 míst.|105 : 5 = 21.|21 osobních aut.
+7.2|Na 4 autobusy připadá 5 aut. Zaberou 16 + 5 = 21 míst.|105 : 21 = 5 takových skupin.|5 · 4 = 20 autobusů.
+8.1|Zkus osu vodorovnou přes čtverce 7, 8 a 9. Dvojice jsou 1 a 13, 2 a 14, 3 a 10, 4 a 11, 5 a 12. Čtverec 6 dvojici nemá.|Zkus osu šikmou přes čtverce 4, 8 a 12. Dvojice jsou 1 a 3, 2 a 7, 5 a 11, 6 a 13, 9 a 14. Čtverec 10 dvojici nemá.|Lze odebrat 6, nebo 10. Zapiš 6; 10.
+8.2|Osa šikmá zleva nahoře doprava dolů: dvojice 2 a 3, 4 a 5, 6 a 8, 7 a 9. Bez dvojice je čtverec 1.|Osa šikmá na druhou stranu, přes čtverce 4 a 5: dvojice 1 a 7, 2 a 6, 3 a 8. Bez dvojice je čtverec 9.|Lze odebrat 1, nebo 9. Zapiš 1; 9.
+9|Zkoušej, které dva body mohou ležet na stranách. Strany čtverce jsou s přímkou a buď rovnoběžné, nebo na ni kolmé.|První řešení: Q leží na straně CD a P na boční straně. Veď bodem Q rovnoběžku s a, bodem P kolmici k a. Vzdálenost rovnoběžky od a je strana čtverce, nanes ji směrem ke Q. Bod R je vně.|Druhé řešení: Q a R leží na bočních stranách. Veď jimi kolmice k a. Jejich vzdálenost je strana čtverce, nanes ji na kolmice. Bod P je vně.|Body P a R na bočních stranách nevyhoví, Q by byl uvnitř. Úloha má dvě řešení.
+10|U A je pravý úhel, strana AC je tedy kolmá k přímce b. Veď bodem A kolmici k b, kde protne c, tam je C.|Od ramene CA nanes v bodě C úhel 40° na jednu stranu. Kde rameno protne b, tam je B₁.|Totéž udělej na druhou stranu, tam je B₂.|Úloha má dvě řešení.
+11.1|V roce 2018 pracovalo 14 + 10 = 24 brigádníků a 8 odešlo.|Do dalšího roku zůstalo 24 − 8 = 16.|ANO.
+11.2|V roce 2020 jich bylo 13 z předchozího roku, 3 odešli a do roku 2021 zůstalo 16.|Nových bylo 16 + 3 − 13 = 6.|To je méně než 7, ANO.
+11.3|V roce 2021: 16 + 5 = 21 brigádníků, do roku 2022 zůstalo 9.|Odešlo 21 − 9 = 12.|To není více než 12, správně je NE.
+12|Stranu čtverce označ a. Velký obdélník má rozměry 2a a a.|Menší obdélník má rozměry 2a a a/2, obvod 5a = 30, a = 6 cm.|Velký: 2 · (12 + 6) = 36 cm, odpověď B.
+13|α je střídavý k úhlu 30°, má tedy 30°.|Na přímce p tvoří úhly u B dohromady 180°: 2β + γ + β = 180°, tedy 3β + γ = 180°.|V trojúhelníku je 30° + β + γ = 180°. Porovnej: 3β = β + 30°, β = 15°.|γ = 180° − 30° − 15° = 135°, odpověď C.
+14|Zmizí přední stěna: 8 · 10 = 80 cm².|Přibudou dvě stěny podél půlek úhlopříčky. Úhlopříčka je 10 cm (36 + 64 = 100), půlka 5 cm: 2 · 5 · 10 = 100 cm².|Z obou podstav zmizí trojúhelník 8 · 3 : 2 = 12, celkem 24 cm².|−80 + 100 − 24 = −4, liší se o 4 cm². Odpověď A.
+15.1|420 je 140 % loňského počtu.|20 % je 60, 100 % je 300.|Odpověď E.
+15.2|180 je 75 % účastníků matematiky.|25 % je 60, 100 % je 240.|Odpověď B.
+15.3|Ženy jsou 100 %, muži 70 %, dohromady 170 % je 680.|10 % je 40.|Mužů je 280, odpověď D.
+16.1|Každý šedý trojúhelník má 3 vlastní úsečky.|Trojúhelníků v 5 patrech: 1 + 2 + 3 + 4 + 5 = 15.|3 · 15 = 45 úseček.
+16.2|Poslední patro přidalo 96 úseček, to je 96 : 3 = 32 trojúhelníků.|Puntíků ve spodní řadě je o jeden víc než trojúhelníků.|Liší se o 33 puntíků.
+16.3|Puntíky mají řady 1, 2, 3, … Součet 300 vyjde pro 24 řad: 24 · 25 : 2 = 300.|Pater je vždy o jedno méně než řad puntíků: 23 pater.|Následující obrazec má 24 pater a 1 + 2 + … + 24 = 300 trojúhelníků.|3 · 300 = 900 úseček.

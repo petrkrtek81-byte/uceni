@@ -1,0 +1,32 @@
+1|Dvojnásobek 15 je 30.|Pětina ze 30 je 6.|3 · 6 = 18.
+2.1|11 hodin 17 minut = 677 minut, 9 hodin 45 minut = 585 minut.|677 − 585 = 92.
+2.2|Převeď na dm²: 28 m² = 2 800 dm² a 2 300 cm² = 23 dm².|Vpravo je 2 300 + 23 = 2 323.|2 800 − 2 323 = 477.
+3.1|2 · 11/8 = 11/4.|9/14 · 7/6 = 63/84 = 3/4.|11/4 + 3/4 = 14/4 = 7/2.
+3.2|Nahoře: 6/6 − 4/6 = 2/6.|Dole: 5/6.|2/6 : 5/6 = 2/6 · 6/5 = 2/5.
+4.1|3a · (−2a) = −6a².|−2 · (−2a) = +4a.|−6a² + 4a.
+4.2|Vzorec: (3x)² − 2 · 3x · 4 + 4².|9x² − 24x + 16.
+4.3|(2 + n) · (3n − 3) = 6n − 6 + 3n² − 3n.|(3n − n) · 2 = 4n a −n · (3 − 5) = 2n.|Sečti: 3n² + 9n − 6.
+5.1|0,6x − 0,5 = 1,4x + 1,5.|−2 = 0,8x.|x = −2,5.
+5.2|Vynásob rovnici dvanácti: 4 · (3 − 2y) = 3 · (1 − 2y) + 2 · (y + 3).|12 − 8y = 3 − 6y + 2y + 6.|3 = 4y.|y = 0,75.
+6.1|Před Petrem stála osmina všech chlapců.|x/8.
+6.2|Za Petrem stál Radek a za ním ještě pět šestin všech.|5x/6 + 1.
+6.3|Všichni: před Petrem x/8, Petr, Radek a 5x/6.|x = x/8 + 5x/6 + 2 = 23x/24 + 2.|x/24 = 2.|x = 48 chlapců.
+7.1|Obě kolečka se musí posunout o stejný počet zubů. Hledej nejmenší společný násobek 15 a 24: je to 120.|120 : 15 = 8.|Šedé se otočí 8krát.
+7.2|5 minut je 300 sekund.|300 : 5 = 60 pětisekundových úseků.|60 · 3 = 180krát.
+7.3|Dvě otáčky bílého jsou 48 zubů. Počet zubů černého musí dělit 48 a být menší než 24.|Možnosti jsou 16, 12, 8 a menší. U čísel, která dělí i 24, by stačila jedna otáčka bílého.|Vyhovuje jen 16 zubů.
+8.1|Iva šla průměr kružnice, 2 km. Dan půlkružnici: 3,14 · 2 : 2 = 3,14 km.|3,14 : 2 = 1,57, tedy 1,57krát.
+8.2|Dan ušel polovinu kružnice s průměrem 2 km: 3,14 km.|3,14 − 2 = 1,14, ušel víc o 1,14 km.
+9|V bodě K nanes od polopřímky KL úhel 30°.|LM je stejně dlouhá jako LK. Opiš z L kružnici procházející K.|Kde protne rameno úhlu, tam je M. Spoj trojúhelník KLM.
+10|U vrcholu C je pravý úhel nad úhlopříčkou BD. C proto leží na kružnici s průměrem BD.|Najdi střed S úsečky BD a opiš z něj kružnici procházející B.|Kde protne přímku c, tam je C. Vyjdou dva body.|A je vždy naproti C: prodluž CS za S o stejnou délku. Úloha má dvě řešení.
+11.1|Chlapců je třikrát víc než dívek.|Poměr dívek a chlapců je 1 : 3.|Správně je NE.
+11.2|9. A: 6 dívek a 18 chlapců. 9. B má 24 + 8 = 32 žáků, 8 dílů po 4: 12 dívek a 20 chlapců.|Dívek celkem: 6 + 12 = 18.|To je stejně jako chlapců v 9. A, ANO.
+11.3|9. B má 32 žáků v poměru 3 : 5, díl má 4 žáky.|12 dívek a 20 chlapců, rozdíl 8.|ANO.
+12|V kosočtverci jsou protější úhly stejné, vpravo dole je tedy taky α + 24°.|S úhlem 68° tvoří přímý úhel: α + 24° + 68° = 180°.|α = 88°, odpověď A.
+13|Bílý trojúhelník má přeponu 17 cm a odvěsnu 17 − 2 = 15 cm.|Druhá odvěsna: 289 − 225 = 64, tedy 8 cm.|Jeden trojúhelník: 15 · 8 : 2 = 60 cm², oba 120 cm².|289 − 120 = 169 cm², odpověď C.
+14|Celá krychle má hranu 6 cm a povrch 6 · 36 = 216 cm². Ploška krychličky má 4 cm².|Krychlička ze středu stěny: 1 ploška zmizí, 5 přibude, víc o 4 plošky.|Krychlička z hrany: 2 zmizí, 4 přibudou, víc o 2 plošky.|216 + 6 · 4 = 240 cm², odpověď C.
+15.1|1 800 korun je 75 % původní ceny.|25 % je 600, celek 2 400 korun.|Odpověď D.
+15.2|2 700 korun je 120 %.|20 % je 450, 100 % je 2 250 korun.|Odpověď B.
+15.3|900 korun je 60 % ceny brýlí, brýle stály 1 500 korun.|1 500 je 60 % celé útraty.|1 500 : 0,6 = 2 500 korun, odpověď E.
+16.1|Prostřední políčko má 2 žetony u 3 řad a 3 žetony u 5 řad.|S každým žetonem přibudou 2 políčka v řadě: 2 · 9 − 1.|17 políček.
+16.2|Dva žetony leží na druhém pásu od kraje. Je to okraj čtverce 7 × 7.|7 · 7 − 5 · 5 = 49 − 25.|24 políček.
+16.3|Polož na každé políčko desky 11 × 11 jeden žeton.|Uvnitř teď zbývá deska 9 × 9, na kterou přijde přesně to, co na menší desku.|Navíc je tedy 11 · 11 = 121, větší deska má víc o 121 žetonů.

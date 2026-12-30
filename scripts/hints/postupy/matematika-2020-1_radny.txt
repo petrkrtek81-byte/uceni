@@ -1,0 +1,31 @@
+1|(−0,4)² = 0,16.|0,3² = 0,09.|0,16 + 0,09 = 0,25.
+2.1|Dvě hodiny jsou 120 minut. Zbývají dvě pětiny.|Pětina je 24 minut.|2 · 24 = 48 minut.
+2.2|1 cm³ je 1 000 mm³: 9 500 mm³ = 9,5 cm³.|0,001 m³ = 1 000 cm³.|1 000 − 9,5 = 990,5, liší se o 990,5 cm³.
+3.1|První závorka: 3/12 + 10/12 = 13/12.|Druhá závorka: 10/26 − 13/26 = −3/26.|13/12 · (−3/26) = −39/312 = −1/8.
+3.2|Jmenovatel: 7/6 · 4 = 28/6 a 4 · 5/12 = 20/12 = 10/6.|28/6 − 10/6 = 18/6 = 3.|6/5 : 3 = 6/15 = 2/5.
+4.1|16 = 4², jde o rozdíl druhých mocnin.|(p − 4)(p + 4).
+4.2|Vzorec: (2x)² + 2 · 2x · 5 + 5².|4x² + 20x + 25.
+4.3|(2n + 6) · (4n − 5) = 8n² − 10n + 24n − 30.|(3 − 5) · 2n = −4n a −5n · (−n) = 5n².|Sečti: 13n² + 10n − 30.
+5.1|2,2 − 0,5x = 0,6 − 1,3x.|1,3x − 0,5x = 0,6 − 2,2.|0,8x = −1,6.|x = −2.
+5.2|Vynásob rovnici číslem 40: 5 · (5y + 3) − 20y = 8 · (4 − y) + 4 · (2y − 1).|25y + 15 − 20y = 32 − 8y + 8y − 4.|5y = 13.|y= 13/5.
+6.1|O polovinu větší než x: x + x/2.|3x/2.
+6.2|Střední je čtyřikrát větší než malá, malá je tedy čtvrtina.|x/4.
+6.3|Všechny: 3x/2 + x + x/4 = 11x/4.|11x/4 = 5,5, takže x/4 = 0,5.|x = 2 litry.
+7.1|Poloměr je 7 cm.|22/7 · 7 · 7 = 22 · 7.|154 cm².
+7.2|Obvod podstavy: 22/7 · 14 = 44 cm.|44 · 50 = 2 200 cm².
+8.1|Tulipán je v rozích i uprostřed delší strany. Rozestup musí dělit 105 i 140.|Největší takové číslo: 105 = 3 · 35 a 140 = 4 · 35.|35 cm.
+8.2|Menší obdélník je z každé strany o 25 cm menší: 210 − 50 = 160 a 140 − 50 = 90 cm.|Obvod: 2 · (160 + 90) = 500 cm.|500 : 10 = 50 narcisů.
+9|Těžnice na stranu AC vede z jejího středu do vrcholu B. Najdi střed S úsečky AC.|Těžnice má 6 cm: opiš z S kružnici s poloměrem 6 cm.|Kde protne přímku b, tam je B.|Vyjdou dva průsečíky, úloha má dvě řešení.
+10|Podle osy o jsou souměrné A a B, C a D.|Veď z A kolmici k o a na druhou stranu nanes stejnou vzdálenost, tam je B.|M je střed BC: prodluž BM za M o stejnou délku, tam je C.|D je zrcadlový obraz bodu C podle o. Spoj lichoběžník.
+11.1|Polovinu natřeli za 6 hodin.|Celý plot je dvojnásobek: 12 hodin.|Správně je NE.
+11.2|Třetina pracovníků potřebuje třikrát víc času.|3 · 6 = 18 hodin.|ANO.
+11.3|Čtvrtinu plotu natřou všichni za 3 hodiny.|Čtvrtina pracovníků potřebuje čtyřikrát víc: 12 hodin.|ANO.
+12|Vedlejší úhel ke 128° je 52°. Stejný (střídavý) je i nahoře vedle úhlu 62°.|Nahoře zbývá na třetí úhel 180° − 62° − 52° = 66°.|V trojúhelníku s úhlem 32° je poslední úhel 180° − 66° − 32° = 82°.|α = 180° − 82° = 98°, odpověď B.
+13|Přepona podstavy: 81 + 144 = 225, tedy 15 cm.|Výška hranolu: 300 : 15 = 20 cm.|Dvě podstavy: 9 · 12 = 108 cm². Zbylé stěny: 9 · 20 + 12 · 20 = 420 cm².|108 + 420 + 300 = 828 cm², odpověď A.
+14|Na délku 12 cm vystoupá trojúhelník o 6 cm, výška je tedy vždy polovina vzdálenosti od špičky.|V 6 cm má výšku 3 cm, v 10 cm výšku 5 cm.|Tmavý lichoběžník: (3 + 5) : 2 · 4 = 16 cm².|Odpověď A.
+15.1|Zbývajících 264 čtenářů je 60 %.|10 % je 44, všech je 440.|Odpověď C.
+15.2|540 je 6 pětin kapacity.|Pětina je 90, kapacita 450.|Odpověď D.
+15.3|25 žáků je 5 %, ve škole je 500 žáků.|Z 20 judistů chodí 5 i na tanec. Do kroužků tedy chodí 25 + 15 = 40 žáků.|500 − 40 = 460, odpověď E.
+16.1|36 domů je 6 · 6.|Mezi šesti domy je 5 ulic v každém směru.|5 · 5 = 25 křižovatek.
+16.2|36 křižovatek je 6 · 6.|Je tedy 6 ulic v jednom směru a 6 ve druhém.|12 ulic.
+16.3|36 ulic je 18 v každém směru.|Domů v řadě je o jeden víc: 19.|19 · 19 = 361 domů.

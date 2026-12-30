@@ -1,0 +1,31 @@
+1|Nahoře: 100 · (100 − 1) = 100 · 99 = 9 900.|Dole: 10 · 100 + 100 = 1 100.|9 900 : 1 100 = 9.
+2.1|Tři půlmetrové kusy jsou 1,5 m. Zbude 5,1 − 1,5 = 3,6 m.|3,6 m = 360 cm.|360 : 12 = 30 cm.
+2.2|1 hodina 50 minut je 110 minut.|Pětina je 110 : 5 = 22 minut.|3 · 22 = 66 min.
+3.1|Závorka: 25/5 − 13/5 = 12/5.|1/3 · 12/5 = 4/5.|4/5 : 20 = 4/100 = 1/25.
+3.2|Čitatel: 4/6 − 9/6 = −5/6.|Jmenovatel: 2/3 · 2/3 = 4/9.|−5/6 · 9/4 = −45/24 = −15/8.
+4.1|Roznásob: 4x + x² + 2x² = 4x + 3x².|Vytkni x: x · (4 + 3x).
+4.2|V závorkách sečti: y − 3y = −2y a y + 3y = 4y.|−2y · 4y = −8y².
+4.3|(−n − 1)² je stejné jako (n + 1)² = n² + 2n + 1.|(1 + 4n)² = 1 + 8n + 16n².|Sečti: 17n² + 10n + 2.
+5.1|2/3 je na obou stranách, zruší se.|6x − 3 = −x − 3.|7x = 0.|x= 0.
+5.2|Vynásob rovnici šesti: y + 1 − 9y = 12 + 2 · (0,5 − y).|1 − 8y = 13 − 2y.|−12 = 6y.|y = −2.
+6.1|O třetinu víc než x: x + 1/3 x.|4/3 x.
+6.2|O 12 víc než x.|x + 12.
+6.3|První a třetí dohromady: x + x + 12 = 2x + 12.|Je to dvakrát tolik co druhý: 2 · 4/3 x = 8/3 x.|8/3 x − 6/3 x = 12, tedy 2/3 x = 12.|x = 18 hrušek.
+7.1|Tři větší krabičky mají 3 · 10 = 30 kříd.|Stejně je v pěti menších: 30 : 5 = 6 kříd.
+7.2|V menších krabičkách je celkem 30 kříd.|Na větší zbývá 300 − 30 = 270.|270 : 10 = 27 větších krabiček.
+8.1|Delší strana: 270 : 9 = 30 cm.|Obvod: 2 · (30 + 9) = 78 cm.
+8.2|Druhá odvěsna: 15² − 9² = 225 − 81 = 144, tedy 12 cm.|Obsah: 9 · 12 : 2 = 54 cm².
+9|Přímka o není osou strany PQ. Je tedy osou strany PR, nebo strany QR.|Osa strany znamená, že její konce jsou podle ní souměrné.|R₁ je zrcadlový obraz bodu P podle o: veď z P kolmici k o a nanes stejnou vzdálenost na druhou stranu.|R₂ je zrcadlový obraz bodu Q podle o. Úloha má dvě řešení.
+10|Strana AB leží na přímce AX. Narýsuj ji a bodem A k ní veď kolmici, na té leží D.|První řešení: na p leží B. Je to průsečík přímky AX s p. V B veď kolmici k AB, kde protne c, tam je C.|Druhé řešení: na p leží D. Je to průsečík kolmice z A s p. Z D veď rovnoběžku s AB, kde protne c, tam je C.|Čtvrtý vrchol doplň rovnoběžkami. Úloha má dvě řešení.
+11.1|Vzrostlé: 12 + 9 + 8 + 8 = 37. Prodané: 7 + 9 + 4 + 8 = 28.|37 − 28 = 9.|ANO.
+11.2|Zakoupené: 14 + 9 + 8 + 11 = 42. Prodané: 28.|Polovina z 28 je 14 a 28 + 14 = 42.|ANO.
+11.3|Všechny zakoupené prodal jen tam, kde je první a poslední sloupec stejný.|To platí jen u druhu B (9 a 9).|ANO.
+12|2α a 3α tvoří přímý úhel: 5α = 180°, α = 36°, 2α = 72°.|Druhá rovnoběžka svírá se stejnou přímkou taky 72°.|V pravoúhlém trojúhelníku: β = 90° − 72° = 18°.|To je méně než 20°, odpověď A.
+13|Největší hranol má podstavu trojúhelník se základnou 6 cm a výškou 4 cm.|Obsah podstavy: 6 · 4 : 2 = 12 cm².|Objem: 12 · 5 = 60 cm³, odpověď B.
+14|Plášť: 2 · π · 5 · 20 = 200 · π.|Podstava: π · 5 · 5 = 25 · π.|200 : 25 = 8krát, odpověď C.
+15.1|Zbylo 40 % a to je 1 200 kg.|20 % je 600 kg.|60 % je 1 800 kg, odpověď B.
+15.2|Prodalo se 40 % jedné palety a 10 % druhé, dohromady 50 % jedné palety = 750 kg.|Paleta váží 1 500 kg, obě 3 000 kg.|Zbývá 3 000 − 750 = 2 250 kg, odpověď E.
+15.3|Jaro: 1 500 kg je 150 %, 100 % je 1 000 kg.|Podzim: 1 500 kg je 50 %, 100 % je 3 000 kg.|3 000 − 1 000 = 2 000 kg, odpověď C.
+16.1|Pro 2 body jsou černé puntíky 4, pro 3 body 9. Je to vždy druhá mocnina.|36 = 6², na začátku bylo 6 bodů.|Vodorovných přímek je 3 a 5, tedy dvojnásobek bodů bez jedné: 2 · 6 − 1 = 11 vodorovných přímek.
+16.2|Vodorovných přímek je 2 · body − 1 = 49, bodů je 25.|Bílých puntíků je pro 2 body 2, pro 3 body 4, tedy 2 · (body − 1).|2 · 24 = 48 bílých puntíků.
+16.3|Bílých puntíků je 2 · (body − 1) = 64, bodů je 33.|Černých je druhá mocnina: 33 · 33.|1 089 černých puntíků.

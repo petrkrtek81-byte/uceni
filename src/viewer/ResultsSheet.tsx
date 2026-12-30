@@ -14,6 +14,8 @@ import {
 } from "../lib/check";
 import type { TestDoc } from "../lib/catalog";
 import type { KeyItem } from "../lib/arch";
+import type { Solution } from "../lib/hints";
+import { Steps } from "./Steps";
 import { KeyCrop } from "./KeyCrop";
 import { Waiting } from "./Waiting";
 
@@ -28,6 +30,7 @@ export type CheckState =
 /** Co jde dělat s jednou zkontrolovanou úlohou. */
 export interface TaskActions {
   hints: (id: string) => string[];
+  steps: (id: string) => Solution[];
   keyDoc: TestDoc | null;
   keyPlace: (id: string) => KeyItem["k"];
   /** Vlastní psaní z archu, aby šlo porovnat s klíčem. */
@@ -130,6 +133,7 @@ const OwnInk: React.FC<{ id: string; load: TaskActions["ownInk"] }> = ({ id, loa
 export const ItemCard: React.FC<{ item: CheckedItem; actions: TaskActions }> = ({ item, actions }) => {
   const [showKey, setShowKey] = useState(false);
   const hints = item.status === "correct" ? [] : actions.hints(item.id);
+  const steps = item.status === "correct" ? [] : actions.steps(item.id);
   const place = actions.keyPlace(item.id);
   // Rýsování a nejisté odpovědi se bez klíče posoudit nedají, ten se ukáže hned.
   const keyOpen = showKey || (item.status === "unclear" && item.self);
@@ -171,6 +175,12 @@ export const ItemCard: React.FC<{ item: CheckedItem; actions: TaskActions }> = (
           {hints.map((h) => (
             <p key={h}>{h}</p>
           ))}
+        </details>
+      )}
+      {steps.length > 0 && (
+        <details className="how">
+          <summary>Ukázat celý postup</summary>
+          <Steps list={steps} />
         </details>
       )}
       {item.status !== "correct" && (

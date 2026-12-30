@@ -1,0 +1,31 @@
+1|Od 7:44 do 12:02 to je 4 hodiny 18 minut jízdy.|Celkem jel 7 hodin, zbývá 7:00 − 4:18 = 2 hodiny 42 minut.|Do auta se vrátil 38 minut po 12:02, tedy ve 12:40.|12:40 + 2 hodiny 42 minut = 15:22.
+2.1|Dělení má přednost. Násob převráceným zlomkem: 6/5 · 15/9.|Zkrať: 90/45 = 2.|2 − 2 = 0.
+2.2|Číslo 5,5 zapiš zlomkem 11/2.|5/44 · (−11/2): zkrať 11 a 44, zbude 5/4 · (−1/2).|Vyjde −5/8.
+2.3|Čitatel: 5/3 − 3/5 = 25/15 − 9/15 = 16/15.|Jmenovatel: 8/7 · 14/5 = 16/5.|Vyděl: 16/15 · 5/16 = 1/3.
+3.1|6 · 6 je 6² a 25a² je (5a)².|Je to rozdíl druhých mocnin: (6 + 5a) · (6 − 5a).
+3.2|Nejdřív umocni závorku: (n − 1/2)² = n² − n + 1/4.|Každý člen vynásob čtyřmi: 4n² − 4n + 1.
+3.3|(3 − x) · (3 + x) = 9 − x².|(x² + 2) · 3 = 3x² + 6 a −2x · (x + 1) = −2x² − 2x.|Sečti: 9 − x² + 3x² + 6 − 2x² − 2x. Druhé mocniny se zruší.|Zbude −2x + 15.
+4.1|Vynásob rovnici číslem 14: 28 + 2 · (x − 6) − x = 7 · (4 + x).|Bez závorek: 28 + 2x − 12 − x = 28 + 7x, tedy 16 + x = 28 + 7x.|−6x = 12.|x = −2.
+4.2|Odečti druhou rovnici od první. 2x zmizí: −3y + y = −6 − 2.|−2y = −8, takže y = 4.|Dosaď do druhé: 2x − 4 = 2, 2x = 6.|Řešení je x = 3, y = 4.
+5.1|Tereza zaplatí 120 korun za každý vstup, za x vstupů 120x.|K tomu jednou 600 korun: 120x + 600.
+5.2|Mirek zaplatí 160x. Oba zaplatili stejně: 160x = 120x + 600.|40x = 600.|x = 15, Tereza byla ve fitcentru 15krát.
+6.1|Stranu bílého trojúhelníku označ a, zbývající stranu šedého b. První obvod: 4a + 2b = 40, tedy 2a + b = 20.|Druhý obvod: 2a + 2b + 10 + 10 = 46, tedy a + b = 13.|Odečti: a = 20 − 13 = 7 cm.
+6.2|Z předchozí úlohy a = 7 cm. Protože a + b = 13, je b = 6 cm.|Šedý trojúhelník má strany 10, 7 a 6 cm.|10 + 7 + 6 = 23 cm.
+7.1|Krychle má 6 stejných stěn. Jedna má obsah 54 : 6 = 9 cm².|3 · 3 = 9, hrana měří 3 cm.
+7.2|Nejdelší hrana bílého hranolu je 3 + 1,5 = 4,5 cm.|Velký hranol je dlouhý 4,5 + 3 = 7,5 cm, široký i vysoký 3 cm.|7,5 · 3 · 3 = 67,5 cm³.
+8.1|Vnitřní úhel pravidelného pětiúhelníku je (5 − 2) · 180° : 5 = 108°.|Osa souměrnosti o₁ ho u vrcholu D půlí.|φ = 108° : 2, tedy φ = 54°.
+8.2|Trojúhelník ADE má strany EA a ED stejně dlouhé, je rovnoramenný. U vrcholu E má 108°.|Na dva stejné úhly u A a D zbývá 180° − 108° = 72°.|Jeden z nich je 72° : 2, takže ω = 36°.
+9|S je střed strany AC. Proto prodluž úsečku AS za S o stejnou délku, tam je C.|Strany AC a BC jsou stejně dlouhé. Od C ke středu P je to proto stejně daleko jako od C k S.|Opiš z C kružnici s poloměrem CS. Protne přímku p ve dvou bodech, P₁ a P₂.|Prodluž úsečku CP₁ i CP₂ na dvojnásobek. Dostaneš B₁ a B₂, úloha má dvě řešení.
+10|Bod V je stejně daleko od všech vrcholů, je to tedy střed obdélníku.|Strana KN je kolmá ke KL a prochází bodem U. Veď z U kolmici k přímce k, její pata je K.|Opiš z V kružnici s poloměrem VK. Kde podruhé protne přímku k, tam je L.|Prodluž KV a LV na druhou stranu ke kružnici: naproti K je M, naproti L je N.
+11.1|Sečti děti v grafu. Pondělí 2 + 4 + 1 = 7, úterý 1 + 3 + 3 = 7, středa 3 + 3 + 2 = 8, čtvrtek 1 + 2 + 3 = 6.|Dohromady 28.|Na pátek zbývá 35 − 28 = 7 dětí, ne 9. Správně je NE.
+11.2|Hledej jídlo, kde bylo dětí nejmíň proti potřebnému počtu.|U pondělní večeře má sloužit 5 osob a dítě bylo jen 1. Chyběli tedy 4 instruktoři.|To je víc než 3, správně je NE.
+11.3|Od pondělí do čtvrtka je denně potřeba 4 + 5 + 5 = 14 osob.|Nejmíň dětí sloužilo ve čtvrtek, jen 6. Instruktorů tak muselo být 14 − 6 = 8.|Každý slouží nejvýš jednou za den, takže jich muselo být aspoň 8. Ostatní dny jich stačí méně. ANO.
+12|Karel má rychlejší připojení, čas bude kratší. Poměr rychlostí je 36 : 54 = 2 : 3.|Karlovi stačí dvě třetiny Janova času.|2/3 z 60 minut je 40 minut, odpověď A.
+13|40 slepic je za 40 · 18 = 720 kg brambor.|720 : 48 = 15 hus.|Odpověď D.
+14|Kdyby bylo všech 21 štafet dvoučlenných, běželo by 42 lidí. Je jich ale o 18 víc.|Každá čtyřčlenná štafeta přidá 2 lidi navíc: 18 : 2 = 9 čtyřčlenných štafet.|Běželo v nich 9 · 4 = 36 lidí z 60, to je 3/5. Odpověď C.
+15.1|Jedna sada stojí 36 000 : 80 = 450 korun.|Škola uhradila 450 − 90 = 360 korun.|360 : 450 = 80 %, to je více než 50 %. Odpověď F.
+15.2|Tempery mají 3 díly, pastelky 2 díly.|Tempery mají o 1 díl víc a základ jsou 2 díly pastelek: 1 : 2 = 50 %.|Odpověď E.
+15.3|Sada stojí 450 korun. Odečti rozdíl: 450 − 50 = 400, balíček stojí polovinu, 200 korun.|Slabikář stojí 250 korun.|50 : 200 = 25 %, odpověď B.
+16.1|Stranu prvního čtverce označ a. Menší čtverce mají strany a/2, a/3 a a/4, protože se jich na výšku vejdou 2, 3 a 4.|Delší strana 4. obrazce: a + a/2 + a/3 + a/4 = 25/12 a.|25/12 a = 125, dvanáctina je 125 : 25 = 5.|a = 12 · 5 = 60 cm.
+16.2|5. obrazec má navíc 5 čtverců. Strana jednoho je 60 : 5 = 12 cm.|Jejich obsah: 5 · 12 · 12 = 720.|Obsah se liší o 720 cm².
+16.3|Delší strana 6. obrazce: 125 + 12 + 60 : 6 = 125 + 12 + 10 = 147 cm.|Kratší strana je pořád 60 cm.|Obvod: 2 · (147 + 60) = 414 cm.

@@ -1,0 +1,32 @@
+1|1 m² je 10 000 cm², takže 0,1 m² = 1 000 cm².|1 000 − 20 = 980.|Plocha je větší o 980 cm².
+2.1|V závorce převeď na devítiny: 6/9 − 7/9 = −1/9.|Vynásob třemi: 3 · (−1/9) = −1/3.|Přičti 2/3: −1/3 + 2/3 = 1/3.
+2.2|Dělení má přednost. 1 : 6/5 = 5/6 a 1/6 : 5 = 1/30.|Odečti na společném jmenovateli 30: 25/30 − 1/30 = 24/30.|Zkrať šesti: 4/5.
+2.3|Čitatel: 1 − 1/4 = 3/4.|Jmenovatel: 2 · 5/8 = 5/4 a 5/4 − 2 = 5/4 − 8/4 = −3/4.|3/4 děleno −3/4 je −1.
+3.1|Nejdřív násobení: 3x · 3 = 9x a 3 · (−2x) = −6x.|Celý výraz: 5x − 9x − (−6x) = 5x − 9x + 6x.|Vyjde 2x.
+3.2|Roznásob závorku: (a − 2b) · b = ab − 2b².|Celý výraz: ab − 2b² − b + 2b². Členy s b² se zruší, zbude ab − b.|Vytkni b: b · (a − 1).
+3.3|3y + y = 4y, takže první součin je 4y · (y − 1) = 4y² − 4y.|Druhý součin (1 − 2y) · (2y + 1) je rozdíl druhých mocnin: 1 − 4y².|Sečti: 4y² − 4y + 1 − 4y². Druhé mocniny se zruší a zbude 1 − 4y.
+4.1|Vynásob celou rovnici dvěma, zlomky zmizí: 3x + 4 + 10 = 2 − x.|Převeď x doleva a čísla doprava: 4x = 2 − 14 = −12.|Vyděl čtyřmi: x = −3.
+4.2|Vynásob rovnici dvaceti: 4 · (6 + y) = 140 − (8 + 5y).|Odstraň závorky, pozor na minus před druhou: 24 + 4y = 140 − 8 − 5y.|9y = 132 − 24 = 108.|y = 12.
+5.1|Zjisti, kolikrát se 250 g vejde do 850 g: 850 : 250 = 3,4.|Na každých 250 g patří 25 g cukru: 3,4 · 25 = 85 g.
+5.2|Správně je 85 g, to je 100 %. František dal 255 g, tedy 255 : 85 = 3krát tolik.|Trojnásobek je 300 %. O kolik víc: 300 − 100, tedy o 200 % více.
+6.1|75 % ze 40 korun jsou tři čtvrtiny, 30 korun.|Punč stojí 40 + 30 = 70 korun.
+6.2|Jeden čaj stojí 40 korun.|Za x čajů utržili 40x korun.
+6.3|Čajů bylo x, punčů 510 − x.|Rovnice pro tržbu: 40x + 70 · (510 − x) = 29 700.|40x + 35 700 − 70x = 29 700, po úpravě 30x = 6 000.|x = 200, prodali 200 čajů.
+7.1|Bílá část má u středu pravý úhel, 90°. Tři bílé dají 270°.|Na tři šedé zbývá 360° − 270° = 90°, na jednu 30°.|90 : 30 = 3, bílá je 3krát větší.
+7.2|Bílá část je čtvrtina kruhu. Její obvod tvoří dva poloměry a čtvrtina kružnice.|Celá kružnice: 2 · 3,14 · 10 = 62,8 cm, čtvrtina je 15,7 cm.|10 + 10 + 15,7 = 35,7 cm.
+8.1|Dvě strany trojúhelníku musí být dohromady delší než třetí. Proto 7 + c > 30, tedy c > 23.|Obvod je celé číslo a 7 + 30 je celé, takže i c je celé číslo.|Nejmenší celé číslo větší než 23 je 24 cm.
+8.2|Strana c musí být kratší než součet zbylých dvou: c < 7 + 30 = 37.|Největší celé číslo menší než 37 je 36 cm.
+9|Bod B je obraz bodu A podle přímky OP. Veď z A kolmici k OP a na druhou stranu nanes stejnou vzdálenost.|V pravidelném šestiúhelníku je střed S od vrcholů stejně daleko, jako měří strana. Opiš z A kružnici s poloměrem AB, kde protne polopřímku OP, tam je S.|Opiš z S kružnici se stejným poloměrem. Délku AB na ni nanášej od B kružítkem, dostaneš C, D, E a F.|Spoj všech šest vrcholů.
+10|Bod C má pravý úhel nad úsečkou AB. Leží proto na Thaletově kružnici, jejíž průměr je AB.|Pravý úhel je i nad úsečkou BD, takže C leží i na kružnici s průměrem BD.|Najdi středy úseček AB a BD a narýsuj obě kružnice. Protnou se v bodě B a ještě v jednom, to je C.|Spoj trojúhelníky ABC a BCD. Bod C vyjde na přímce AD.
+11.1|V úterý ráno tam bylo 16 aut z předchozích dnů, tolik jich tedy zůstalo v pondělí večer.|V pondělí přijelo 14 a odjela 4. Ráno jich bylo 16 − 14 + 4 = 6.|Ne 10, správně je NE.
+11.2|V úterý: 16 + 4 − 7 = 13 aut zůstalo na středu.|Ve středu 6 odjelo a na čtvrtek zůstalo 16. Nových bylo 16 + 6 − 13 = 9.|ANO.
+11.3|Ve čtvrtek tam bylo 16 aut a 5 přijelo, celkem 21.|Na pátek jich zůstalo 9, odjelo tedy 21 − 9 = 12.|12 není méně než 12, správně je NE.
+12|Označ levý horní kroužek a, spodní kroužek b. Součiny na stranách: a · 6 · 8, a · 4 · b a 8 · 5 · b.|První a druhý jsou stejné: 48a = 4ab, takže b = 12.|Třetí strana: 8 · 5 · 12 = 480. Proto 48a = 480 a a = 10.|10 + 12 = 22, odpověď D.
+13|Každá krychlička je vyříznutá z rohu. Zmizí 3 čtverečky povrchu, ale uvnitř zářezu se 3 stejné objeví.|Povrch se tedy nezmění a je stejný jako u celé krychle.|6 · 10 · 10 = 600 cm², odpověď C.
+14|28 hrnků je 7 osmin kanystru, jedna osmina jsou 4 hrnky. Celý kanystr má 32 hrnků.|Po 29 hrncích chybí do plna ještě 3 hrnky.|3 hrnky jsou 1 050 ml, jeden má 350 ml. Odpověď A.
+15.1|Hrušky jsou 100 %, jablka 125 % a váží 20 kg.|25 % je pětina ze 125 %, tedy 20 : 5 = 4 kg.|Hrušky: 20 − 4 = 16 kg, odpověď D.
+15.2|Zamrazili 100 − 65 − 20 = 15 % jahod, to jsou 3 kg.|5 % je 1 kg.|65 % je 13krát tolik, 13 kg. Odpověď B.
+15.3|Větší zavazadlo je 100 %, menší 40 %. Dohromady 140 % je 42 kg.|10 % je 42 : 14 = 3 kg. Větší váží 30 kg, menší 12 kg.|30 − 12 = 18 kg, odpověď E.
+16.1|Každý další obrazec přidá jeden věnec čtyř trojúhelníků, uprostřed je vždy jeden čtverec. 10. obrazec má 9 věnců.|Věnce se střídají od bílého: bílých je 5, šedých 4. Šedých trojúhelníků je 4 · 4 = 16.|Sudé obrazce mají uprostřed šedý čtverec, ten přičti: 16 + 1 = 17 šedých dílů.
+16.2|89 = 88 + 1. Bílých trojúhelníků je 88, tedy 88 : 4 = 22 bílých věnců, a uprostřed je bílý čtverec.|Bílý střed mají liché obrazce a ty mají bílých i šedých věnců stejně: 22 + 22 = 44 věnců.|Obrazec má o jedna vyšší číslo, než je věnců: 45. obrazec.
+16.3|Vložený čtverec má vždy polovinu obsahu toho předchozího. Věnce proto zabírají 1/2, 1/4, 1/8 a 1/16.|V 5. obrazci jsou šedé druhý a čtvrtý věnec, střed je bílý.|1/4 + 1/16 = 4/16 + 1/16 = 5/16.
