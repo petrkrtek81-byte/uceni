@@ -1,0 +1,57 @@
+1|Verš se má rýmovat se slovem kalendář: polštář. Zbývá B a D.|Vytleskej D: Scho-val jsem hla-vu pod pol-štář. To je osm.|B jich má devět. Odpověď D.
+2|„Uši rvou zoufalé zvuky! Ten ohava!“ To je o mlýnku na kávu.|Přetrhl krásný sen, děsivý nebyl. Hrnek ani mlýnek nikdo nezničil.|Odpověď D.
+3|Personifikace: věc se chová jako člověk.|„Někdy přiletěl na pavlač“ je o kosovi, ptáci opravdu létají.|„Nemlčí, chraptí z kuchyně“ je o mlýnku, ten chraptět neumí. Odpověď D.
+4|U očí se říká: s pronikavýma očima. Je to spisovné.|S ostře řezanými rysy je taky spisovné.|Chyba tu není, odpověď A.
+5.1|Kdo nebo co byl schválen? Plán.|Bratra je 2. pád, všemi je 7. pád.|Podmět: plán, přísudek: byl schválen.
+5.2|Kdo nebo co se hodí? Bunda i ponožky.|Podmět je několikanásobný.|Podmět: bunda, ponožky, přísudek: se hodí.
+6.1|Napětí je od napnout, bez j.|V textu je „napjetí“.|Odpověď NE.
+6.2|Ulevily komu, čemu? Dědečkovi, 3. pád, -i.|V textu je „dědečkovy“.|Odpověď NE.
+6.3|Nechat se přemluvit je nechat se zviklat, měkké i.|V textu je „zvyklat“.|Odpověď NE.
+6.4|S námi, s nimi, úpravy podkroví: všechno je správně.|Čárka před abychom je správně.|Odpověď ANO.
+7.1|Kdo pracuje, tomu se daří.|Říká se: komu se nelení, tomu se zelení.|Odpověď: nelení, zelení.
+7.2|Petr zná své slabiny.|Říká se: každý ví nejlíp, kde ho bota tlačí.|Odpověď: bota.
+8.1|„Přes severní Afriku do Španělska“: nejdřív Afrika.|Do Španělska se dostaly až potom.|Odpověď NE.
+8.2|Hráči byli čtyři a každý měl jednoho krále.|Od ostatních jde získat nejvýš tři.|Odpověď NE.
+8.3|Přesněji jde vývoj sledovat až od 6. století.|O jednom starším popisu text nemluví.|Odpověď NE.
+8.4|Učenec ukázal, že „král se bez obyčejného lidu neobejde“.|Je to tedy naopak.|Odpověď NE.
+9|Souvětí má aspoň dva přísudky.|„Říká se, že vynalezl“, „ukázal, že se neobejde“, „vymyslel, aby rozptýlil“.|Jsou tři, odpověď A.
+10|Šach a mat: dvě slova. Čaturanga: čtyři součásti vojska. Celá Evropa: 11. století.|Proč zůstali jen dva hráči, text neříká, jen že se to stalo.|Odpověď C.
+11|Název nositele vlastnosti je z přídavného jména.|Učenec = učený člověk.|Král, voják a šachista z vlastnosti odvozeni nejsou. Odpověď C.
+12|„Říká se také“ a „vzít i svému spojenci“: také a i jde vyměnit.|„Asi v 8. století“ a „přibližně o sto let“: vyměnit jde taky.|Odpověď C.
+13|Ptej se: vynalezl koho, co? Šachy. Vymyslel koho, co? Šachy. To je dvakrát 4. pád.|„Šachy nemají jasný původ“ a „původní šachy se lišily“: kdo, co, 1. pád.|Odpověď C.
+14.1|Z koho, čeho? Ze hry, 2. pád.|Z jaké hry? Založené na náhodě.|Správně je založené.
+14.2|Staly se kým, čím? Zábavou, 7. pád.|Jakou zábavou? Oblíbenou.|Správně je oblíbenou.
+15.1|Vedlejší věta: že se stane zpěvačkou.|Jakou představou? Rozvíjí podstatné jméno, přívlastková.|Odpověď C.
+15.2|Vedlejší věta: že by záplavy mohly zasáhnout obec.|Kdo nebo co nás vyděsilo? Nahrazuje podmět.|Odpověď A.
+15.3|Vedlejší věta: že nastanou změny.|Informovali nás o čem? Nahrazuje předmět.|Odpověď B.
+16|Projdi text a slova si zdůvodni.|Paměť dává pamětihodnosti, bez n. Zprvu se píše se z.|Dějiny dávají dějinný, dvě n. Události ovlivnily: rod ženský, -y.|Odpověď: pamětihodnosti, zprvu, dějinných, ovlivnily.
+17.1|Začátek řekne, že hledá Dívku s pomeranči.|Zatím nemá štěstí.|Patří sem část E.
+17.2|Část E končí neúspěšným hledáním.|„Dny a týdny ubíhaly.“ V kavárně se náhle zastaví.|Patří sem část A.
+17.3|Část A končí tím, že ustoupil.|„U jednoho stolku totiž seděla ona!“ Totiž vysvětluje proč.|Patří sem část C.
+17.4|Část C popíše, jak tam dívka sedí.|„Zdálo se mi to neskutečné.“ Na konci je papírový pytel.|Patří sem část B.
+17.5|Část B končí pytlem.|„Byl až po okraj plný pomerančů“: ten pytel.|Patří sem část D.
+17.6|Část D končí otázkou pomerančů.|„Proč je nosí stále s sebou?“: je = pomeranče.|Patří sem část F.
+18.1|Vzor stavení: rod střední na -í, dvě slabiky.|Znít – znění.|Odpověď je znění.
+18.2|Vzor mladý: přídavné jméno na -ý, dvě slabiky.|Práce – pracný.|Odpověď je pracný.
+18.3|Vzor hrad: mužský neživotný, jedna slabika.|Vyjíždět – jezdit – vjezd.|Odpověď je např. vjezd.
+19.1|Třída sborově řekla: „Přijímáme tvoji omluvu.“|To není báseň a každý den se to neděje.|Odpověď NE.
+19.2|Slovo strach bylo příliš silné.|„Znepokojení, usoudil nakonec. Ano, to cítí.“|Odpověď ANO.
+19.3|Asher řekl „zajmula“ místo „zaujala“.|Učitel pak napsal obě slova a vysvětlil je.|Odpověď ANO.
+19.4|Vyřazení je jen za neomluvitelné pochybení.|Při závodech ho Jonas jen vykřikl na kamaráda.|Odpověď NE.
+20|Zkoušej „bude“: bude stát, bude čekat jde.|Bude vybavit, bude vřítit, bude zůstat nejde.|Odpověď: stát, čekali.
+21|Rozděl slova: pro-si-nec, pří-chod.|První slabiky pro a pří končí samohláskou, jsou otevřené.|Poslední nec a chod končí souhláskou, jsou zavřené. Odpověď C.
+22|„Hlas jim sdělil“: komu? Občanům.|„Trenér si s ním promluvil“: s kým? S Jonasem.|Odpověď C.
+23|Antonyma jsou opaky. Pozdní příchod, opak je včasný.|Dával si pozor nemá opak bral, vysypal frázi = rychle řekl.|Odpověď D.
+24|Předložka stojí před podstatným jménem a určuje pád.|„Kolem rybí líhně“: kolem čeho? Líhně.|„Hned vedle připsal“: vedle stojí samo, je to příslovce. Odpověď B.
+25|A: spojka „a proto“ má před sebou čárku, je to správně.|B: před „a že“ čárka nepatří. C: čárka patří až za slovo ocenění.|D: za slovem nemovitostí čárka nepatří. Odpověď A.
+26.1|Osm milionů lidí je za všech devět let dohromady.|Každý rok jich tolik nebylo.|Odpověď NE.
+26.2|60 % lidí běží tak dlouhou trasu poprvé.|Pravidelně běhat začnou jen „někteří z nich“.|Odpověď NE.
+26.3|Trasa má 5 kilometrů, polovina je 2,5.|Prášek je po každém kilometru, tedy po prvním a druhém.|Odpověď ANO.
+26.4|„Závodu se přezdívá Pět nejšťastnějších kilometrů.“|Je to přezdívka, ne původní název.|Odpověď NE.
+27|Text popisuje závod: co to je, kde a kdy vznikl.|Koná se v mnoha zemích, je mezinárodní.|Nikoho nepřesvědčuje. Odpověď A.
+28|Odděl předpony: ne-zá-leží má dvě, po-vz-budit má dvě.|Vy-světluje má jen jednu, kořen je svět.|Odpověď B.
+29|Slun + ný dává slunný, dvě n.|Vlněný má jen jedno n.|Odpověď B.
+30.1|V první větě je žralo (štvalo).|Ve druhé dědek.|V každé jedno, odpověď B.
+30.2|Projdi obě věty: strýc, vykládal, vtipy, nesmál.|Všechno jsou neutrální slova.|Odpověď A.
+30.3|První věta je neutrální.|Ve druhé je hulí místo kouří.|Odpověď C.
+30.4|V první větě je barabizna, hanlivě starý dům.|Druhá věta je neutrální.|Odpověď D.

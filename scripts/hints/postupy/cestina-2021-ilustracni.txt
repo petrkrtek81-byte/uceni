@@ -1,0 +1,56 @@
+1|Přesah: jedna věta pokračuje v dalším verši.|„Trčí keře, / jak se dní“: dvě věty, každá má svůj verš. Přesah to není.|„Oře líchu / bílých volků pár“: jedna věta na dvou verších. Odpověď D.
+2|„Jak se zvolna dní, slunce rudé vyšlo“: svítá.|„Zvěř se vrací, táhne v doupata.“|Odpověď A.
+3|Hledej rým uvnitř verše: holý – drolí, skryté – vryté, pouští – houští.|„Těm, kdo zákon džungle ctí“: se slovem ctí se uvnitř nic nerýmuje.|Odpověď D.
+4|„Táhnem domů“: kam? Je to příslovce.|„Kdo zákon ctí“: co dělá? Ctít je sloveso.|Odpověď A.
+5.1|Kdo brzy vstane, víc stihne.|Říká se: ranní ptáče dál doskáče.|Odpověď: ranní, dál.
+5.2|Schovat si peníze na horší časy.|Říká se: pro strýčka Příhodu.|Odpověď: Příhodu.
+6|Kdo se vydaly? Skupiny, rod ženský, -y.|Túra je cizí slovo, píše se s ú.|Odpověď D.
+7.1|Kdo nebo co zasáhl? Požár.|Břeh je koho, co: předmět.|Podmět: požár, přísudek: zasáhl.
+7.2|Kdo nebo co jsou druhem? Gorily.|Jsou druhem je přísudek jmenný se sponou.|Podmět: gorily, přísudek: jsou druhem.
+8.1|Zavřeno bylo „v 90. letech minulého století“.|To je 20. století, ne 19.|Odpověď NE.
+8.2|Už jen nejtěžší zvon váží dvě a půl tuny.|Zvonů je sedm, dohromady váží víc.|Odpověď ANO.
+8.3|První patro je ze 12. století, třetí bylo hotové v roce 1185.|Stavba pokračovala o sto let později, to je 13. století.|Odpověď ANO.
+8.4|Věž to vydržela „hlavně díky měkkému podloží“.|Hlavně a především je totéž.|Odpověď ANO.
+9|Nevlastní předložka může být jindy i jiným slovem.|Díky (děkuju) a během (běh) mají dvě slabiky.|Odpověď: díky, během.
+10|„Náklon už byl zcela zřetelný“: bylo ho dobře vidět.|Rozsáhlá akce = velká, dávno = už před dlouhou dobou, mírně = trochu.|Odpověď D.
+11|Během koho, čeho? Prací, 2. pád množného čísla.|Jakých prací? Probíhajících.|Odpověď C.
+12|Patra byla „úmyslně nakloněná na opačnou stranu“. Úmyslně = záměrně.|Naklánění se podařilo zpomalit, věž se nesrovnala.|Odpověď D.
+13|Hodně lidí dohromady je dav.|Hodně ptáků dohromady je hejno.|Odpověď A.
+14.1|Urči pády: stavba (1.), věže (2.), půdorysu (2.), v roce (6.).|Věže a půdorysu jsou stejné.|Odpověď ANO.
+14.2|Urči pády: kvůli podloží (3.), na náměstí (6.), budovy (1.).|Žádné dva nejsou stejné.|Odpověď NE.
+14.3|Urči pády: při otřesech (6.), zvonice (1.), na vlnách (6.).|Otřesech a vlnách jsou stejné.|Odpověď ANO.
+14.4|Urči pády: záměrem (7.), stavitelů (2.), zvonici (4.), světa (2.).|Stavitelů a světa jsou stejné.|Odpověď ANO.
+15.1|Přídavná jména: pokročilí, domácí, vlastní.|Pokročilý je tvrdé, domácí a vlastní jsou měkká.|Odpověď E.
+15.2|Přídavná jména: pískacími, umělé, rozpustilí.|Pískací je měkké, umělý a rozpustilý jsou tvrdá.|Odpověď F.
+15.3|Přídavná jména: udivenými, otužilí.|Udivený a otužilý jsou obě tvrdá.|Odpověď C.
+15.4|Přídavná jména: vedlejší, zahraniční. Mí je zájmeno.|Obě jsou měkká.|Odpověď A.
+16|Projdi text a slova si zdůvodni.|Sýpka je od sypat, má ý. Náramný dává náramně, píše se mně.|Náves je vzor kost: na návsi. Víno dává vinice, jen jedno n.|Odpověď: sýpek, náramně, návsi, vinice.
+17.1|Začátek řekne, o jaké hodině bude řeč.|Měla být literatura a učí ji Jeníčková.|Patří sem část C.
+17.2|Část C chválí literaturu.|„Bohužel ale hodin literatury máme málo.“|Patří sem část E.
+17.3|Část E říká, že půlka hodiny často padne na jiné věci.|„Třeba jako dneska“, přišel Ťuík.|Patří sem část B.
+17.4|Část B poprvé zmíní Ťuíka.|„Fakt se jmenuje Ťuík.“ Lidé myslí, že tam je h.|Patří sem část A.
+17.5|Část A končí písmenem h.|„Není“: to h tam není. Ťuík bude mít řeč.|Patří sem část F.
+17.6|Část F končí tím, že máme dávat pozor.|„Pak zmizela v kabinetě a Ťuík začal řečnit.“|Patří sem část D.
+18.1|Vzor žena: rod ženský na -a, tři slabiky.|Hustý – hustota.|Odpověď je např. hustota.
+18.2|Vzor stavení: rod střední na -í, tři slabiky.|Parohatý – paroh – paroží.|Odpověď je např. paroží.
+19.1|Loď viděl s otevřenýma očima.|Když je zavřel, věděl, že je v Anglii na pohovce.|Odpověď NE.
+19.2|Mluvil v laboratoři a v děkanově kanceláři.|To jsou dvě místnosti, ne tři.|Odpověď NE.
+19.3|Davidson říká, že je „po krk ponořen v písku“.|Že je pohřbený nebo že to bylo nejživější, text neříká.|Odpověď NE.
+19.4|„Zprvu mě napadlo, že musí být opilý.“|Myslel si to Bellows, vypravěč.|Odpověď ANO.
+20|V přímé řeči mluví Davidson sám za sebe: vidím.|Slovo že v ní nezůstane.|Odpověď C.
+21|Do laboratoře přišel Boyce, ten pak s děkanem sedí proti nim.|„Jste v mé kanceláři“ říká děkan Wade. Vedle Davidsona sedí vypravěč Bellows.|Odpověď B.
+22.1|Příslovečné určení času odpovídá na kdy.|„Ihned odskočil.“|Odpověď: ihned.
+22.2|Shodný přívlastek je hlavně přídavné jméno u podstatného.|Jaké rameno? Kostnaté. S jakou tváří? Znetvořenou.|Odpověď: kostnaté, znetvořenou.
+23|„Nemohl byste nám říci?“ a „Mohl byste nám říci?“ je stejná prosba.|U ostatních slov by vyšel opak.|Odpověď D.
+24|První úsek: sebe a jaká. To jsou dvě zájmena.|Druhý úsek: nic. To je jedno.|Odpověď D.
+25|Kdo nebo co udivují? Lubošovy znalosti, rod ženský, -y.|V textu je „Lubošovi“.|Ostatní věty jsou správně. Odpověď B.
+26|V roce 2019 byl 16. ročník.|V roce 2013, o šest let dřív, byl 10. ročník. Tehdy tam vystoupila poprvé.|35 metrů je výška a osm let je věk, kdy začala. Odpověď B.
+27|Spočítej přísudky. První úsek: koná se. Jeden, věta jednoduchá.|Druhý úsek: překonala a zahájila. Dva, souvětí ze dvou vět.|Odpověď C.
+28|Odděl předpony: za-tajený, z-bytečný, ná-cvik.|Předponu mají všechna tři slova.|Odpověď A.
+29.1|Hodiny odbily: neživotné, -y. Ledabyle má y.|Vedlejší věta je oddělená čárkou.|Odpověď ANO.
+29.2|Ryzí je měkké, vzor jarní: z ryzího zlata.|V textu je „ryzýho“.|Odpověď NE.
+29.3|Strávit dovolenou má s-.|V textu je „ztrávili“.|Odpověď NE.
+29.4|Výměnný má dvě n. Školy organizovaly: rod ženský, -y.|Děti se spřátelily: v množném čísle rod ženský, -y.|Odpověď ANO.
+30.1|Text vypráví, co Jirka dělal, je umělecký.|„Rychle jako blesk“ je přirovnání.|Odpověď E.
+30.2|Text vysvětluje, co je baseball, a popisuje pravidla.|Není to zpráva z novin ani příběh.|Odpověď C.
+30.3|Text podává zprávu o turnaji.|„Řekl pro náš deník“: je to z novin.|Odpověď B.

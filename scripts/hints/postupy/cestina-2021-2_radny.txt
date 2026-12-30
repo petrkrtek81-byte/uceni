@@ -1,0 +1,58 @@
+1|Epifora: verše za sebou končí stejným slovem. Anafora: stejným slovem začínají.|Ve druhé části: „než lásky všech starších než my, všech moudřejších, nežli jsme my“.|Oba verše končí slovem my. Stejný začátek tam není. Odpověď C.
+2|„To byla příčina, jak každý ví v tom přímořském království.“|Každý tedy ví, proč dívka zemřela.|Démonům se nikdo neupsal a andělé záviděli lásku, ne krásu. Odpověď B.
+3|Vytleskej: v tom pří-moř-ském krá-lov-ství. To je sedm slabik.|Další verš končí slovem květ. S královstvím se nerýmuje.|Odpověď C.
+4|Než a nežli znamenají totéž.|„Je to už mnoho let“ = čas. „Dívka, již poznali byste“ = kterou.|Už a již tu tedy totéž neznamenají. Odpověď D.
+5.1|Kdo nebo co nesmí vkročit? Noha.|Terasu je 4. pád.|Podmět: noha, přísudek: nesmí vkročit.
+5.2|Kdo protestovali? Občané i zástupci.|Podmět je několikanásobný.|Podmět: občané, zástupci, přísudek: protestovali.
+6|„Vzhledem k předpovědi počasí jsme výlet odložili“ je jedna věta.|Čárka za slovem počasí tam nepatří.|Odpověď A.
+7.1|Koupit něco, co člověk předem neviděl.|Říká se: kupovat zajíce v pytli.|Odpověď: zajíce.
+7.2|Zvyku se člověk těžko zbavuje.|Říká se: zvyk je železná košile.|Odpověď: košile.
+8.1|23 metrů je rozpětí obou paží.|Jedna paže je tedy kratší.|Odpověď NE.
+8.2|Hora má 710 metrů a socha stojí na jejím vrcholu.|Vrchol sochy je proto ještě výš.|Odpověď ANO.
+8.3|Základní kámen byl položen v roce 1922.|Soutěž, která rozhodla o podobě, byla až o rok později.|Odpověď ANO.
+8.4|V roce 1922 to bylo sto let od uznání nezávislosti, to je rok 1822.|Boss přišel s nápadem v roce 1859, tedy později.|Odpověď ANO.
+9|„Socha patří k vyhledávaným turistickým cílům.“|Je jedním z nich, je součástí té skupiny.|Odpověď B.
+10|Domněnku poznáš podle slov jako prý nebo údajně.|„Malta prý obsahuje cukr nebo velrybí tuk.“|Že zákon existoval, text tvrdí jistě, údajný byl jen důvod. Odpověď B.
+11|Souvětí má aspoň dva přísudky.|„Na vrcholu hory, která se vypíná, stojí socha“ a „cestu usnadňuje dráha, jejíž stanice leží“.|Jsou dvě a každé má dvě věty. Odpověď A.
+12|„Odděloval koho, co? Záležitosti“: 4. pád množného čísla.|„Uznání koho, čeho? Nezávislosti“: 2. pád jednotného čísla.|Liší se pád i číslo, odpověď A.
+13|Postupně rozvíjející: dvě přídavná jména u jednoho slova, bez čárky a bez a.|Bílou barvu, a tu charakteristickou: charakteristickou bílou barvu.|Jinde má každé podstatné jméno jen jeden přívlastek. Odpověď C.
+14.1|Nabitý sál = plný lidí, měkké i.|Přivítal zpěváka i kapelu je bez chyby.|Odpověď ANO.
+14.2|Svým rodičům, starostlivým: vzor mladý, ý.|Setmění má s-, čárka před že je správně.|Odpověď ANO.
+14.3|Argumenty zněly: neživotné, -y.|Slova rozumně a původní jsou správně, čárka taky.|Odpověď ANO.
+14.4|S jakými zloději? Vychytralými, vzor mladý, ý.|V textu je „vychytralími“.|Odpověď NE.
+15.1|Začátek vysvětlí, jak se vypravěč dostal na ostrov.|Zakotvili a on dovesloval k ostrovu.|Patří sem část F.
+15.2|Část F končí ostrovem.|„Byl to ten samý“: ten ostrov. Na konci má strach ze zvěře.|Patří sem část C.
+15.3|Část C končí strachem z dravé zvěře.|„Potom jsem si vzpomněl, že mám bambitku.“ Hledá nocleh.|Patří sem část B.
+15.4|Část B končí hledáním noclehu.|Našel jeskyni a pověsil v ní lůžko.|Patří sem část A.
+15.5|Část A končí lůžkem.|„Ihned jsem v něm tvrdě usnul“: v něm = v lůžku. Ráno vyšel ven.|Patří sem část E.
+15.6|Část E končí tím, že se rozhlédl.|„Pláž před jeskyní pokrýval písek“ a on tam chce zůstat.|Patří sem část D.
+16.1|Vzor hrad: mužský neživotný, dvě slabiky.|Ruka – rukáv.|Odpověď je např. rukáv.
+16.2|Vzor stavení: rod střední na -í, tři slabiky.|Pozdě – zpozdit se – zpoždění.|Odpověď je zpoždění.
+16.3|Vzor píseň: rod ženský bez koncovky, dvě slabiky.|Plný – naplnit – náplň.|Odpověď je např. náplň.
+17.1|Trpný rod: podmět nic nedělá, něco se dělá s ním.|„Výsledky byly zveřejněny“: byly + příčestí, žádné by.|Odpověď D.
+17.2|Činný rod: podmět sám něco dělá. Oznamovací: žádné by, žádný rozkaz.|„Neuvědomili jste si závažnost.“|Odpověď E.
+17.3|Podmiňovací způsob má by.|„Byl by donucen“: donutil ho někdo jiný, trpný rod.|Odpověď B.
+17.4|Podmiňovací způsob má bych.|„Hlasoval bych“: dělám to já, činný rod.|Odpověď A.
+18|Projdi text a slova si zdůvodni.|Účast dává zúčastnili, píše se ú. Peníze se vybíraly: neživotné, -y.|Nevídaný má jedno n. Cizí je měkké: cizím lidem.|Odpověď: zúčastnili, vybíraly, nevídaný, cizím.
+19.1|Bylo to naopak: host věděl, na co myslí Ijon.|Ijon se divil: „Jak můžeš vědět, na co jsem myslel?“|Odpověď NE.
+19.2|Ijon se jen ptal: „Spadla snad střecha? Nebo to byl meteorit?“|Jistý si tedy nebyl.|Odpověď NE.
+19.3|Program má opravit dějiny Země.|Z roku 2661 host přichází, a tehdy je mír.|Odpověď NE.
+19.4|„Jako kdybych se díval do zrcadla“ je přirovnání.|Žádné zrcadlo v pracovně text nezmiňuje.|Odpověď NE.
+20|Dosaď význam z textu: tlusté svazky, opak je tenké.|Dobrá = souhlasím. Klid = pokoj od starostí, ne ticho. Určitě = jistě.|Odpověď A.
+21|Hromadné: má jen jednotné číslo a znamená celou skupinu. Lidstvo = všichni lidé.|Jatka mají jen množné číslo. Civilizace mají obě čísla.|Hromadné je jen lidstvo, odpověď B.
+22|Kniha je širší slovo, encyklopedie je druh knihy.|Savec je širší, tygr je druh savce.|Náušnice – šperk to má obráceně. Odpověď A.
+23.1|Vedlejší věta: abych ti předložil návrh.|Za jakým účelem přicházím?|Odpověď: příslovečná účelová.
+23.2|Vedlejší věta: aby ses stal ředitelem.|Přeje si koho, co?|Odpověď: předmětná.
+24|Odděl předponu a podívej se, co zbude.|Pod-porovat a pod-míněný mají obě pod-.|Po-divín, po-dlouhlý a po-drápat mají jen po-. Odpověď D.
+25.1|Každého budoucího armádního psa čeká prohlídka.|Její součástí je rentgen kyčelních kloubů.|Odpověď ANO.
+25.2|Psi slouží šest až devět let.|Průměr tedy devět být nemůže.|Odpověď NE.
+25.3|Výsledek „musí být minimálně 70 %“.|Přesně 70 % tedy stačí.|Odpověď NE.
+25.4|Zkouška zahrnuje „mimo jiné“ poslušnost a chůzi.|Mimo jiné znamená, že je toho víc.|Odpověď NE.
+26.1|Cvičí v kom, v čem? V dovednostech, 6. pád.|V jakých? Potřebných.|Správně je potřebných.
+26.2|Procházejí kým, čím? Výcvikem, 7. pád.|Jakým? Zaměřeným.|Správně je zaměřeným.
+27|Poté = potom, odpovídá na otázku kdy. Je to příslovce.|„Je specialisté cvičí“: je = psy, zájmeno. Jednotka je tu skupina vojáků, podstatné jméno.|Odpověď B.
+28|Zkus každý tvar opravit.|Kritéria jsou přísná, psi, kteří mají sloužit, dovednosti jsou rozvíjeny.|Čtvrtý úsek je celý spisovný. Odpověď D.
+29|Shořet = zničit se ohněm úplně, předpona s-.|Sbírka je od sbírat, taky s.|Odpověď A.
+30.1|Text jen oznamuje kdy, kde a co.|Nic nehodnotí a nikoho neoslovuje.|Odpověď B.
+30.2|Autor na premiéře byl.|Uvádí název a herce a přidává názor: skvělá hudba, neodolatelný.|Odpověď A.
+30.3|„Fanoušci, přijďte!“: autor čtenáře přímo oslovuje.|Slibuje zážitky a dárek, to je reklama.|Odpověď C.
