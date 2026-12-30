@@ -1,0 +1,55 @@
+1|Přezka na botě se píše se z: přezkami.|Ve větě je „přeskami“, to je chyba.|Chrámy se stavěly i sandály se staly (ty) jsou správně, odpověď C.
+2|A) čárky oddělují všechny věty, je to správně.|B) „Po posledním náročném testu“ není věta, čárka za ním nepatří.|C) před „a že“ čárka nepatří, spojuje dvě stejné vedlejší věty. D) čárka trhá „co všechno si s sebou vezmeme“.|Odpověď A.
+3.1|Projdi podmínky: 2+1, Letňany, zděný dům, podkroví, 2,8 milionu.|Není to přízemí ani panelák a cena je do 3 milionů.|Odpověď ANO.
+3.2|Text žádá „ne v panelovém domě“.|Tento byt je v paneláku.|Odpověď NE.
+3.3|Cena má být do 3 milionů.|Tady je 3,8 milionu.|Odpověď NE.
+3.4|Kupující chce byt koupit.|Tady jde o pronájem.|Odpověď NE.
+4.1|Líčení popisuje věci a děje obrazně.|Stěžeň se kýve „jako obrovský metronom“ a oblázky chřestí.|Odpověď E.
+4.2|Vnější charakteristika popisuje vzhled.|Tváře, ústa, sako, boty: to všechno je vidět.|Odpověď D.
+4.3|Nepřímá charakteristika ukazuje, co člověk dělá.|Pořád povídá, ztrácí jízdenky, zapomíná jíst. Z toho si uděláš obrázek.|V části A jsou vlastnosti řečené přímo. Odpověď C.
+5|Sbalit = dát dohromady, předpona s-. Stovky vyjely (ty stovky), píše se y.|Vzájemně: od vzájemný, n tam musí zůstat.|Splynout má v kořeni y (plynout).|Odpověď: sbalili, vyjely, vzájemně, splynuli.
+6.1|Text říká, že láva je křehká, a proto se kvůli erozi rozpadala.|Odolná tedy není.|Odpověď NE.
+6.2|V mladších třetihorách tu žili sloni, „kteří vážili až čtrnáct tun“.|Slon je savec.|Odpověď ANO.
+6.3|150 metrů je výška, o kterou Kozelka vyčnívá nad okolní terén.|O vyšších horách v okolí text nepíše.|Odpověď NE.
+6.4|Text začíná: „Na území Česka sopky již dávno nebouří.“|Teplý vzduch tedy činnou sopku nedokazuje.|Odpověď NE.
+7.1|Osobní zájmena: já, ty, on, ona, ono, my, vy, oni a jejich tvary.|U nás (my), nelze ji přehlédnout (ona), je z něj výhled (on).|Jejich a svého jsou přivlastňovací. Odpověď: nás, ji, něj.
+7.2|Vzor stavení: střední rod zakončený na -í.|Vzniklé čím? Oddělováním. Uniká z čeho? Z podzemí.|Odpověď: oddělováním, podzemí.
+8|O Kozelce se píše: „povstala ze země někdy v mladších třetihorách“.|B) z pohoří jsou uvedené jen Alpy, a ty české nejsou.|C) rozloha uvedená není. D) pralesy pokrývaly „naše území“, ne celou Zemi. Odpověď A.
+9|Kapitola je jedna z částí románu: celek a jeho část.|Plzeňský kraj je jedna z částí Česka.|U dvojice Česko – planeta Země je to obráceně, Kozelka v Alpách neleží. Odpověď B.
+10|Dosaď význam do textu.|„Sloni rodu Deinotherium“: rod je skupina příbuzných druhů.|Plošina je tu vrchol hory, tlak působí v zemi a pyramida je skalní útvar. Odpověď B.
+11|Spočítej přísudky: byla vidět, stoupala, připadalo, spal, unikal. Vět je pět, ne šest.|Hlavní jsou dvě: „byla vidět“ a „lidem to připadalo“.|„Která stoupala“ je přívlastková, „spal“ a „unikal“ spojuje „a“.|Nepravdivé je tedy B, odpověď B.
+12.1|Epika vypráví příběh.|Tady mluvčí přemýšlí o balonu, duši a lehkosti. To je lyrika.|Odpověď NE.
+12.2|Sci-fi mluví o vymyšlené technice nebo budoucnosti.|Rádiové vlny i balon jsou skutečné věci.|Odpověď NE.
+12.3|„Jsou věci, který člověk nepochopí“ má 11 slabik.|„Tak třeba například ty rádiový vlny“ má 13 slabik.|Odpověď NE.
+12.4|V první i druhé sloce má každý verš svou dvojici (vlny – plný, taky – paky).|Bez rýmu zůstává jen „závaží“ ve třetí sloce.|Je to jediná taková sloka, ne dvě. Odpověď NE.
+13|Hledej verš, který končí slovem, jímž začíná hned další verš.|Ve druhé sloce: „…svoji duši / duši neviditelnou…“|Odpověď: A tak má každý balón svoji duši, duši neviditelnou co ho nese vzhůru.
+14|„Když odhodíš všechna závaží, poletíš vzhůru.“|Závaží jsou starosti a let vzhůru je lepší nálada.|O tom, že by si člověk ublížil nebo odhodil zábavu, text nemluví. Odpověď B.
+15|Oprav si úseky do spisovné podoby.|Moh = mohl, rádiový vlny = rádiové vlny, ňáký zařízení = nějaké zařízení.|„Poskytuje jedinečnou šanci“ je celé spisovné, odpověď D.
+16|Kontrast: dvě tvrzení proti sobě.|„Není ani stopy“ a „všude kolem je to plný“ jsou opaky.|V ostatních úsecích protiklad není, odpověď D.
+17.1|Začátek je obecný: „Jsou lidé, kteří hrají na piano…“|Uvádí první dvě skupiny lidí.|Patří sem část C.
+17.2|„Jsou ovšem také lidé…“ přidává třetí skupinu.|Končí zmínkou o matce.|Patří sem část A.
+17.3|„Koupila mi piano“: kdo? Matka z předchozí části.|Vypravěč si myslel, že je půjčené, a mýlil se.|Patří sem část B.
+17.4|„Piano bylo koupeno pro mne“ vysvětluje ten omyl.|Vypravěč říká, že by radši kolo.|Patří sem část E.
+17.5|„Na tuto námitku odpověděla“: námitkou je to kolo.|Je to vtipný konec rozhovoru.|Patří sem část D.
+18|Sečti lidi: Limonádový Joe 1, barman 1, kovbojové 5, zabijáci 8.|To je 15. Nezapomeň na fotografa, který „tam seděl“ a viděl to na vlastní oči.|15 + 1 = 16, odpověď D.
+19|Kdo mu říkal Limonádový Joe? Nikdo určitý, prostě lidé.|Takový podmět je všeobecný.|Odpověď C.
+20.1|Hledej číslovku, která neříká přesný počet.|„Před několika měsíci“: málo, ale nevíme kolik.|Odpověď: několika.
+20.2|Najednou = náhle, v tu chvíli.|„Vtom se rozlétnou dveře.“|Odpověď: vtom.
+21.1|Text jen říká, že Joe střílel „právě tak dobře jako“ Jesse James.|Že ho James učil, tam není.|Odpověď NE.
+21.2|Joe zabil osm mužů „jediným šestiraňákem“.|Šest ran na osm mužů: aspoň jedna rána musela zabít víc než jednoho.|Odpověď ANO.
+21.3|„Zabijáci si mezi sebou nevyměnili ani slovo.“|Nic si tedy nahlas neodsouhlasili.|Odpověď NE.
+21.4|Sklenka byla opravdu ustřelena.|O tom, že by střepy někoho zranily, text nepíše. Joe se jen bojí, že by je spolkl.|Odpověď NE.
+22|Kdo se diví, ten nevěří vlastním očím.|Velké oči má ten, kdo chce moc nebo se bojí. Loupnout očima = zlostně se podívat.|Oči nechat na někom = líbí se mi. Odpověď C.
+23|Projdi druhou část: „Myslím, že…“ předmětná, „jejíž půle…“ přívlastková.|„Kdybych se z ní napil“ je podmínková.|Na otázku jak žádná věta neodpovídá, způsobová tu chybí. Odpověď C.
+24|Přibít prkna hřebíky je od bít, píše se měkké i: pobil.|Ve větě A je „pobyl“, to by znamenalo, že tam zůstal.|Pobýt na chatě a odbýt práci nebo prodejce má y. Odpověď A.
+25.1|První osoba množného čísla = my.|Rozkaz pro nás: berme!|Odpověď: berme.
+25.2|Druhá osoba množného čísla = vy.|Podmiňovací způsob má „byste“: vy byste přišli.|Odpověď: přišli byste.
+25.3|Třetí osoba jednotného čísla = on.|Rod trpný: něco se s ním stalo. V minulosti: byl + vysazen.|Odpověď: byl vysazen.
+26.1|Zvykat: z-vyk-at.|Předpona z-, kořen -vyk- (vykat, navyknout). Jedna předpona, jeden kořen.|Odpověď F.
+26.2|Nejúplnější: nej-ú-pln-ější.|Předpony nej- a ú-, kořen -pln- (plný).|Odpověď B.
+26.3|Velkoměstský: velk-o-měst-ský.|Dva kořeny (velký, město), předpona žádná.|Odpověď D.
+26.4|Nesamostatný: ne-sam-o-stat-ný.|Předpona ne-, dva kořeny (sám, stát).|Odpověď C.
+27|Najdi sloveso a ptej se kdo, co.|Co jsou vyhledávány? Hry. Kdo si může zahrát? Někdo.|Odpověď: hry – jsou vyhledávány, někdo – si může zahrát.
+28|„Člověk si odnese výjimečné zážitky. To tvrdí téměř každý, kdo hru vyzkoušel.“|Téměř každý = skoro všichni hráči.|O všech lidech ani o vyčerpaných tématech text nemluví. Odpověď B.
+29|Zkus slova nahradit jinou předložkou: pomocí šifer = díky šifrám, během měsíců = za pár měsíců.|Obě tu fungují jako předložky.|Podstatná jména by byla třeba ve větě „s tvou pomocí“ nebo „před během“. Odpověď A.
+30|Přes kolik let? Přes čtyři sta, stejně jako přes tři sta.|Číslovky ve stovkách se píšou zvlášť: čtyři sta, dvě stě.|Odpověď D.

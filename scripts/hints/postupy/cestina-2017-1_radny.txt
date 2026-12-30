@@ -1,0 +1,53 @@
+1|Ztvárnit = dát něčemu tvar, předpona z-.|Ve větě je „stvárněná“, to je chyba.|Spletité, stravitelné i se spřátelenými jsou správně, odpověď A.
+2|Ustálené spojení je „teče mu do bot“, tedy má potíže.|Podobá se mu „nateklo mi do boty“.|Ostatní úseky se žádnému takovému rčení nepodobají, odpověď B.
+3|Citově zabarvené slovo ukazuje postoj mluvčího.|Hnáty je hanlivé slovo pro nohy nebo ruce.|Vařič, pečeně ani síla žádný cit nevyjadřují, odpověď C.
+4.1|Text má verše, sloky a rýmy.|Je to báseň, ne próza.|Odpověď NE.
+4.2|Báseň vypráví příběh: dítě zlobí, matka volá Polednici, ta přijde.|Kde je děj, jde o epiku. Lyrika zachycuje hlavně pocity.|Odpověď NE.
+4.3|Z pl-na hrd-la zpí-va-lo = 7 slabik (samotné z slabiku netvoří).|Do ryt-mu se ký-va-lo = 7 slabik.|Odpověď ANO.
+4.4|Projdi sloky jednu po druhé a hledej aspoň jednu dvojici.|Třeba stálo – hrálo, pečeně – zděšeně, boty – ty, zlato – to, matičce – kratičce.|Rým je v každé sloce, odpověď ANO.
+5|Anafora: dva verše hned po sobě začínají stejným slovem.|Je to v šesté sloce, oba verše začínají „pojď“.|Odpověď: Pojď si proň, ty Polednice, pojď, vem si ho, tuláka.
+6|Dát komu? Spolužákovi, 3. pád má vždy -ovi.|Koho, co? Bratrovy básně (ty), píše se y.|Krásu koho? Sousedovy dcery, ženský rod, 2. pád, také y. Pořadí i – y – y, odpověď C.
+7|Před Achnatonem vládl Amenhotep III., hrobka byla objevena 1922 a sídlem byl Achetaton.|O Tutanchamonovi je tu jen to, že v devíti letech seděl na trůně, a pak už jeho smrt.|Jak vládl, text neříká. Odpověď B.
+8|Předpoklad se váže s předložkou o: předpokládat něco o někom.|O mumiích předpokládali, že to byli příbuzní.|Očekávat se používá s „od“, ne s „o“. Odpověď D.
+9|Pádný důkaz je takový, který tě přesvědčí.|V textu je „přesvědčivý důkaz“.|Odpověď: přesvědčivý.
+10.1|Text říká: „Juju a Cuju – rodiče manželky Amenhotepa III.“|Její otec je tedy Juja (Cuja je matka).|Odpověď ANO.
+10.2|Muž z hrobky KV55 patřil mezi „neznámé“ mumie.|Text mu říká „tajemný muž“.|Odpověď NE.
+10.3|Slovo otec mohlo znamenat otec, „děd“ nebo „předek“.|To jsou tři významy, ne dva.|Odpověď NE.
+10.4|Amenhotep III. byl otcem muže z KV55.|Muž z KV55 byl otcem Tutanchamona. Otec otce je dědeček.|Odpověď ANO.
+11|Domněnka: autor si není jistý.|Prozradí to slovo „snad“ v úseku D.|Ostatní úseky jsou podané jako jistota, odpověď D.
+12|Postupně rozvíjející přívlastek: první přídavné jméno rozvíjí celé spojení za ním a není mezi nimi čárka.|Tradiční + náboženská metropole. Nejde říct „tradiční a náboženská“.|Jinde stojí u podstatného jména jen jedno takové slovo před ním, odpověď B.
+13|Zkus kus na začátku oddělit.|Ob-jevení, zá-pisech a ná-sledníků předponu mají.|Stavby je od stavět, st- patří ke kořeni. Odpověď A.
+14|Mluvil na koho? Na mě. Ve 4. pádě je mě.|Ve větě je „na mně“, to je chyba.|O mně tvrdí (6. pád), na mě podívala i o mě starala (4. pád) jsou správně. Odpověď C.
+15.1|Děti šustily čím? Papíry, 7. pád.|Je jich víc, číslo množné.|Odpověď F.
+15.2|Kdo, co se líbila? Vystoupení, 1. pád.|Sloveso „líbila“ ukazuje množné číslo (ta vystoupení).|Odpověď B.
+15.3|Rozléhalo se kudy, čím? Roklí, 7. pád.|„Hlubokou“ ukazuje jednotné číslo.|Odpověď E.
+15.4|Nevyhnul se komu, čemu? Pasti, 3. pád.|„Nalíčené“: té jedné pasti, číslo jednotné.|Odpověď C.
+16|S kým? S těmi zaměstnavateli, vzor muž má v 7. pádě -i.|Cibule raná = brzy zralá: ranou s jedním n. (Ranní by byla po ránu.)|Sbírat – sběr, předpona s-. Nabýt peněz = získat je, proto nabytých.|Odpověď: zaměstnavateli, ranou, sběr, nabytých.
+17.1|Začátek uvádí téma: domorodci křičí na stromy.|Končí „Takhle to dělají třicet dní.“|Patří sem část B.
+17.2|„Strom pak odumře“: co se stane po třiceti dnech.|Končí otázkou „Ale co my, moderní obyvatelé měst?“|Patří sem část E.
+17.3|„Například já křičím…“ odpovídá na tu otázku.|Končí výčtem přístrojů: telefon, televize, sekačka.|Patří sem část C.
+17.4|„Dokonce jsem hrozil pěstí“ výčet stupňuje.|Dodává, že stroje a věci se ani nepohnou.|Patří sem část A.
+17.5|„Když se ale křičí na něco živého“ je opak strojů a věcí.|Přichází hlavní myšlenka: slova nám zlomí srdce.|Patří sem část D.
+18|Požádal svědky, aby zůstali a aby se nedotýkali. Dvě stejné vedlejší věty spojuje „a“.|Před takovým „a“ se čárka nepíše, ve větě ale je.|V části B čárka jen uzavírá vloženou větu „který se dlouho toulal“. Odpověď D.
+19|Soudce připomíná vzkaz, který dostali všichni: pan Namy chce „vykonat spravedlnost“.|Záměr tedy znají všichni.|Kdo je Namy, neví nikdo jistě. Hodinu ani tvar předmětu text neuvádí. Odpověď A.
+20|Příslovce odpovídají na jak, kdy, kde a neskloňují se.|Prohlédl kdy? Naposledy. Sešel kdy? Poté. Seděl jak? Zpříma. Přecházel jak? Neklidně.|Odpověď: naposledy, poté, zpříma, neklidně.
+21.1|Soudce se ptá „Tak co, doktore?“ a „Našel jste nástroj?“|Pokaždé mu odpovídá jen Armstrong.|Odpověď NE.
+21.2|Vera „pozorovala prudký déšť“.|Generál byl zabit „během dnešního dopoledne“, tedy ve stejný den.|Odpověď ANO.
+21.3|Soudce říká: „Je zřejmé, že jste došli ke stejnému závěru jako já.“|Nebyl tedy jediný.|Odpověď NE.
+21.4|Soudce dopoledne „seděl zachumlán v lenošce na terase“ a jen pozoroval ostatní.|Neprohledávali tedy všichni.|Odpověď NE.
+22|Armstrong „sešel po schodech do přízemí“, nad přízemím je tedy další podlaží.|V salonu je židle a ušák, to jsou dva kusy na sezení.|Že na terase byla jen jedna lenoška, text netvrdí. Odpověď D.
+23|Dosaď slova do textu.|„Od jistého pana“ znamená od nějakého pana.|Opakem tu není „nejistý“, v ostatních dvojicích opak sedí. Odpověď C.
+24.1|Otevřel oči. Kdy? Když vstoupil Armstrong.|Otázka kdy ukazuje na čas.|Odpověď: příslovečná časová.
+24.2|Víme koho, co? Na čem jsme.|Pádová otázka od slovesa ukazuje na předmět.|Odpověď: předmětná.
+24.3|Na jedincích. Na jakých? Jejichž skutky zákon nedostihne.|Věta rozvíjí podstatné jméno jedincích.|Odpověď: přívlastková.
+25.1|Text říká co, kdy a kde bude.|To je oznámení o akci.|Odpověď B.
+25.2|„Jako jediní můžeme nabídnout nejširší sortiment“: firma se chválí.|Chce tě získat jako zákazníka, je to reklama.|Odpověď D.
+25.3|„Udílí svátost kropení“, voda šumí „stříbrnou prškou“.|Obrazná a slavnostní slova patří do uměleckého textu.|Odpověď E.
+26.1|Kloub v koleni je kolenní: kolen + ní, dvě n.|V textu je „koleních“ s jedním n.|Odpověď NE.
+26.2|Zkontroluj krajinou, míjel, mlýny, roubené, střechami.|Mlýn je vyjmenované slovo, všechno je správně.|Odpověď ANO.
+26.3|Slunné: slun + ný, dvě n. Vinné: vin + ný, dvě n.|Jihovýchodních i révy mají také správně y.|Odpověď ANO.
+26.4|Obrysy se ztrácely, plání, splývaly (ty pláně), ztemnělou od tma.|Všechna slova jsou správně.|Odpověď ANO.
+27|Najdi sloveso a ptej se kdo, co.|Co jsou zmapovány? Jeskyně. Co může hrozit? Nebezpečí. Co je základem? Zdroje.|Odpověď: jeskyně – jsou zmapovány, nebezpečí – může hrozit, zdroje – jsou základem.
+28|Podtržená slova jsou jedinečné a unikátní.|Obě znamenají „jediné svého druhu“, jsou to synonyma.|Kořen mají různý, příbuzná nejsou. Odpověď B.
+29|Předchozí věta: výstroj se může zachytit za výčnělek, tedy potápěč uvízne.|Smysl dává: když uvízne, má malou naději na záchranu.|Ostatní možnosti mají slova přeházená do nesmyslu, odpověď A.
+30|Oslovení čtenáře poznáš podle 2. osoby.|„Nikdy nevíte, na kterou narazíte“: vy.|Ostatní úseky jen popisují, odpověď A.

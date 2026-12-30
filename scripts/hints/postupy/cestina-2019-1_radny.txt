@@ -34,7 +34,7 @@
 18.2|Zprávy ukazovaly město bez zločinců.|„Ve skutečnosti zde zločinnost jen kvetla.“|Odpověď ANO.
 18.3|Bylo to naopak: majitel restaurace platil Samsovi.|Úplatky bral hygienik.|Odpověď NE.
 18.4|Vzkaz má „každých pár minut problesknout na zlomek vteřiny“.|O krátkých pořadech nic není.|Odpověď NE.
-19|Spočítej přísudky v každém větném celku.|Souvětí má dva přísudky, druhá věta jen jeden.|Souvětí ze dvou vět a věta jednoduchá, odpověď A.
+19|Spočítej přísudky v každém větném celku.|První celek: „zavřel“ a „protestoval“. Dva přísudky jsou souvětí.|Druhý celek: jen „zatýkal“. Slova „šéf policie“ jsou přístavek, ne další věta.|První je souvětí a druhý věta jednoduchá, odpověď A.
 20|Ironie říká opak toho, co si mluvčí myslí.|„Víte dobře, jak nám na dodržování zákonů záleží“: radní zákony porušují.|Odpověď D.
 21|Odděl předpony. V úseku C ji má jen vy-rovnala.|A: vy-sněné, po-volení. B: roz-hodl, do-kázat. D: u-viděl, na-depsaný.|Odpověď C.
 22|Citově zabarvené slovo ukazuje pocit mluvčího.|Banda zlotřilých radních: hanlivě o skupině lidí.|Zklamal, kanalizace a prokousal jsou neutrální. Odpověď D.

@@ -1,0 +1,52 @@
+1|Prostřený stůl je od prostřít (prostřen), píše se jedno n.|Ve větě je „prostřenný“, to je chyba.|Bylinné, nižší i kamenný jsou správně, odpověď D.
+2|Přenesený význam: slovo je použité obrazně.|Silniční pirát nepřepadá lodě, jen jezdí bezohledně.|Život, robot (z literatury) i cyklista mají svůj obvyklý význam, odpověď A.
+3|Kdo je vybavený kamerami? Lewis, ne ulice.|Správně má být: Lewis se proplétá ulicemi vybavený kamerami.|V úseku C je „vybavenými“, odpověď C.
+4|Využívá koho, čeho? Pomoci, je to název věci: podstatné jméno.|Sleduje kdy? Denně: příslovce. V čem? V úsilí: podstatné jméno.|Spolupracovat s kým? Se mstiteli: tady je „se“ předložka, ne zájmeno.|Odpověď: pomoci – podstatné jméno, denně – příslovce, úsilí – podstatné jméno, se – předložka.
+5.1|S nápadem přišel Lewis po své nehodě a přidali se další nadšenci.|Policie se „nejprve zdráhala“ spolupracovat.|Odpověď NE.
+5.2|Zvýšila se „objasněnost příčin dopravních nehod“.|O tom, že by nehod bylo méně, text nepíše.|Odpověď NE.
+5.3|Droidi jsou lidé na kolech, jen si tak říkají.|Slovo je vypůjčené ze sci-fi, roboty nepoužívají.|Odpověď NE.
+5.4|Nehodu měl Lewis.|O ostatních se píše jen, že jsou to „spřátelení nadšenci“.|Odpověď NE.
+6|Zážitky minuly koho? Mě, 4. pád. Vysokohorská túra má ú.|Nevyzpytatelný: od zpytovat, předpona vy-, píše se z.|Blízký: blízko, bez s navíc. Nezapomněli: od zapomenout, píše se mně.|Odpověď: mě, túru, nevyzpytatelnými, blízké, nezapomněli.
+7.1|Někdo vypráví, co prožíval, a stupňuje napětí a hrůzu.|Takový umělecký příběh je povídka.|Odpověď E.
+7.2|Kdo, co, kde: Petr Kala vedl operaci v Brně a diváci ji sledovali.|Věcné oznámení události je zpráva.|Odpověď C.
+7.3|Autor přemýšlí („podle mého názoru“) a ptá se čtenáře („A vás?“).|To je úvaha.|Odpověď A.
+7.4|Text vysvětluje, jak srdce pracuje, a používá odborná slova (diastola, myokard).|To je výklad.|Odpověď B.
+8|Básník jmenuje dvojice opaků: proud a kámen, led a plamen.|Opakem veršů je próza, text bez veršů.|Báseň a poezie mají verše také, odpověď B.
+9|„Na koních družně jezdili a pak už byli stále spolu.“|Trávili tedy spolu čas.|Podobní si nebyli („chlad protipólů“), jak dobře Oněgin jezdil, nevíme a o manželství Lenskij nestál. Odpověď B.
+10.1|Děti se naučily: ty děti, píše se y.|Ostatní slova jsou také správně.|Odpověď ANO.
+10.2|Písně vyšly (ty písně), píše se y. Skladatelé složili (ti), píše se i.|Neznámí skladatelé: ti neznámí, í.|Odpověď ANO.
+10.3|Otepi jsou ženský rod: ty otepi vybízely, píše se y.|Chlapci skákali (ti), píše se i.|Odpověď ANO.
+10.4|Koroptve jsou ženský rod: ty koroptve se staly.|V textu je „stali“, to je chyba.|Odpověď NE.
+11|Trpný rod: podmět nic nedělá, něco se s ním děje.|Škola se provozuje = škola je provozována (někým).|Lidé se sjíždějí, dopouštěli se i valili se: tam děj dělá podmět sám. Odpověď A.
+12|„Nejdůležitějším cílem bylo šíření víry.“|Šíření víry = hlásání křesťanství.|Hudba a výroba nástrojů byly jen navíc („kromě toho“), odpověď C.
+13.1|Papež řád zrušil, a tak misie zanikly.|„A tak“ ukazuje, co z první věty plyne.|Odpověď: důsledkový.
+13.2|Několikanásobný člen: víc slov odpovídá na stejnou otázku.|Výrobce čeho? Houslí, viol a nástrojů.|Odpověď: houslí, viol a nástrojů.
+14.1|Škola v Urubiché je „největší v celé Bolívii“.|O celé Jižní Americe text nemluví.|Odpověď NE.
+14.2|Jezuité učili indiány vyrábět nástroje a hrát („interpretovat“) hudbu.|O skládání hudby text nepíše.|Odpověď NE.
+14.3|Text říká „skoro v každé takové vesnici“.|Skoro v každé není ve všech.|Odpověď NE.
+14.4|Kmen Guarayů přežil díky františkánům.|Jezuité tedy tento kmen nezachránili.|Odpověď NE.
+15|Projdi třetí odstavec: „kteří“ je vztažné, „je“ a „nim“ jsou tvary slova oni, tedy osobní, „cokoliv“ je neurčité.|Záporné zájmeno (nikdo, nic, žádný) tam není.|Odpověď C.
+16|Ve slabice dě slyšíš ď + e, to jsou dvě hlásky a dvě písmena: osadě 5 a 5.|Bě, pě čteme bje, pje a mě čteme mňe, tam je hláska navíc.|Proto hudbě, zpěvem i uměním mají víc hlásek než písmen. Odpověď A.
+17|Rozlož číslo: 1000, 700, 73.|Číslovky se píšou zvlášť.|Odpověď: tisíc sedm set sedmdesát tři (nebo sedmnáct set sedmdesát tři).
+18.1|Dveře jsou ještě zavřené a za nimi se ozývají kroky.|Tím scéna začíná.|Patří sem část E.
+18.2|„Pak zachřestily řetězy“ a dveře se otevřely.|Kroky došly ke dveřím.|Patří sem část B.
+18.3|„V nich stál vysoký starý muž“: v nich = ve dveřích.|Na konci drží svítilnu.|Patří sem část D.
+18.4|„Její otevřený plamen“: plamen té svítilny.|Muž posunkem zve hosta dál.|Patří sem část C.
+18.5|„Ten jeho posunek na uvítanou“ odkazuje na předchozí část.|Muž zůstal stát jako socha.|Patří sem část A.
+19|Čti nahlas a poslouchej, jestli slova sama zní jako ten zvuk.|„Zachřestily řetězy a zařinčely závory“: slyšíš chřestění a řinčení.|Ostatní věty zvuk slovy nenapodobují, odpověď C.
+20|A) správně Punkevních jeskyní, malé j. B) portugalský s malým p (přídavné jméno), mořeplavec také s malým.|C) správně českých dějin, malé č.|D) Hřiby, Lipská hora i Lipany jsou jména míst. Odpověď D.
+21.1|Radek chtěl pochopit koho, co? Co bylo příčinou.|Pádová otázka od slovesa ukazuje na větu předmětnou.|Odpověď C.
+21.2|Kdo, co není známo? Kdy se rodiče vrátí.|Otázka na 1. pád ukazuje na větu podmětnou.|Odpověď A.
+21.3|K závěru. K jakému závěru? Že byla nevěrná.|Věta rozvíjí podstatné jméno, je přívlastková.|Odpověď E.
+22|Hledej jedno slovo, které vzniklo ze dvou.|Výtvarná výchova – výtvarka, kulturní dům – kulturák, písemná práce – písemka.|Odpověď: výtvarky, kulturáku, písemkou.
+23|Text vypráví, jak ovce řeší vraždu pastýře. Má děj a postavy.|Kde se vypráví příběh, jde o epiku.|Lyrika zachycuje pocity, odpověď D.
+24|Zkus doplnit: začal se o problém…|S předložkou „o“ jde jen zajímat se o něco.|Zabývat se a zaobírat se čím, zaměstnávat se čím. Odpověď A.
+25|Ovce mluví o tom, na co pastýř zemřel a kdo to udělal.|Tématem je tedy vražda pastýře.|Vrah ještě není známý, natož uvězněný. Odpověď B.
+26.1|„Ritchfield se maličko otřásl.“|„Maličko se zachvěl“ znamená totéž.|Odpověď ANO.
+26.2|„Divoce žijící pes“ je pes, který žije bez člověka.|„Prudce žijící pes“ nedává smysl.|Odpověď NE.
+26.3|„Pohnuté mládí“ je mládí plné těžkých událostí.|„Dojaté mládí“ nedává smysl.|Odpověď NE.
+26.4|„V jemných, ale zřetelných závanech.“|„Ve slabých, ale zřetelných závanech“ znamená totéž.|Odpověď ANO.
+27|Ukaž si na slova „to“: to stádo, to mládí, to jehně, to právo.|V textu jsou v těchto tvarech: ze stáda, mládí, jehňat, právo.|Odpověď: stáda, mládí, jehňat, právo.
+28|Zkus oddělit předponu: pro-žil, po-hlédl, po-koušel.|Slovo patřil je od patřit, pa- je součást kořene.|Odpověď A.
+29|Sousloví je pevný název, který nejde říct jinak.|Zoologická zahrada je takový název. „Zvířecí zahrada“ už není totéž.|Velká opice nebo čerstvý zápach jsou jen náhodná spojení, odpověď D.
+30|Vymykat se něčemu má kořen -myk- (zamykat, smyk), píše se y.|Ve větě je „vymikalo“, to je chyba.|Svíral, lýtkový a výrobky jsou správně, odpověď B.

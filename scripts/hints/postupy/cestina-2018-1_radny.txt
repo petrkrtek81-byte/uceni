@@ -1,0 +1,53 @@
+1|Podlaha z prken je prkenná: prken + ná, píše se dvě n.|Ve větě je jen „prkenou“, to je chyba.|Bezbranní, plátěnou i ramenní jsou správně, odpověď B.
+2|Anafora: stejné slovo začíná verše hned po sobě.|Druhá sloka: „tam stopy…“, „tam zbytečně…“.|Čtvrtá sloka: „už slyším…“, „Už mají…“, „už větří…“.|Jinde se to neděje, odpověď D.
+3.1|Text má verše, sloky a rýmy.|Je to báseň (písňový text), ne próza.|Odpověď NE.
+3.2|Spočítej verše v každé sloce.|Je jich 6, 6, 4, 6 a 6, všechno sudá čísla.|Odpověď ANO.
+3.3|Rýmuje se patou – zlatou a pálí – dáli.|Třetí verš končí „nemocen“ a čtvrtý „pálí“. To se nerýmuje.|Odpověď NE.
+3.4|Vypiš první slova veršů: tak, a, už, už, už, svůj.|Každé má jen jednu slabiku.|Odpověď ANO.
+4.1|Hledej slovo s kořenem pat- nebo pát-, které je mužského rodu a neživotné.|Pod-pa-tek má tři slabiky a skloňuje se bez podpatku jako bez hradu.|Odpověď: např. podpatek (nebo opatek).
+4.2|Vzor stavení je střední rod s koncovkou -í.|Příbuzné se slovem dřevo je dří-ví, má dvě slabiky.|Odpověď: dříví.
+5|Vlci se pohybují („už jdou sem“) i vyjí („slyším je výt“).|Polární zář je v posledním verši.|O dopisech je jen „zbytečně budeš mi psát“, a to by psala milá, ne zlatokop. Odpověď B.
+6|Personifikace: neživá věc dělá něco jako člověk.|Kraj neumí mluvit, a proto ani „mlčet“.|V ostatních úsecích se věci jako lidé nechovají, odpověď C.
+7|Vypiš podstatná jména: vítr (1. pád), lásko (5. pád), k nohám (3. pád), dám pruty (4. pád).|Druhý pád (bez koho, čeho) chybí.|Odpověď A.
+8.1|Zájmena: nikomu, našem.|Nikomu je záporné (začíná ni-), našem je přivlastňovací.|Odpověď F.
+8.2|Zájmena: něčím, mí.|Něčím je neurčité, mí (přátelé) je přivlastňovací.|Odpověď E.
+8.3|Zájmena: leckterý, nic.|Leckterý je neurčité, nic je záporné.|Odpověď A.
+8.4|Zájmena: svém, jakýmsi.|Svém je přivlastňovací, jakýmsi je neurčité.|Odpověď C.
+9|Směs má kořen -měs-, píše se se s: směsi.|Komu? Návštěvníkovi, protože 3. pád má krátké i. A nejznámější je bez n navíc: nejznámějších.|„Ztěžovat“ znamená dělat těžším. Kdo si naříká, ten si stěžuje.|Odpověď: směsi, návštěvníkovi, nejznámějších, stěžovat.
+10.1|Začátek říká, kdo kam jede: „Jela jsem do Prahy…“|Končí větou „Chodívám tam na gyros.“|Patří sem část C.
+10.2|„Už byl vyprodaný“ mluví o gyrosu z předchozí části.|Vypravěčka si místo něj objedná „jeden smažený“.|Patří sem část A.
+10.3|Po objednávce prodavač „chvilku čekal“ a zeptal se „Jeden smažený co?“|Reaguje tím přímo na její slova.|Patří sem část E.
+10.4|Vypravěčka objednávku upřesnila a prodavač ji opakuje: „Tak tedy jeden smažený sýreček…“|Ptá se ještě na tatarčičku.|Patří sem část B.
+10.5|„Chci tu ta… tatar…“ je odpověď na otázku o tatarčičce.|Přichází i pointa o zdrobnělinách.|Patří sem část D.
+11.1|Text jen říká, že je důležité myslet na to, aby vynález nebyl zneužit.|O tom, že by se vědci báli, nepíše nic.|Odpověď NE.
+11.2|Nanoroboti by ropu čistili, až když unikne.|O zabránění samotnému úniku text nemluví.|Odpověď NE.
+11.3|V Praze by takové nanoroboty „chtěli vyvinout“.|Ještě je tedy nevyrobili.|Odpověď NE.
+11.4|Roboti umějí komunikovat „mezi sebou“.|O komunikaci s lékařem text nic neříká.|Odpověď NE.
+12|Zkus slova v textu prohodit.|„Při ničení rakovinných buněk nedocházelo k likvidaci zdravých“ znamená totéž.|Medicína je obor a lék je věc. Závažná nemoc není důležitá nemoc. Odpověď B.
+13|Přečti předchozí větu: ve vodě „vzroste hladina určité škodliviny“.|Její koncentrace je tedy koncentrace té škodliviny.|Odpověď D.
+14|Třetí pád: komu, čemu.|Pomáhat komu? Jednotlivci. Vydat se k čemu? Ke zdroji. Zabránit čemu? Katastrofě.|Odpověď: jednotlivci, zdroji, katastrofě.
+15|První místo vysvětluje předchozí tvrzení, proto „totiž“. „Však“ by znamenalo opak.|Druhé místo: tak závažné nemoci, jako je rakovina. Po „tak“ patří „jako“.|Odpověď D.
+16|Delfín je jeden druh živočicha: první slovo je užší, druhé širší.|Rakovina je jeden druh nemoci.|Vědec – chemik má pořadí obráceně a buňka je jen část těla. Odpověď C.
+17|Potměšilý: tma – tmě, píše se mě.|Dávat na srozuměnou: od rozumět, píše se mě.|O kom? O mně, 6. pád má mně. Pořadí ě – ě – ně, odpověď A.
+18.1|Otto říká jen, že „dávají přednost“ opisu „slovo s k“.|Zákaz to není, odříkat se mají krve samotné.|Odpověď NE.
+18.2|V textu je, že se masem z jatek „začal živit“ kdokoli, a že je to nebezpečné.|O tom, že by bylo jen pro upíry, nepíše nic.|Odpověď NE.
+18.3|Otto říká, že v inzerátu bylo „přijme se ikonograf“.|A že své přijetí považoval „za hotovou věc“.|Odpověď ANO.
+18.4|Otto „ukázal jim černou stuhu“.|Sacharóza „poznala stuhu“ a hned řekla, že je členem hnutí.|Odpověď ANO.
+19|Ptej se jak? ve druhé části.|Vysvětlovat jak? Trpělivě. Ozval se jak? Nesměle.|Hned a navždy odpovídají na otázku kdy, jak dlouho. Odpověď: trpělivě, nesměle.
+20|Hledej ch tam, kde má být h.|A) fýchodou = výhodou. B) ochromně = ohromně. D) chloupý = hloupý.|V části C je „tuchaplný“ = duchaplný, tam ch patří. Odpověď C.
+21|Přemítat znamená přemýšlet, uvažovat. Netrápil se.|„Tak dlouho nedokázali“ = po dlouhou dobu se jim to nedařilo.|„Nadlouho“ by znamenalo, že se začlenili jen na chvíli. Odpověď D.
+22|Přísudky: pochopili, začali akceptovat, je přestat být. Jsou to tři věty.|Hlavní je „Teď ale někteří pochopili“.|Věta s „že“ i věta s „aby“ jsou vedlejší, odpověď A.
+23|Ne-po-díleli: ne- i po- jsou předpony a zbývá kořen -díl-.|Opravila má předponu o-. V „obrovská“ je kořen obr.|Ve „společenském“ patří spol- ke kořeni. Odpověď C.
+24.1|Odříkávat rychle a bez zaváhání = jako když bičem mrská.|Slovo je v 7. pádě: kým, čím.|Odpověď: bičem.
+24.2|Přísloví radí nehledat chyby na dárku.|Stáří koně se poznávalo podle zubů.|Odpověď: koni, zuby.
+25.1|Je tu datum, místo a počet výjezdů.|Text stručně oznamuje, co se stalo, je to zpráva.|Odpověď B.
+25.2|Vypravěč popisuje děj krok za krokem a používá obrazná slova („hříčka větrů“).|Je to umělecké vypravování.|Odpověď D.
+25.3|Text vysvětluje, jak tornádo vzniká.|Vysvětlení odborného jevu je výklad.|Odpověď C.
+26.1|Prázdniny skončily: ty prázdniny, píše se y.|Soubory představily: ty soubory, také y.|Odpověď ANO.
+26.2|Tisíce si připomněly (ty tisíce) a tanky vjely (ty tanky).|Připomněly má mně, protože je od připomenout.|Odpověď ANO.
+26.3|Podívej se na slovo „doměnky“.|Je od domnívat se, správně je domněnky.|Odpověď NE.
+26.4|Upoutali nás šimpanzi a gorily: šimpanzi jsou mužský životný rod, proto i.|Návštěvě i výběhu jsou také správně.|Odpověď ANO.
+27|Najdi sloveso a ptej se kdo, co?|Co je zážitkem? Seskok. Kdo může provozovat? Parašutista.|Přísudek vypiš celý: je zážitkem, může provozovat.|Odpověď: seskok je zážitkem; parašutista může provozovat.
+28|Text mluví o volném pádu u seskoku z letadla i u base jumpingu.|A) smrtelný je každý dvoutisící seskok, ne každý dvoutisící člověk.|C) base jumper otevírá padák mnohem níž. D) blízkost kamenů rychlost nezvyšuje. Odpověď B.
+29|Statistiky uvádějí koho, co? Že bývá smrtelný. To je věta předmětná.|Jaká otázka? Zda není cena příliš velká. Věta rozvíjí podstatné jméno, je přívlastková.|Odpověď D.
+30|Oblečení šlo ze sebe dolů, proto předpona s-: strhal.|Ve větě je „ztrhal“, to je chyba.|Shnilá, zkřivená i zkrátili jsou správně, odpověď A.
