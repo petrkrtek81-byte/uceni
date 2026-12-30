@@ -1,0 +1,56 @@
+1|Hledač byl chudý a řekl: „Svoji duši dám ti za to!“|Hoch měl věnec sám na hlavě, nikomu ho nedal, a démon to nebyl.|Půlnoc přišla až potom. Odpověď A.
+2|Apostrofa oslovuje v 5. pádě.|„Ohněm vyzval pekel síly“: síly jsou ve 4. pádě. „Ten hoch milý“ je v 1. pádě, mluví se o něm.|Nikdo tu osloven není, odpověď B.
+3|Vytleskej: Chu-do-ba je dí-tě pe-kla je osm. Bo-hat-ství je raj-ský zpěv je sedm.|Chudoba a bohatství, peklo a ráj stojí proti sobě, je to kontrast.|Odpověď C.
+4.1|Porazil koho, co? Petrovy spolužáky, 4. pád, -y.|V textu je „Petrovi“.|Odpověď NE.
+4.2|Rozumět dává porozumění.|Písmeno n před -ění navíc nepatří, v textu je „porozumněním“.|Odpověď NE.
+4.3|Přátelé strávili: životný, -i. Strávit čas má s-.|Oddechli a čárka před aby jsou správně.|Odpověď ANO.
+4.4|Nesmyslný (smysl) má y, věřit komu, čemu? Zprávám.|Vedlejší věta „které jsou plné“ má čárky z obou stran.|Odpověď ANO.
+5.1|Vedlejší věta: že jsem ho potkala.|Kdo nebo co se zdálo? Nahrazuje podmět.|Odpověď A.
+5.2|Vedlejší věta: jelikož mě nezvolili.|Proč jsem odešel? Příčinná.|Odpověď E.
+5.3|Vedlejší věta: že se babičce daří lépe.|Jaká zpráva? Rozvíjí podstatné jméno, přívlastková.|Odpověď C.
+5.4|Vedlejší věta: pokud nenapíšu dobře.|Za jaké podmínky? Podmínková.|Odpověď F.
+6.1|Zátoka je na jihozápadě Normandie.|Normandie je ale podle vysvětlivky v severozápadní Francii.|Odpověď NE.
+6.2|Klášter nechal král postavit „poté, co v roce 1203 část chrámu vyhořela“.|Požár byl tedy dřív.|Odpověď ANO.
+6.3|Bohoslužby byly obnoveny v roce 1922.|To je 20. století, ne 19.|Odpověď NE.
+6.4|Při přílivu se tam dostanete po mostě.|Zatopené tedy není všechno.|Odpověď NE.
+7|Neohebné slovo se neskloňuje ani nečasuje, například příslovce.|Vyber ta se dvěma slabikami: zvol-na, po-té, dod-nes.|Odpověď: zvolna, poté, dodnes.
+8|Vůdce je ten, kdo vede (vodí). Slovo je ze slovesa.|Přemožitel je ten, kdo přemohl. Taky ze slovesa.|Odpověď C.
+9|Hledej slova, která ukazují nejistotu.|„Snad kvůli keltskému pohřebišti, které zde údajně bývalo.“|Ostatní věci text uvádí jako jisté. Odpověď D.
+10|Spočítej přísudky. V první části je jen má, je to věta jednoduchá.|Ve čtvrté jsou dva: postupovaly a byl dokončen.|Spojuje je „a tak“, obě věty jsou hlavní. Odpověď C.
+11|2. osoba množného čísla: vy.|Můžete dojít a dostanete se. To jsou dvě.|Oznamují, nepřikazují. Odpověď D.
+12|Zprostit viny má z-.|Sblížit se znamená přiblížit se k sobě, předpona s-.|Odpověď B.
+13.1|Patří komu, čemu? Zdravotníkům, 3. pád.|Jakým? Pracujícím.|Správně je pracujícím.
+13.2|Za koho, za co? Za péči, 4. pád.|Za jakou péči? Poskytovanou.|Správně je poskytovanou.
+14.1|Začátek představí Edmonda ve vlaku.|Na konci vidí klášter na skále.|Patří sem část C.
+14.2|Část C končí budovou kláštera.|„Tato svatyně odolávala času.“|Patří sem část A.
+14.3|Část A je ještě o jízdě.|„Vláček konečně dojel až na vrchol“ a čeká tam muž.|Patří sem část E.
+14.4|Část E končí tím, že ho zná z fotografií.|„Takže biskup Valdespino ho přišel přivítat osobně“ a osloví ho.|Patří sem část B.
+14.5|Část B končí slovy „Vy budete zřejmě Edmond Kirsch“.|„Přesně tak,“ usmál se Edmond.|Patří sem část D.
+14.6|Část D končí poděkováním za schůzku.|„Já si cením toho, že jste o ni požádal“: o ni = o schůzku.|Patří sem část F.
+15|Text uvádí fakta: povrch, barvu, polární čepičky. Je neumělecký.|Říká, jaká planeta je, je to popis.|Odpověď A.
+16|Verča s Kačkou učitele úplně pomluvily.|Říká se: nezůstala na něm nit suchá.|Sypat si popel na hlavu znamená litovat své chyby. Odpověď C.
+17|Projdi text a slova si zdůvodni.|Celý den dává celodenní, dvě n. Vyzývat má ý, slunce vyzývalo.|Verzi: vzor píseň, měkké z a i. Líbily se kostýmy: neživotné, -y.|Odpověď: celodenní, vyzývalo, verzi, líbily.
+18.1|Po jedenácti hodinách letu kapitán teprve řekl, že je potřeba povolení.|Přistání bylo až potom.|Odpověď NE.
+18.2|„Záměrně řekli, že jejich cílem je Kodaň.“|Letěli ale na Bali.|Odpověď ANO.
+18.3|Společnosti nechtěly převézt lidi, slona a psa na jiný kontinent.|Kam létají jinak, text neříká.|Odpověď NE.
+18.4|Letectvo se neblížilo, dispečer jen hrozil.|A šlo o úplatek, ne o poplatek podle cestujících.|Odpověď NE.
+19.1|Dva kořeny má slovo složené ze dvou slov.|Sto + leto dává stoletý.|Odpověď: stoletý.
+19.2|Odděl předpony od začátku.|Ne-z-držoval: ne a z.|Odpověď: nezdržoval.
+20|Jménem jsou Alan, Julius, Gerdin, Rose, Benny a Gunila. To je šest lidí.|K nim patří indonéský kapitán a druhý pilot, dohromady aspoň osm. Soňa a Buster jsou zvířata.|Odpověď C.
+21|„Odpověděl, že čeká“: jsou tu slova odpověděl, že, bez uvozovek. Je to nepřímá řeč.|Kdo mluvil před ním? Indonéský kapitán.|Odpověď D.
+22|Antonyma jsou opaky.|„Včetně průkazu“ = i s ním, vyjma = kromě něj.|Lehký úsměv nemá opak obtížný, ostrá odpověď nemá opak tupá. Odpověď A.
+23|„Se svýma kolegama“ je nespisovné, správně se svými kolegy.|„Svýma očima“ nebo „svýma rukama“ je ale spisovné.|Každýho je nespisovné vždy, správně každého. Odpověď C.
+24.1|Kdo se objevují? Lidé.|Zvratné se patří k přísudku.|Podmět: lidé, přísudek: se objevují.
+24.2|Kdo nebo co byla úkolem? Výsadba.|Byla úkolem je přísudek jmenný se sponou.|Podmět: výsadba, přísudek: byla úkolem.
+25.1|Ve 14. století začala slavnost.|Kdy vznikla novela, text neříká.|Odpověď NE.
+25.2|850 metrů měří celá trasa.|Centrem vede jen její část.|Odpověď NE.
+25.3|Někteří z těch 16 běžců byli ušlapáni davem.|Rohy je nezranily všechny.|Odpověď NE.
+25.4|Začátek je 6. července v poledne, běh druhý den v osm ráno.|To je 20 hodin, míň než 24.|Odpověď ANO.
+26|Standardní postup = obvyklý, běžný.|Typický pro Španělsko = příznačný.|Odpověď A.
+27|„Jestliže nechcete rozšířit jejich řady, odpusťte si to“: jejich = mrtvých běžců.|Autor varuje ty, kteří by chtěli běžet.|Nikomu nic nevyčítá. Odpověď D.
+28|Česká republika: velké Č, malé r. Občanský průkaz je s malým o.|15 je základní číslovka patnáct, tečka tam nepatří.|Chyba tu není, odpověď A.
+29.1|Vzor žena: rod ženský na -a, tři slabiky.|Zvát – pozvat – pozvánka.|Odpověď je např. pozvánka.
+29.2|Vzor mladý: přídavné jméno na -ý, dvě slabiky.|Děkovat – vděk – vděčný.|Odpověď je vděčný.
+30.1|Citově zabarvené slovo ukazuje pocit mluvčího.|Hádka, vyčítat i šaty jsou běžná slova.|Není tu žádné, odpověď A.
+30.2|V první větě je bordel.|Ve druhé spratek a fláká se.|Jedno a dvě, odpověď E.
+30.3|V první větě je pupkáč.|Ve druhé zlatíčko.|V každé jedno, odpověď B.

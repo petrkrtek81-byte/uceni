@@ -1,0 +1,56 @@
+1|Text nemá děj, vyjadřuje pocity: je lyrický. První platí.|Opěvuje vlasy, oči a ústa, tedy krásu. O povaze skoro nic není. Druhé neplatí.|Odpověď B.
+2|Žena je tu popsaná jako krajina: vlasy jsou les, ústa propast.|Dvě jezera, tichá jak okna: to jsou oči.|Neříká se to přímo, je to metafora. Odpověď A.
+3|Vytleskej: A o-či když jim do-vo-lím. To je osm.|Pro-jdou se ti-chým ú-do-lím. Taky osm.|Odpověď A.
+4|Koho chleba jíš, toho píseň zpívej: kdo tě platí, za tím stůj.|Je to správné ustálené spojení, znamená být věrný zaměstnavateli.|Odpověď A.
+5.1|Zpověď dává zpovědní, píše se z.|V textu je „spovědní“.|Odpověď NE.
+5.2|Rozmanitý má i, nástroje se používaly: neživotné, -y.|Čárka před které je správně.|Odpověď ANO.
+5.3|Čí úspěchy? Zátopkovy: neživotné, -y. Získal má i, z-.|Běžecké a mimořádné jsou správně.|Odpověď ANO.
+5.4|Celodenní má dvě n, lýtkové má ý. Namohl si je správně.|Čárka před proto je správně.|Odpověď ANO.
+6.1|Vyvalil se odkud? Z kamen, příslovečné určení místa.|Oblak čeho? Dýmu, přívlastek neshodný.|Odpověď F.
+6.2|Jací kamarádi? Z dětství, přívlastek neshodný.|Setkali se kde? Na koncertě, příslovečné určení místa.|Odpověď E.
+6.3|Pandemie čeho? Koronaviru, přívlastek neshodný.|Změnila koho, co? Plánování, předmět.|Odpověď B.
+6.4|Diskutovali o kom, o čem? O důsledcích, předmět.|Důsledcích čeho? Oteplování, přívlastek neshodný.|Odpověď A.
+7.1|1,7 milionu lidí jde do všech center v České republice.|Kolik jich přijde do iQLANDIE, text neříká.|Odpověď NE.
+7.2|400 exponátů je v obou budovách dohromady.|V každé tedy tolik není.|Odpověď NE.
+7.3|Návštěvníci mohou jen nastoupit do kopie modulu.|O simulaci letu text nemluví.|Odpověď NE.
+7.4|Robot člověka sleduje a používá mimiku.|Že by lidi napodoboval, text neříká, ovládá se displejem.|Odpověď NE.
+8|6. pád: o kom, o čem. Stojí s předložkou na, v, po.|Na planetách, v oblastech, po čase.|Odpověď: planetách, oblastech, čase.
+9|Sousloví má pevný význam, slovo v něm nejde vyměnit.|Místo náročné operace jde říct těžká nebo složitá.|„Nepřirozená inteligence“ říct nejde. Odpověď B.
+10|Hledáš tvrzení, které neplatí.|„To ani zdaleka není vše“ znamená vůbec ne všechno.|S velkou vzdáleností to nesouvisí. Odpověď C.
+11|„iQLANDIA, jejíž brány“: čí brány? Její, jedna iQLANDIA. Tvar je správně.|„Laboratoře, v nichž se můžete věnovat“: nichž = jen laboratoře.|Neplatí nic, odpověď D.
+12|Projdi třetí část a hledej větné celky se dvěma přísudky.|Jen jeden je má: je možné nastoupit – letěl. Je to souvětí ze dvou vět.|Odpověď A.
+13|Víkend je cizí slovo s ví-, ne vý-.|Jižní Čechy: jižní není součást vlastního jména, malé j.|Odpověď A.
+14.1|Z koho, čeho? Z dokumentu, 2. pád.|Z jakého dokumentu? Zveřejněného.|Správně je zveřejněného.
+14.2|Počet koho, čeho? Zvířat, 2. pád.|Jakých zvířat? Sražených.|Správně je sražených.
+15.1|Začátek představí domov a pravidla na pokojích.|Děvčata nikdy nebyla stejně stará.|Patří sem část B.
+15.2|Část B končí věkovým rozdílem.|„Byl to zřejmě záměr.“ Na konci přijde řeč na kluky.|Patří sem část E.
+15.3|Část E končí kluky z druhého křídla.|„Nijak zvlášť se o nás nezajímali.“ Na konci jsou schůzky pionýrů.|Patří sem část D.
+15.4|Část D končí schůzkami pionýrů.|„Během nich jsme se učili“: během schůzek. Na konci je chudoba.|Patří sem část F.
+15.5|Část F končí slovem chudoba.|„Ta prý vždy vede k bezdomovectví.“ Na konci jsou filmy.|Patří sem část A.
+15.6|Část A končí filmy.|„Tyto snímky“ jsou ty filmy.|Patří sem část C.
+16.1|Kdo nebo co se dočkají? Skupiny.|Turistů je 2. pád. Se patří k přísudku.|Podmět: skupiny, přísudek: se dočkají.
+16.2|Kdo nebo co bývá plný? Park.|Bývá je spona, patří k němu plný.|Podmět: park, přísudek: bývá plný.
+17|Text je zpráva z novin: datum, čas, co se stalo. Je publicistický.|Nikoho nepřesvědčuje, uvádí jen fakta.|Odpověď B.
+18|Projdi text a slova si zdůvodni.|Zprvu se píše se z. Bavilo koho, co? Mě, 4. pád.|Kasteláni vmísili: životný, -i. Beze zbraně: bezbranný, dvě n.|Odpověď: zprvu, mě, vmísili, bezbrannými.
+19.1|„Můžeme tomu praseti zachránit život“ a „potřebuju tvou láhev rumu“.|Opilé prase by pořadatelé nemohli nikomu dát.|Odpověď ANO.
+19.2|Bratr Houbař šel blíž, aby se ujistil, že čte správně.|Zrak se mu nezhoršil.|Odpověď NE.
+19.3|František se ptá: „Myslíš si snad, že se najde dobrovolník?“|Sám tomu nevěří.|Odpověď NE.
+19.4|Lidé se smáli, „hele, to je teda fór“.|Dotčení nebyli.|Odpověď NE.
+20.1|Odděl předpony od začátku.|Za-na-říkal: za a na.|Odpověď: zanaříkal.
+20.2|Dva kořeny má slovo složené ze dvou slov.|Dobrá vůle dává dobrovolník.|Odpověď: dobrovolník.
+21|„Nemocný prase“: to prase, správně nemocné. „Nemocný pes“ je ale spisovné.|„Přede všema lidma“: správně lidmi, lidma je nespisovné vždy.|Odpověď D.
+22|„Jak si to představuješ?“ říká Houbař Františkovi. V nepřímé řeči je to on: jak si to představuje.|„To mám třeba dělat kotrmelce?“ je zjišťovací otázka: zda mám dělat kotrmelce.|Odpověď C.
+23|„Kolem ní postávali“: kolem čeho? Stojí před zájmenem, je to předložka.|„Rozhlédl jsem se kolem“: kam? Stojí samo, je to příslovce.|Odpověď D.
+24|U čísel psaných takto je každé slovo zvlášť.|Čtyři tisíce dvě stě.|Odpověď D.
+25.1|Vzor mladý: přídavné jméno na -ý, dvě slabiky.|Přislíbit – slib – slibný.|Odpověď je např. slibný.
+25.2|Vzor stavení: rod střední na -í, tři slabiky.|Cesta – rozcestí.|Odpověď je např. rozcestí.
+26.1|Kadeřníků bylo 500.|Odkud pocházeli, text neříká.|Odpověď NE.
+26.2|V 60. letech Nesslerovu metodu nahrazovaly „pro vlasy méně škodlivé procedury“.|Musely tedy existovat.|Odpověď ANO.
+26.3|Pokusy na ženě byly „často doprovázené popáleninami“.|Často je víc než jednou.|Odpověď ANO.
+26.4|Vlasy se zapařovaly „12 až 25 minut“.|Čas mohl být jakýkoli mezi tím, ne jen dvě hodnoty.|Odpověď NE.
+27|Hledej přídavné jméno, za kterým chybí podstatné jméno.|„Příchod trvalé“: trvalá je tu účes, stojí sama.|Vodová ondulace, stočený tvar a vyučený kadeřník podstatné jméno mají. Odpověď C.
+28|„Zůstávám neutrální“ = nestranný, nikomu nestraním.|Mýdlo nikomu stranit nemůže, neutrální mýdlo je ani kyselé, ani zásadité.|Odpověď D.
+29|Zkoušej „bude“: bude navlhčit nejde, je dokonavé.|Bude pást, bude sušit, bude spočívat jde.|Odpověď D.
+30.1|Hobiti a trpaslíci patří do pohádkového světa.|Je to fantasy.|Odpověď B.
+30.2|Vesmírný modul, mimozemšťané a skafandry.|Je to sci-fi.|Odpověď A.
+30.3|„Zvracela (Carevna, ne babička)“: text je vtipný, ale věci v něm se stát můžou.|Je to humoristická próza, ne nonsens.|Odpověď D.

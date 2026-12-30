@@ -1,0 +1,56 @@
+1|Paleček prosí: „až bych zdech, mne každý rok vždy ožít nech na osm dní.“|Po Čechách bloudil rád, Vesnu nehledal.|Vesna neváhala, kývla hned. Odpověď B.
+2|Vytleskej: A Pa-le-ček jak při-mra-žen. To je osm slabik.|Rýmuje se s ním „Aj, před ním ko-lo buj-ných žen“. Taky osm.|Odpověď B.
+3|Řekni si verš běžným pořadím.|„A Vesna kývla: Staň se!“ je běžné pořadí.|„Slavíků ven jej volá hlas“ by běžně bylo „hlas slavíků jej volá ven“. To je inverze. Odpověď D.
+4|Zpět dává zpáteční, píše se z.|Zpestřit znamená udělat pestrým, předpona z-.|Odpověď B.
+5.1|Odporovací poměr: jedno stojí proti druhému.|„Padesát, a nikoli čtyřicet.“|Odpověď E.
+5.2|Stupňovací poměr: druhá část přidává víc.|„Jednodušší, a dokonce i levnější.“|Odpověď B.
+5.3|Důsledkový poměr: druhá část je výsledek první.|„Starý, a tudíž málo výkonný.“|Odpověď C.
+6.1|Vzor kuře: rod střední na -e nebo -ě, bez kuřete.|Mladý – mládě, bez mláděte, dvě slabiky.|Odpověď je mládě.
+6.2|Vzor jarní: přídavné jméno na -í, tři slabiky.|Zvěř – zvíře – zvířecí.|Odpověď je např. zvířecí.
+7.1|Moai se v domorodém jazyce říká sochám.|Jak se jmenuje jazyk, text neříká.|Odpověď NE.
+7.2|Dvanáctimetrových soch je několik a každá váží 90 tun.|Už dvě váží 180 tun, to je víc než 90.|Odpověď ANO.
+7.3|2 000 kilometrů platí jen pro Velikonoční ostrov.|Kdy je místo odlehlé obecně, text neříká.|Odpověď NE.
+7.4|Námořníci přistáli u neznámého ostrova.|O sochách předem nevěděli, nemohly tedy být cílem.|Odpověď NE.
+8|Odborný text má mluvit neutrálně.|„Zaslechl fakt každý“: fakt ve smyslu opravdu je hovorové.|Ostatní slova jsou běžná. Odpověď A.
+9|Hledej slovo, které ukazuje nejistotu.|„Nejspíše na počest bohů“: nejspíše.|Lesy potvrdila analýza, roky jsou dané. Odpověď C.
+10|„Milan dokáže naslouchat“ = umí naslouchat.|„Experiment, jímž dokázal, že“ = prokázal, ne uměl.|Odpověď D.
+11|3. pád: komu, čemu.|Díky čemu? Půdě a množství. Došlo k čemu? K odlesnění.|Odpověď: půdě, množství, odlesnění.
+12.1|Čí dotazy? Pavlovy: neživotné, -y. Dotazy nevadily: taky -y.|Zvídavý (zvědět) a vůbec jsou správně.|Odpověď ANO.
+12.2|Včela dává včelí, vzor jarní. S jakými produkty? Včelími.|V textu je po l tvrdé ý.|Odpověď NE.
+12.3|Upřímně má n. Všichni se radovali: životný, -i.|Čárka před protože je správně.|Odpověď ANO.
+12.4|Slunný je ze slun + ný, má dvě n. Mimořádně má n.|Vzít s sebou jsou dvě slova. Vše je správně.|Odpověď ANO.
+13.1|Poslouchal koho, co? Řečníka, 4. pád.|Jakého řečníka? Představujícího.|Správně je představujícího.
+13.2|Po kom, po čem? Po přednášce, 6. pád.|Po jaké přednášce? Zakončené.|Správně je zakončené.
+14.1|Začátek udá čas a představí postavy.|Don Corleone klepne Freddieho po hlavě.|Patří sem část F.
+14.2|Část F končí tím, že si ho všiml.|„Řekni Pauliemu,“ přikázal mu.|Patří sem část E.
+14.3|Část E končí tím, že má Paulie chřipku.|„To je tenhle měsíc už potřetí.“|Patří sem část A.
+14.4|Část A končí radou najít někoho zdravějšího.|„Freddie ale namítl“ a odešel.|Patří sem část C.
+14.5|Část C končí tím, že Freddie odešel pro auto.|Don Corleone ho sleduje z okna a telefonuje.|Patří sem část B.
+14.6|Část B končí tím, že telefon nikdo nebere.|„Podrážděně vyhlédl z okna. Auto už stálo.“|Patří sem část D.
+15|Lidé na Marsu v domě z křišťálu: to je vymyšlené, tedy umělecký text.|Popisuje, co manželé K dělají ráno a odpoledne.|„Den co den“ ukazuje, že nejde o jediné odpoledne. Odpověď C.
+16|Pan Šroubek o školství nic neví.|Říká se: rozumí tomu jako koza petrželi.|Kuře, které zadarmo nehrabe, znamená, že nic není bez peněz. Odpověď D.
+17|Projdi text a slova si zdůvodni.|Nabitý program je plný. Nabytý by byl získaný. Oceněný má jedno n.|Temný dává potemnělý. Vrcholky byly cílem: neživotné, -y.|Odpověď: nabitý, oceněné, potemnělou, byly.
+18.1|Gorily se orangutanovi hluboce klaněly.|Na planetě „existuje společenská hierarchie“, stejné postavení tedy neměly.|Odpověď NE.
+18.2|Zira měla poznámky z „předchozího setkání“ s Ulyxem.|Orangutan přišel až teď.|Odpověď ANO.
+18.3|Ulyxes napodobil jen orangutana.|Ostatní opice nenapodoboval.|Odpověď NE.
+18.4|Ulyxes pochopil něco „z tónu jejích slov“.|Opice tedy mluvily taky.|Odpověď NE.
+19.1|Neslabičná předpona nemá samohlásku.|V-stoupily: předpona je jen v.|Odpověď: vstoupily.
+19.2|Hledej slovo, před které jde říct to.|To chování: od slova chovat, bez předpony.|Oddělení a přistání předponu mají. Odpověď: chování.
+20|Gorily „mě a ostatní zajatce hlídaly“: ostatní zajatci byli aspoň dva, s Ulyxem tedy aspoň tři.|Gorily jsou v množném čísle, aspoň dvě.|Přesný počet text neříká. Odpověď C.
+21|Krátký tvar nemá dlouhou koncovku.|Jsem šťasten (šťastný) a jsem si jist (jistý).|Moudrou má v koncovce ou, je dlouhý. Odpověď B.
+22|Antonyma jsou opaky.|„Jak jsem později zjistil“: opak je dříve.|Hluboce se uklonit nemá opak vysoce, hned a záhy jsou skoro totéž. Odpověď D.
+23|Zkoušej „bude“: bude zkoumat jde.|Bude zamířit, bude zakroutit, bude zkoprnět nejde, ta jsou dokonavá.|Odpověď C.
+24.1|Kdo nebo co je ovlivněna? Funkce.|Systému a člověka jsou ve 2. pádě.|Podmět: funkce, přísudek: je ovlivněna.
+24.2|Kdo nebo co se musí restovat? Maso a zelenina.|Podmět je několikanásobný.|Podmět: maso, zelenina, přísudek: se musí restovat.
+25.1|Zvyk začal v 17. století.|Benedikt byl papežem od roku 1740, to je 18. století.|Odpověď NE.
+25.2|Přeskakují se děti „narozené během posledních 12 měsíců“.|To může být i část minulého roku.|Odpověď NE.
+25.3|Obřad má děti od hříchu očistit.|Není jeho příčinou. Hřích je od Adama a Evy.|Odpověď NE.
+25.4|Koná se v neděli během jedné týdenní slavnosti.|Každou červnovou neděli to není.|Odpověď NE.
+26|Bizarní = velmi zvláštní, podivný.|Eventuální rizika = možná, ta, která mohou nastat.|Odpověď A.
+27|Hledej zájmena: v A je „je“ (děti), v B „tento“, v C „své“.|V D jsou jen podstatná jména, předložky, spojky a sloveso. „Jako jsou“ je sloveso být.|Odpověď D.
+28|Spočítej přísudky.|První část: umístí. Jeden, věta jednoduchá.|Druhá část: má očistit a dopustili se. Dva, souvětí ze dvou vět. Odpověď C.
+29|Zvlášť se píše dvacet čtyři.|Obráceně je to jedno slovo: čtyřiadvacet.|Odpověď B.
+30.1|První věta je bez chyby.|Ve druhé je „který vycházely“: ty články, tedy které.|Odpověď C.
+30.2|V první je „s rodičema“, správně s rodiči.|Ve druhé jsou „ochotnej“ (ochotný) a „pravdivý výroky“ (pravdivé).|Odpověď E.
+30.3|V první je „pomoh“, správně pomohl.|Druhá je bez chyby.|Odpověď D.
+30.4|Projdi obě věty: měli byste, informace, v některých článcích.|Všechno je spisovné.|Odpověď A.
